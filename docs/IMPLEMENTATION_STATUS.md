@@ -35,9 +35,10 @@ Nhãn: READY / BUILD_VERIFIED / MOCK/NATIVE PASS / HW/SERVICE PASS / FAIL / BLOC
 |---|---|---|---|
 | 1 | `pio run -e esp32cam` (chưa cố định version) | SUCCESS, exit 0; RAM 6.6% (21536 B), Flash 8.9% (279133 B) | `artifacts/build_logs/build_01_unpinned.log` |
 | 2 | `pio run -e esp32cam` (đã cố định version) | SUCCESS, exit 0; số liệu như lần 1 | `artifacts/build_logs/build_02_pinned.log` |
-| probe | biên dịch + link thư viện (scratch, không phải firmware) | SUCCESS, exit 0; Flash 23.3% | `artifacts/build_logs/compat_probe.log` |
+| probe | `pio run -d scripts/compat_probe` — biên dịch + link thư viện (không phải firmware) | SUCCESS, exit 0; Flash 23.3% | `artifacts/build_logs/compat_probe.log` |
 | 3 | `pio run -e esp32cam` (hồi quy sau khi thêm `[env:native]`) | SUCCESS, exit 0; Flash 8.9% | `artifacts/build_logs/build_03_with_native_env.log` |
 | test | `pio test -e native` (sanity toolchain host, không phải TC nghiệp vụ) | 2/2 PASSED, exit 0 | `artifacts/test_logs/native_sanity.log` |
+| 4 | `pio run -e esp32cam` (sau khi thêm `test_ignore`) | SUCCESS, exit 0; Flash 8.9% | `artifacts/build_logs/build_04_test_ignore.log` |
 
 `firmware.bin` (bản tối thiểu): `.pio/build/esp32cam/firmware.bin`, 279504 B, SHA256 `32D87EBD…B519D`. **Chưa nạp lên board.**
 

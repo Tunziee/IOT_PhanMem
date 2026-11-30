@@ -100,7 +100,7 @@ Phiên bản được cố định **sau** khi build thật thành công (D-003)
 | WiFiClientSecure / HTTPClient | `setCACert`, `HTTPClient::begin(client,url)` link OK | READY (biên dịch); TLS thật NOT CHECKED |
 | Preferences (NVS), time/NTP (`configTime`) | link OK | READY (biên dịch) |
 
-Probe tương thích là project tạm trong scratchpad (không nằm trong repo). Nhánh gọi hàm được chặn bằng cờ `volatile` nên chỉ link mà không chạy. Mã nguồn probe in trong `artifacts/build_logs/compat_probe.log`.
+Probe tương thích nằm ở `scripts/compat_probe/` (project PlatformIO riêng, không phải firmware; ban đầu tạo trong thư mục tạm, đã chuyển vào repo — phụ lục A). Nhánh gọi hàm được chặn bằng cờ `volatile` nên chỉ link mà không chạy. Mã nguồn probe in trong `artifacts/build_logs/compat_probe.log`.
 
 ## 7. Kết quả build thực tế
 
@@ -108,7 +108,7 @@ Probe tương thích là project tạm trong scratchpad (không nằm trong repo
 |---|---|---|---|---|---|
 | 1 | `pio run -e esp32cam` (chưa cố định) | 0 — SUCCESS | 6.6% (21536 / 327680 B) | 8.9% (279133 / 3145728 B) | `artifacts/build_logs/build_01_unpinned.log` |
 | 2 | `pio run -e esp32cam` (đã cố định) | 0 — SUCCESS | 6.6% | 8.9% | `artifacts/build_logs/build_02_pinned.log` |
-| probe | `pio run -d <scratch>/compat_probe -e esp32cam` | 0 — SUCCESS | 9.9% | 23.3% | `artifacts/build_logs/compat_probe.log` |
+| probe | `pio run -d scripts/compat_probe` | 0 — SUCCESS | 9.9% | 23.3% | `artifacts/build_logs/compat_probe.log` |
 
 Firmware binary đã sinh: `.pio/build/esp32cam/firmware.bin`, 279504 B, SHA256 `32D87EBD2A9C8A61D81B4CF6306089B349FB815C2D4B6B3BD6651E199BFB519D` (kèm `bootloader.bin`, `partitions.bin`). Đây là chương trình tối thiểu "SnapDoor IoT - Environment Ready", **không phải firmware nghiệp vụ**. Không có lỗi biên dịch tồn đọng. **Không nạp lên thiết bị** (đúng yêu cầu).
 
@@ -223,6 +223,17 @@ Tổng cộng 16 rủi ro phần cứng và 8 rủi ro phần mềm/tích hợp.
 | B6 Kiến trúc | `docs/architecture/ARCHITECTURE.md` (bản nháp từ docx) | READY (DRAFT, chờ duyệt) | — |
 | A3 Kết quả test | `docs/testing/TEST_RESULTS_TEMPLATE.md`; Status theo data validation Excel | READY | D-009 |
 | A2, A7, A8 | Thứ tự ưu tiên nguồn (D-008), gate duyệt tham số (D-011); cập nhật file quy tắc agent | READY | `docs/DECISIONS.md` |
-| B9 Commit | Commit nền đầu tiên (local, không push) | Xem `git log` | — |
+| B9 Commit | Commit nền đầu tiên, đã push lên `origin/main` | READY | `bcade62` |
 
 Lưu ý: terminal/VS Code đã mở từ trước cần mở lại để nhận PATH mới. Gỡ GCC nếu cần: `winget uninstall --id BrechtSanders.WinLibs.POSIX.UCRT`.
+
+## Phụ lục B — Sửa nhỏ sau review lần 2 (2026-12-01)
+
+| Hạng mục | Việc đã làm | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| `pio test` nhầm board | Thêm `test_ignore = test_native_*` vào `[env:esp32cam]` | READY — env esp32cam: 0 test, không upload | `artifacts/test_logs/test_ignore_check.log` |
+| Line ending | Thêm `.gitattributes` (LF cho mã nguồn/tài liệu, CRLF cho .ps1/.bat/.cmd, binary cho Office/ảnh/.bin); renormalize | READY | `.gitattributes` |
+| Mã commit B9 | Ghi `bcade62` ở phụ lục A | READY | — |
+| Probe tái lập được | Chuyển probe vào `scripts/compat_probe/`; build lại: exit 0, Flash 23.3% | READY | `artifacts/build_logs/compat_probe.log` |
+| Gợi ý extension VS Code | `.vscode/extensions.json`: PlatformIO IDE, C/C++ | READY | — |
+| Hồi quy | `pio run -e esp32cam` exit 0; `pio test -e native` 2/2 PASSED | READY | `artifacts/build_logs/build_04_test_ignore.log`, `artifacts/test_logs/native_sanity.log` |
