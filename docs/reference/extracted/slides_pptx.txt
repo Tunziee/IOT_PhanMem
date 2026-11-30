@@ -1,0 +1,162 @@
+=== Slide 1
+Nhóm 1
+HỆ THỐNG SNAPDOOR IOT: TỰ ĐỘNG CHỤP ẢNH GIÁM SÁT CỬA VÀ CẢNH BÁO AN NINH QUA ESP32-CAM
+mputer Components
+=== Slide 2
+Our Team
+Nguyễn Ngọc Tường Vi
+Võ Thị Kim Anh
+Nguyễn Duy Khánh 
+Diệp Nguyễn Gia Bảo
+Nguyễn Thái Bảo 
+Đỗ Gia Thịnh
+Trần Anh Quốc
+Nguyễn Phạm Huỳnh Đạt
+Nguyễn Việt Vương
+Nguyễn Huy Hoàng
+=== Slide 3
+mục lục
+MỤC TIÊU ĐỀ TÀI
+SƠ ĐỒ KHỐI TỔNG QUANG
+Nguyên lý hoạt động
+ Danh sách linh kiện
+Chi tiết phần cứng
+Lưu Đồ Thuật Toán ESP32-CAM
+Kiến Trúc Cloud: Firebase & Supabase
+Cơ chế dự phòng
+=== Slide 4
+MỤC TIÊU ĐỀ TÀI
+Tích hợp cảm biến từ (magnetic reed switch) với ESP32-CAM.
+Phân biệt rõ trạng thái mở/đóng, giảm cảnh báo giả.
+Thời gian phản hồi dưới 1–2 giây.
+Có thể cấu hình độ nhạy theo loại cửa.
+
+Type 1: Phát hiện chính xác sự kiện mở cửa
+
+Type 2: Tự động chụp ảnh và lưu trữ hình ảnh giám sát
+
+Chụp ảnh (hoặc chuỗi ảnh) ngay khi phát hiện sự kiện.
+Lưu trên thẻ microSD và/hoặc đám mây (Firebase, Google Drive…).
+Gắn timestamp và thông tin sự kiện để dễ truy xuất.
+
+=== Slide 5
+MỤC TIÊU ĐỀ TÀI
+Gửi ảnh + tin nhắn qua Telegram Bot, app hoặc email.
+Độ trễ thấp (vài giây).
+Hỗ trợ cấu hình người nhận và khung giờ cảnh báo.
+
+Type 3: Gửi thông báo cảnh báo an ninh kịp thời đến người dùng
+
+
+Type 4: Đảm bảo hoạt động dự phòng 
+
+
+Dùng pin/power bank dự phòng.
+Lưu ảnh tạm trên thẻ SD khi mất mạng, tự động gửi lại khi có mạng.
+Thông báo trạng thái mất điện/mất mạng cho người dùng.
+
+=== Slide 6
+SƠ ĐỒ KHỐI TỔNG QUAN
+Kiến trúc chuẩn 3 khối: Thiết bị tại cửa – Khối nguồn – Cloud
+Thiết bị tại cửa
+ESP32-CAM (AI-THINKER)
+Cảm biến từ MC-38
+Active Buzzer 5V
+
+Khối nguồn
+Adapter 5V - 2A (Jack 5.5mm) 
+Dây chia nguồn DC 1 ra 2 & UPS dự phòng
+
+Cloud
+Firebase Storage: Lưu trữ ảnh JPEG 
+Realtime DB: Log thời gian + Cờ Arm/Disarm 
+FCM: Gửi thông báo Push về điện thoại
+
+=== Slide 7
+PHÂN TÍCH CHỨC NĂNG 3 KHỐI CHÍNH
+Tại sao hệ thống được phân tách thành 3 khối độc lập?
+THIẾT BỊ TẠI CỬA (Xử lý biên)
+Bộ não tại chỗ: Dùng ESP32-CAM xử lý trực tiếp, không phụ thuộc máy chủ cục bộ.
+Cơ chế ngắt tức thì: Cảm biến MC-38 dùng ngắt phần cứng (GPIO 13) phát hiện cửa mở chớp nhoáng, không bỏ sót sự kiện.
+Tiết kiệm tài nguyên: Chỉ bật Camera và WiFi khi cửa mở, loại bỏ hoàn toàn báo động giả so với cảm biến PIR.
+
+=== Slide 8
+KHỐI NGUỒN (Ổn định hệ thống)
+Chống sụt áp (Brownout): ESP32-CAM cần dòng đỉnh >300mA khi phát WiFi. Nguồn yếu sẽ khiến board tự reset.
+Cách ly nhiễu: Adapter 5V-2A kèm dây chia 1 ra 2 giúp cấp nguồn riêng cho mạch logic và còi hú công suất lớn.
+Hoạt động 24/7: Tích hợp sẵn phương án UPS/Pin dự phòng, đảm bảo giám sát an ninh ngay cả khi bị cắt cầu dao điện.
+
+PHÂN TÍCH CHỨC NĂNG 3 KHỐI CHÍNH
+=== Slide 9
+KHỐI CLOUD (Trung gian điều khiển)
+Lưu trữ an toàn: Ảnh JPEG đẩy lên Firebase Storage, không lo mất dữ liệu nếu thiết bị tại cửa bị phá hoại.
+Đồng bộ trạng thái: Realtime DB lưu cờ Arm/Disarm. App ghi cờ -> ESP32 đọc cờ -> Quyết định cho phép hú còi.
+Giải quyết mạng NAT: App không cần IP Public của nhà vẫn điều khiển được thiết bị từ xa thông qua đám mây Firebase.
+
+PHÂN TÍCH CHỨC NĂNG 3 KHỐI CHÍNH
+=== Slide 10
+Nguyên lý hoạt động
+ Phát hiện cửa mở: MC-38 gửi tín hiệu đến ESP32-CAM.
+ Kiểm tra và chụp ảnh: ESP32-CAM lọc nhiễu, kích hoạt camera.
+ Lưu dữ liệu: Tải ảnh lên Storage, lưu thời gian và đường dẫn ảnh vào Database.
+ Gửi cảnh báo: Dịch vụ thông báo gửi FCM đến điện thoại.
+ Xem hình ảnh: Người dùng nhận thông báo và mở ứng dụng để kiểm tra.
+
+=== Slide 11
+Sơ đồ tuần tự từ lúc cửa mở đến khi điện thoại nhận thông báo
+
+=== Slide 12
+ Danh sách linh kiện
+1 | ESP32-CAM + đế nạp | 295.000đ
+2 | Cảm biến từ MC-38 | 18.240đ
+3 | Cáp Micro-USB | 17.064đ
+4 | Dây jumper  | 27.950đ
+5 | Breadboard 400 lỗ | 23.300đ
+6 | Buzzer 5V  | 23.099đ
+7 | Adapter 5V-2A | 45.000đ
+ |  | 
+=== Slide 13
+ Danh sách linh kiện
+8 | Module UPS 5V | 35.000đ | 
+9 | Pin 18650 có bảo vệ | 50.000đ | 
+10 | Đế gắn pin 18650 | 8.000đ | 
+11 | Thẻ nhớ microSD 8–16GB | 80.000đ | 
+12 | Jack DC cái ra đầu vặn vít | 8.000đ | 
+ | tổng cộng :  | 650.000 | 
+ |  |  | 
+=== Slide 14
+Chi tiết phần cứng
+ESP32 - CAM + chân đế
+Cảm biến từ MC-38
+Module UPS 5V
+Buzzer 5V
+=== Slide 15
+Chi tiết phần cứng
+Dây jumper
+Cáp Micro-USB
+Adapter 5V-2A
+Breadboard 400 lỗ
+=== Slide 16
+Chi tiết phần cứng
+Pin 18650
+Đế gắn pin
+Thẻ nhớ microSD
+Jack DC
+=== Slide 17
+Lưu Đồ Thuật Toán ESP32-CAM
+
+=== Slide 18
+Kiến Trúc Cloud: Firebase & Supabase
+
+=== Slide 19
+ Giao Diện App
+=== Slide 20
+ Giao Diện App
+=== Slide 21
+cơ chế dự phòng 
+=== Slide 22
+cơ chế dự phòng
+=== Slide 23
+Welcome to QnA Time
+=== Slide 24
+Thank You

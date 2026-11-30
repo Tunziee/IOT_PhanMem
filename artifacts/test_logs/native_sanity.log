@@ -1,0 +1,22 @@
+﻿# cmd: pio test -e native | 2026-12-01T02:04:15.9832706+07:00
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 1 tests
+
+Processing test_native_sanity in native environment
+--------------------------------------------------------------------------------
+Building...
+Library Manager: Installing throwtheswitch/Unity @ ^2.6.1
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: Unity@2.6.1 has been installed!
+Testing...
+test\test_native_sanity\test_main.cpp:28: test_provisional_defaults_match_decisions	[PASSED]
+test\test_native_sanity\test_main.cpp:29: test_pinout_constants	[PASSED]
+------------ native:test_native_sanity [PASSED] Took 28.88 seconds ------------
+
+=================================== SUMMARY ===================================
+Environment    Test                Status    Duration
+-------------  ------------------  --------  ------------
+native         test_native_sanity  PASSED    00:00:28.885
+================== 2 test cases: 2 succeeded in 00:00:28.885 ==================
+# exit code: 0

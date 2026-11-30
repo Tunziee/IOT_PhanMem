@@ -1,0 +1,350 @@
+NHÓM 1  •  ĐỒ ÁN INTERNET OF THINGS
+SNAPDOOR IoT
+TÀI LIỆU THIẾT KẾ VÀ TRIỂN KHAI PHẦN MỀM
+Hệ thống tự động chụp ảnh giám sát cửa và cảnh báo an ninh qua ESP32-CAM
+Sơ đồ tổng quan ban đầu do nhóm cung cấp (chưa thể hiện Supabase).
+Phạm vi: Firmware và tích hợp thiết bị – Cloud
+Công cụ: Visual Studio Code + PlatformIO | C/C++
+Phiên bản thiết kế: 1.0  •  01/12/2026
+Trạng thái: Đề xuất kỹ thuật, chưa kiểm chứng trên thiết bị
+# 1. Tổng quan và phạm vi
+## 1.1. Mục tiêu đề tài
+SnapDoor IoT phát hiện sự kiện mở cửa bằng cảm biến từ MC-38, chụp ảnh thông qua ESP32-CAM, kích hoạt còi theo chế độ bảo vệ và gửi dữ liệu lên Cloud để người dùng theo dõi từ điện thoại. Hệ thống có phương án dự phòng dữ liệu ba lớp và nguồn điện dự phòng nhằm hạn chế gián đoạn.
+## 1.2. Phạm vi phần mềm và phối hợp nhóm
+Bộ phận | Số người | Trách nhiệm
+Phần cứng | 3 | Lắp ESP32-CAM, MC-38, còi, SD, UPS; xác nhận nguồn và GPIO.
+Phần mềm | 3 | Firmware, thuật toán, camera, lưu trữ, mạng, giao tiếp Cloud, kiểm thử.
+Cloud & App | 2 | API, xác thực, lưu trữ Cloud, cơ sở dữ liệu, FCM, ứng dụng.
+Báo cáo | 2 | Tổng hợp thiết kế, kết quả đo, minh chứng, thuyết trình.
+---
+## 1.3. Căn cứ và các quyết định đề xuất
+Tài liệu sử dụng iot.pptx của nhóm (24 slide), sơ đồ khối, bảng đấu nối và ảnh phân công đã cung cấp. Slide 4–5 mô tả mục tiêu; 6–10 mô tả kiến trúc và luồng; 17–18 và 21–22 quy định dự phòng; 19–20 minh họa App. Giữ nguyên thứ tự ưu tiên Firebase → Supabase → microSD.
+Các quyết định bổ sung gồm PlatformIO, chia module, HTTPS REST, FreeRTOS, debounce 50 ms, còi 30 giây, chính sách Disarmed vẫn chụp ảnh và định dạng API chung. Các thông số này là đề xuất để triển khai, cần nhóm xác nhận và kiểm thử.
+## 1.4. Bố cục tài liệu
+Mục | Nội dung | Trang
+2–3 | Yêu cầu; kiến trúc và đấu nối | 3–4
+4–5 | Môi trường VS Code; cấu trúc mã nguồn | 5–6
+6–8 | Thuật toán; camera, còi, SD; đa nhiệm | 7–9
+9–11 | Giao tiếp Cloud; dữ liệu; dự phòng | 10–12
+12–13 | Triển khai; kiểm thử và đo lường | 13–14
+14 | Bàn giao; rủi ro và thống nhất nhóm | 15
+---
+# 2. Đặc tả yêu cầu phần mềm
+## 2.1. Yêu cầu chức năng
+Mã | Yêu cầu | Tiêu chí nghiệm thu dự kiến
+FR01 | Đọc cảm biến | Nhận đúng OPEN/CLOSED và trạng thái ban đầu.
+FR02 | Chống nhiễu | Một lần mở hợp lệ tạo đúng một sự kiện; không lặp khi giữ mở.
+FR03 | Chụp ảnh | Tạo ảnh JPEG hợp lệ hoặc báo lỗi rõ ràng.
+FR04 | Điều khiển còi | Bật theo Armed và cấu hình; tự tắt theo thời gian.
+FR05 | Wi-Fi | Kết nối lại tự động, không chặn giám sát cửa.
+FR06 | Arm/Disarm | Áp dụng lệnh được xác thực; phản hồi trạng thái thực tế.
+FR07 | Firebase | Lưu ảnh và bản ghi sự kiện vào Cloud chính.
+FR08 | Supabase | Chuyển sang dự phòng khi lớp chính lỗi.
+FR09 | microSD | Lưu ảnh, metadata khi Cloud không dùng được.
+FR10 | Đồng bộ lại | Gửi Pending khi có mạng; không tạo bản ghi trùng.
+FR11 | Nhật ký | Có event_id, thời gian, trạng thái và lỗi.
+FR12 | Test từ xa | Nhận lệnh test còi, test ảnh; ACK kết quả.
+FR13 | Cấu hình | Thời gian hú, bật/tắt còi, thông báo.
+FR14 | Heartbeat | Báo trạng thái thiết bị và lần liên lạc gần nhất.
+FR15 | Khôi phục | Giữ cấu hình và hàng đợi SD sau reboot.
+---
+## 2.2. Yêu cầu phi chức năng
+Mục tiêu phát hiện/phản hồi tại thiết bị trong khoảng 1–2 giây; độ trễ gửi Cloud và FCM được đo riêng. Firmware cần tránh chặn vòng đọc cảm biến, giới hạn tài nguyên, chịu lỗi mạng, có nhật ký và kết nối HTTPS được xác thực. Không cam kết không mất dữ liệu tuyệt đối, thời lượng pin hay tốc độ thông báo khi chưa đo thực tế.
+# 3. Kiến trúc hệ thống và giao tiếp phần cứng
+## 3.1. Kiến trúc logic
+Lớp | Thành phần | Luồng xử lý
+Đầu vào | MC-38, lệnh App | Đọc tín hiệu và cấu hình bảo vệ.
+Xử lý biên | ESP32-CAM | Debounce, FSM, chụp ảnh, tạo event_id, điều khiển còi.
+Đầu ra | Buzzer, camera, microSD | Cảnh báo tại chỗ, ảnh JPEG, dữ liệu ngoại tuyến.
+Cloud chính | Firebase | Storage + Realtime DB; backend gửi FCM.
+Cloud dự phòng | Supabase | Storage + PostgreSQL; tiếp nhận độc lập khi Firebase lỗi.
+---
+## 3.2. Bảng cấu hình chân theo sơ đồ nhóm
+Linh kiện | Chân / chế độ | Yêu cầu kỹ thuật
+MC-38 | GPIO 13 ↔ GND | INPUT_PULLUP; kiểm tra mức logic và ngắt CHANGE.
+Buzzer 5V | GPIO 12 điều khiển | VCC từ UPS 5V, GND chung; driver tương thích 3,3V.
+Camera OV2640 | AI-Thinker pin map | Dùng đúng sơ đồ chân camera của board.
+microSD | SD_MMC 1-bit | CLK 14, CMD 15, D0 2 theo sơ đồ ESP32-CAM thông dụng; xác minh board.
+Nguồn | 5V và GND | UPS 5V; không đưa 5V vào chân GPIO hoặc 3,3V.
+---
+## 3.3. Điều kiện an toàn và giới hạn
+GPIO 12 là chân strapping, mức cao lúc reset có thể làm board không khởi động; cần xác nhận điện trở kéo và driver còi trước khi nối. GPIO 12/13 liên quan SD 4-bit; dùng chế độ 1-bit nhưng vẫn phải thử boot, camera và SD cùng lúc. Không cấp trực tiếp còi 5V từ GPIO. Dừng nạp/chạy nếu phát hiện nóng bất thường hoặc sụt áp.
+UPS chỉ duy trì nguồn thiết bị; khi router mất điện, ESP32 vẫn cần lưu cục bộ. Firmware không thể tự xác định mất điện lưới nếu UPS không cung cấp tín hiệu báo nguồn hoặc chưa có mạch đo bổ sung.
+# 4. Cài đặt môi trường VS Code
+## 4.1. Chuẩn bị và tạo project
+•  Cài Visual Studio Code; mở Extensions (Ctrl + Shift + X), cài PlatformIO IDE.
+•  Mở PlatformIO Home → New Project; Name: SnapDoor_IoT; Board: AI Thinker ESP32-CAM; Framework: Arduino.
+•  Chọn đường dẫn dự án, ví dụ D:\IoT\SnapDoor_IoT. Mở thư mục gốc bằng VS Code.
+•  Kết nối board qua đế ESP32-CAM-MB và cáp Micro-USB có truyền dữ liệu; xác định cổng COM.
+## 4.2. Cấu hình platformio.ini
+[env:esp32cam]
+platform = espressif32
+board = esp32cam
+framework = arduino
+monitor_speed = 115200
+upload_speed = 115200
+board_build.partitions = huge_app.csv
+lib_deps =
+    bblanchon/ArduinoJson
+Lưu ý: Cấu hình khởi đầu; sau khi build thành công, cố định phiên bản platform và thư viện theo môi trường của nhóm. huge_app là lựa chọn khi firmware lớn; đánh đổi dung lượng/khả năng OTA, cần xem bảng phân vùng.
+## 4.3. Lệnh thao tác trong PlatformIO Terminal
+pio device list
+pio run
+pio run -t upload
+pio device monitor -b 115200
+Nếu không thấy cổng COM, kiểm tra driver USB-UART, cáp và cổng USB; nếu upload lỗi, đóng Serial Monitor rồi kiểm tra chế độ nạp GPIO0/BOOT và reset theo đế nạp thực tế. Sau khi nạp, đưa board về chế độ chạy bình thường.
+## 4.4. Quản lý mã nguồn
+git init
+# Thêm .gitignore trước khi commit
+# .pio/ ; .vscode/ ; include/secrets.h
+# Tạo secrets.example.h chỉ chứa giá trị mẫu
+Tách nhánh tính năng (feature/sensor, feature/camera-sd, feature/cloud); merge sau khi review và kiểm thử. Không commit mật khẩu Wi-Fi, token thiết bị, dữ liệu ảnh riêng tư hoặc khóa quản trị.
+# 5. Cấu trúc mã nguồn và trách nhiệm module
+## 5.1. Cấu trúc thư mục đề xuất
+SnapDoor_IoT/
+  platformio.ini, README.md, .gitignore
+  include/  config.h, models.h, secrets.example.h, secrets.h
+  src/
+    main.cpp
+    hardware/  DoorSensor.h/.cpp, Camera.h/.cpp, Buzzer.h/.cpp
+    network/   WiFiManager.h/.cpp
+    cloud/     FirebaseService.h/.cpp, SupabaseService.h/.cpp
+    storage/   SDStorage.h/.cpp
+    services/  EventManager.h/.cpp, SyncManager.h/.cpp,
+               ConfigManager.h/.cpp
+  test/
+  docs/  API_CONTRACT.md, PINOUT.md, TEST_CASES.md
+## 5.2. Giao diện module (đề xuất)
+Module | Hàm / trách nhiệm
+DoorSensor | begin(), update(), isOpen(), onChange(): xác nhận trạng thái.
+Camera | begin(), capture(), release(): quản lý vòng đời buffer JPEG.
+Buzzer | begin(), start(ms), stop(), update(): điều khiển không chặn.
+WiFiManager | begin(), update(), isConnected(): tái kết nối có backoff.
+FirebaseService / SupabaseService | uploadImage(event, data), saveEvent(event), fetchConfig(): trả mã lỗi rõ ràng.
+SDStorage | begin(), savePending(), listPending(), load(), markSynced(): lưu và phục hồi.
+EventManager | createEvent(), enqueue(): mã sự kiện và metadata.
+SyncManager | processNew(), retryPending(): điều phối failover và gửi lại.
+ConfigManager | load(), apply(), persist(): kiểm tra và lưu NVS.
+main / models / config | Khởi tạo, điều phối, định nghĩa kiểu và tham số dùng chung.
+---
+## 5.3. Thư viện
+Arduino.h; esp_camera.h; SD_MMC.h và FS.h; WiFi.h, WiFiClientSecure.h, HTTPClient.h; ArduinoJson.h; Preferences.h; time.h; các API FreeRTOS có sẵn trong framework. Không cần AI/ML hoặc MQTT broker để triển khai phạm vi firmware cơ bản.
+# 6. Thuật toán phát hiện và điều khiển
+## 6.1. Phương pháp xử lý
+Event-driven kết hợp ngắt GPIO và debounce. ISR chỉ đặt cờ hoặc gửi thông báo vào task; không gọi camera, SD, HTTP hoặc delay trong ISR. Task cảm biến kiểm tra mức ổn định tối thiểu 50 ms (tham số đề xuất). Mở cửa hợp lệ là chuyển CLOSED → OPEN; chỉ phát sinh lại sau khi đã đóng ổn định.
+Trạng thái | Mức GPIO giả định | Hành động
+CLOSED | LOW | Theo dõi; cập nhật trạng thái.
+OPEN mới | LOW → HIGH | Tạo event; chụp ảnh; bật còi nếu cho phép.
+OPEN duy trì | HIGH | Không tạo sự kiện lặp.
+CLOSED mới | HIGH → LOW | Cập nhật trạng thái, sẵn sàng lần mở sau.
+---
+## 6.2. Máy trạng thái và quy tắc bảo vệ
+Chế độ | Cửa vừa mở | Còi | Ảnh / log | FCM
+ARMED | Có | Theo cấu hình | Có | Theo cấu hình
+DISARMED | Có | Tắt | Có (đề xuất) | Không
+Bất kỳ | Không | Theo timer/lệnh | Không tạo ảnh mới | Không
+---
+Đề xuất khi Disarm phải tắt còi đang hú ngay. Nếu Arm lúc cửa đã mở, App hiển thị cảnh báo trạng thái; không coi đó là cạnh mở mới nếu nhóm chưa quy định. Khi khởi động, đọc trạng thái cửa và cấu hình đã lưu; nếu cửa đang mở, có thể ghi sự kiện BOOT_OPEN riêng theo chính sách đã thống nhất.
+## 6.3. Mã giả thuật toán
+onStableDoorChange(old, new):
+    publishDoorState(new)
+    if old == CLOSED and new == OPEN:
+        event = createEvent(DOOR_OPEN, configSnapshot)
+        if event.armed and event.buzzerEnabled:
+            buzzer.start(config.buzzerDurationMs)
+        enqueueCapture(event)
+    // Buzzer.update() chạy độc lập; không delay 30 giây
+Lưu ý: Giới hạn vật lý: sự kiện mở ngắn hơn ngưỡng debounce có thể bị bỏ qua; cần đo và điều chỉnh theo cảm biến thực tế. Không tuyên bố loại bỏ hoàn toàn báo động giả.
+# 7. Lập trình cảm biến và còi trên VS Code
+## 7.1. Mã kiểm tra cảm biến (giai đoạn đầu)
+Đặt nội dung sau trong src/main.cpp. Đây là chương trình polling + debounce để kiểm tra phần cứng, chưa phải firmware hoàn chỉnh. Sau khi kiểm tra thành công, chuyển logic vào DoorSensor và bổ sung ngắt theo thiết kế.
+#include <Arduino.h>
+constexpr int DOOR_PIN = 13;
+constexpr uint32_t DEBOUNCE_MS = 50;
+bool stableState, lastReading;
+uint32_t changedAt = 0;
+void setup() {
+    Serial.begin(115200);
+    pinMode(DOOR_PIN, INPUT_PULLUP);
+    stableState = lastReading = digitalRead(DOOR_PIN);
+    changedAt = millis();
+    Serial.println(stableState ? "Door: OPEN" : "Door: CLOSED");
+}
+void loop() {
+    bool reading = digitalRead(DOOR_PIN);
+    if (reading != lastReading) {
+        lastReading = reading;
+        changedAt = millis();
+    }
+    if (millis() - changedAt >= DEBOUNCE_MS &&
+        reading != stableState) {
+        stableState = reading;
+        Serial.println(stableState ? "[EVENT] DOOR_OPEN"
+                                   : "[EVENT] DOOR_CLOSED");
+    }
+    delay(1);
+}
+## 7.2. Điều khiển còi không chặn
+// Mã giả: ACTIVE_LEVEL phải được xác nhận trên module thật.
+start(ms):  setOutput(ACTIVE_LEVEL); started = millis();
+            duration = ms; active = true;
+update():   if active && millis()-started >= duration: stop();
+stop():     setOutput(INACTIVE_LEVEL); active = false;
+Còi mặc định tắt khi khởi động. Giá trị 30 giây lấy theo giao diện mẫu App, cần giới hạn cấu hình hợp lệ. Kiểm thử module còi độc lập trước khi lắp cùng SD, và không giữ chân GPIO12 ở mức cao trong lúc boot.
+# 8. Camera, lưu trữ và xử lý đa nhiệm
+## 8.1. Camera OV2640 và bộ đệm
+Khởi tạo esp_camera bằng camera_config_t với pin map AI-Thinker; định dạng PIXFORMAT_JPEG. Bắt đầu với kích thước VGA, sau đó thử độ phân giải cao hơn nếu PSRAM, thời gian chụp và mạng đáp ứng. Chụp bằng esp_camera_fb_get(); kiểm tra con trỏ, độ dài và định dạng; giải phóng đúng một lần bằng esp_camera_fb_return() sau khi dữ liệu đã được dùng hoặc sao chép.
+## 8.2. Khởi tạo và lưu microSD
+// Ví dụ kiểm tra thẻ nhớ ở chế độ 1-bit
+#include <SD_MMC.h>
+if (!SD_MMC.begin("/sdcard", true)) {
+    Serial.println("[ERROR] SD init failed");
+}
+Sử dụng JPEG và JSON metadata. Ghi file tạm, kiểm tra số byte, đóng file, đổi tên và tạo dấu hoàn tất để phục hồi sau khởi động lại. Không coi một sự kiện là Pending hợp lệ nếu file ảnh hoặc metadata bắt buộc còn thiếu. Nếu camera lỗi, vẫn lưu/gửi sự kiện có image_status=ERROR; không giả lập ảnh thành công.
+## 8.3. Thiết kế FreeRTOS và hàng đợi
+Task | Trách nhiệm | Ưu tiên
+Sensor | Nhận tín hiệu, debounce, tạo event; gửi yêu cầu cho camera/còi. | Cao
+Alarm | Bật/tắt theo trạng thái và timer. | Cao
+Capture | Chụp ảnh, giao quyền sở hữu buffer cho worker. | Trung bình–cao
+Network | Kết nối, gửi mới, lấy config, heartbeat. | Trung bình
+Sync | Xử lý Pending có giới hạn tốc độ. | Thấp
+---
+Dùng queue có kích thước hữu hạn, mutex cho camera/SD và cấu hình dùng chung; không truyền con trỏ buffer đã giải phóng. Khi queue đầy, ưu tiên cảnh báo tại chỗ, thử lưu SD và ghi bộ đếm sự kiện thất bại nếu không lưu được. Mỗi lượt đồng bộ xử lý số lượng giới hạn để không chiếm toàn bộ tài nguyên.
+Lưu ý: Có thể triển khai phiên bản đầu bằng loop không chặn và worker mạng riêng; chỉ tách thêm task sau khi đo thấy cần thiết.
+# 9. Thiết kế giao tiếp Firebase và Supabase
+## 9.1. Kiến trúc tích hợp
+Firmware dùng HTTPS REST API qua Wi-Fi 2,4 GHz. Firebase là kênh chính (Storage lưu JPEG, Realtime Database lưu log và cấu hình, FCM do backend phát). Supabase là kênh dự phòng (Storage + PostgreSQL). Hai endpoint tiếp nhận phải độc lập để sự cố Firebase không chặn đường dự phòng.
+## 9.2. API contract đề xuất cho nhóm Cloud & App
+Method / endpoint | Đầu vào và kết quả mong đợi
+GET /api/devices/{id}/config | Token thiết bị; JSON cấu hình, config_version.
+POST /api/devices/{id}/heartbeat | door_status, armed_applied, pending_count, health; 2xx.
+PUT /api/events/{event_id}/image | Content-Type: image/jpeg; trả object_path hoặc lỗi.
+PUT /api/events/{event_id} | JSON metadata; upsert theo event_id; trả xác nhận.
+GET /api/devices/{id}/commands | Danh sách lệnh chưa thực hiện; command_id, type, expires_at.
+POST /api/commands/{id}/ack | Trạng thái EXECUTED/FAILED và mã lỗi.
+---
+Các endpoint trên là giao diện tự thiết kế, không phải endpoint Firebase/Supabase có sẵn. Nhóm Cloud cần cung cấp URL, cơ chế xác thực và schema thật. Có thể triển khai qua backend/Edge Function tương ứng hoặc adapter dịch vụ đã thống nhất.
+## 9.3. Quy ước xử lý HTTP
+Kết quả | Cách xử lý
+2xx | Chỉ thành công khi đáp ứng đúng hợp đồng và xác nhận lưu bền.
+401/403 | Lỗi xác thực/quyền; không retry vô hạn; báo lỗi và lưu dự phòng.
+408/429/5xx, timeout | Lỗi tạm thời: chuyển kênh dự phòng hoặc backoff.
+4xx khác | Kiểm tra schema, kích thước, đường dẫn; lưu lỗi, tránh vòng lặp.
+---
+Không nhúng service account, khóa quản trị hoặc service_role vào firmware. Dùng token riêng theo thiết bị và phân quyền tối thiểu; xác minh chứng chỉ TLS, không dùng setInsecure() cho bản triển khai. Ảnh nên nằm trong bucket riêng tư, App truy cập qua cơ chế được cấp quyền.
+# 10. Mô hình dữ liệu, cấu hình và thời gian
+## 10.1. Cấu hình thiết bị (JSON minh họa)
+{
+  "device_id": "SD001", "armed": true,
+  "buzzer_enabled": true, "buzzer_duration": 30,
+  "notification_enabled": true, "config_version": 1
+}
+## 10.2. Sự kiện (JSON minh họa)
+{
+  "event_id": "SD001-000001", "device_id": "SD001",
+  "event_type": "DOOR_OPEN", "door_status": "OPEN",
+  "timestamp": "2026-12-01T00:00:00+07:00", "time_valid": true,
+  "armed": true, "buzzer": true, "image_status": "OK",
+  "image_path": "events/SD001-000001.jpg",
+  "storage_provider": "firebase", "sync_status": "SYNCED"
+}
+Lưu ý: Dữ liệu mẫu chỉ nhằm thống nhất giao diện; không phải dữ liệu thực nghiệm. Tên event_id chỉ minh họa; khi triển khai dùng device_id + UUID ngẫu nhiên hoặc bộ đếm bền vững chống trùng sau reboot.
+## 10.3. Quy tắc đồng bộ trạng thái
+App ghi desired config; thiết bị lấy cấu hình theo phiên bản, kiểm tra kiểu dữ liệu và giới hạn, áp dụng rồi phản hồi applied config/version. Lưu cấu hình hợp lệ gần nhất vào Preferences/NVS khi thay đổi, không ghi mỗi vòng lặp. Khi offline, tiếp tục với cấu hình gần nhất; App phải phân biệt yêu cầu chưa được thiết bị áp dụng và trạng thái đã xác nhận.
+## 10.4. Đồng bộ thời gian và điều khiển từ xa
+Đồng bộ NTP khi có mạng; ưu tiên lưu UTC và hiển thị theo múi giờ ở App. Nếu chưa đồng bộ sau reboot, ghi timestamp=null, time_valid=false, boot_id và uptime_ms; backend có thể lưu received_at riêng nhưng không thay thế thời điểm xảy ra bằng giờ nhận. Lệnh test còi/test ảnh cần command_id, thời hạn, ACK và chống thực hiện lặp; lệnh cũ hết hạn không được chạy lại.
+# 11. Dự phòng, hàng đợi và phục hồi lỗi
+## 11.1. Thuật toán dự phòng ba lớp
+processEvent(event, jpeg):
+    if wifiConnected():
+        if firebase.saveImageAndEvent(event, jpeg): return SYNCED
+        if supabase.saveImageAndEvent(event, jpeg): return SYNCED
+    if sd.savePending(event, jpeg): return PENDING
+    logStorageFailure(event.id); return FAILED
+Giữ nguyên thứ tự ưu tiên của slide 17. Một lớp thành công khi cả ảnh (nếu có) và metadata được xác nhận; không gửi lớp sau khi đã thành công. Nếu Wi-Fi mất, bỏ qua hai bước Cloud. Sự cố giữa lúc upload ảnh và ghi log cần retry cùng event_id; App hợp nhất lịch sử theo ID nếu hai Cloud cùng lưu do mất ACK.
+Hình 2. Luồng dự phòng và tái đồng bộ đề xuất theo slide 17 và 21.
+## 11.2. Cấu trúc lưu trữ ngoại tuyến
+/pending/SD001-000001.jpg
+/pending/SD001-000001.json
+/pending/SD001-000001.ready
+/logs/system.log
+/synced/
+Đọc các file .ready hợp lệ theo thứ tự tạo; chuyển sang SYNCED hoặc xóa theo chính sách sau khi Cloud xác nhận. Không xóa Pending chưa gửi để nhường chỗ một cách âm thầm. Nếu thẻ đầy hoặc hỏng, báo trạng thái lỗi, hạn chế lưu và giữ chức năng phát hiện/còi.
+## 11.3. Thử lại và chống trùng
+Lần retry | 1 | 2 | 3 | 4 | 5 trở đi
+Khoảng chờ đề xuất | 5s | 10s | 20s | 40s | 60s tối đa
+---
+Backoff có thể thêm jitter; giới hạn timeout, số lần retry ngay và thời gian chờ. Khi mạng trở lại, ưu tiên sự kiện mới nhưng vẫn dành lượt cho Pending. Dùng upsert và object path cố định theo event_id. Cloud chống gửi FCM trùng; lưu riêng trạng thái thông báo so với trạng thái lưu ảnh.
+## 11.4. Cải tiến độ bền dữ liệu (tùy chọn)
+Lưu tạm ảnh vào SD trước khi upload (durable outbox) giảm nguy cơ mất ảnh khi mất nguồn giữa chừng. Đây là cải tiến so với cloud-first gốc, làm tăng ghi thẻ và độ trễ. Chỉ áp dụng sau khi nhóm thống nhất; thứ tự ưu tiên đích Cloud vẫn Firebase → Supabase → Pending SD.
+# 12. Quy trình thực hiện và phân công triển khai
+## 12.1. Roadmap đề xuất (14 ngày, không phải lịch đã chốt)
+Giai đoạn | Ngày | Việc thực hiện / điều kiện hoàn thành
+1. Môi trường | 1 | Tạo project, build, upload, Serial Monitor.
+2. Cảm biến | 2–3 | Mở/đóng đúng, debounce; bổ sung ISR.
+3. Buzzer | 2–3 | Kiểm tra driver, bật/tắt, timer không chặn.
+4. Camera | 3–4 | Chụp JPEG, thử chất lượng và buffer.
+5. microSD | 4–5 | SD 1-bit, lưu/đọc ảnh và JSON, reboot.
+6. EventManager | 5–6 | Kết hợp FSM, mã sự kiện, ảnh và còi.
+7. Wi-Fi | 6–7 | Kết nối, mất mạng, reconnect, NTP.
+8. Firebase | 7–8 | Upload + metadata, lỗi có kiểm soát.
+9. Supabase | 8–9 | Kích hoạt dự phòng khi Firebase lỗi.
+10. Offline Sync | 9–11 | Lưu Pending, retry, chống trùng, phục hồi.
+11. App | 11–12 | Config, heartbeat, command ACK và FCM.
+12. Kiểm thử | 12–14 | Kiểm thử tích hợp, ghi minh chứng, bàn giao.
+---
+## 12.2. Phân công trong nhóm phần mềm (3 người)
+Thành viên | Phụ trách | Bàn giao
+Người 1 | Sensor, Buzzer, FSM, Config | Module thiết bị và test GPIO.
+Người 2 | Camera, SD, EventManager | Ảnh JPEG, hàng đợi và log.
+Người 3 | Wi-Fi, Firebase/Supabase, Sync | Adapter Cloud, giao diện API, retry.
+---
+Thống nhất models.h, config.h và API_CONTRACT.md ngay đầu dự án. Trong thời gian Cloud chưa sẵn sàng, kiểm thử bằng adapter giả lập thành công/thất bại có log rõ ràng; không dùng kết quả mock làm minh chứng kết nối Cloud thật. Mỗi thành viên review module của nhau trước khi merge.
+# 13. Kế hoạch kiểm thử và đánh giá
+## 13.1. Bộ test case (chưa thực hiện)
+ID | Kịch bản | Kết quả mong đợi
+TC01 | Mở/đóng cửa | Đúng OPEN/CLOSED.
+TC02 | Giữ cửa mở | Một event duy nhất.
+TC03 | Nhiễu ngắn | Không xác nhận cạnh không ổn định.
+TC04 | Armed / mở | Chụp ảnh và còi theo cấu hình.
+TC05 | Disarmed / mở | Không hú; ảnh/log theo chính sách.
+TC06 | Hết timer / Disarm | Tắt còi đúng quy tắc.
+TC07 | Chụp JPEG / SD 1-bit | Ảnh mở được, GPIO không xung đột.
+TC08 | Firebase bình thường | Ảnh và log xác nhận; không fallback.
+TC09 | Firebase lỗi | Supabase nhận cùng event_id.
+TC10 | Cả hai Cloud lỗi | Lưu Pending vào SD.
+TC11 | Mất Wi-Fi | Vẫn cảm biến, camera, còi, lưu SD.
+TC12 | Khôi phục Wi-Fi | Đồng bộ Pending, không xóa sớm.
+TC13 | Mất ACK / retry | Không tạo lịch sử/FCM trùng.
+TC14 | SD đầy/hỏng | Báo lỗi, giám sát vẫn hoạt động.
+TC15 | Reboot | Khôi phục config và Pending.
+TC16 | Ngắt adapter | UPS duy trì nếu đủ nguồn; ghi kết quả.
+TC17 | App đổi cấu hình | ACK đúng; phản ánh version áp dụng.
+TC18 | Test từ xa, lệnh cũ | Thực hiện hợp lệ; từ chối hết hạn.
+TC19 | Camera lỗi | Log lỗi; còi vẫn hoạt động.
+TC20 | Mở liên tiếp / queue đầy | Không treo, ghi nhận quá tải.
+---
+## 13.2. Phương pháp đo
+Ghi t0 cạnh cảm biến, t1 xác nhận, t2 ảnh sẵn sàng, t3 Cloud ACK, t4 App nhận. Độ trễ phát hiện = t1−t0; chụp = t2−t1; upload = t3−t2; end-to-end = t4−t0 (đồng bộ đồng hồ). Tỷ lệ phát hiện đúng = số lần phát hiện đúng / số lần mở thử; tỷ lệ đồng bộ = số Pending đã gửi / tổng Pending thử. Lặp nhiều lần, ghi điều kiện mạng và báo trung vị/giá trị lớn nhất; không tạo số liệu khi chưa thử.
+# 14. Bàn giao, rủi ro và bước tiếp theo
+## 14.1. Checklist sản phẩm
+□  Project VS Code đầy đủ, cấu hình PlatformIO và mã nguồn theo module.
+□  Firmware .bin đã build; hướng dẫn nạp, cấu hình Wi-Fi và xác thực.
+□  README, bảng GPIO đã xác nhận, sơ đồ thuật toán, API contract.
+□  Test case có PASS/FAIL, log Serial, ảnh minh chứng Firebase/Supabase/SD.
+□  Kết quả đo độ trễ, thử UPS và khôi phục mạng; mô tả hạn chế thực tế.
+## 14.2. Các quyết định và rủi ro cần chốt
+Vấn đề | Việc cần thống nhất
+GPIO12, GPIO13, SD | Phần cứng xác nhận driver 3,3V, mức boot, SD 1-bit.
+Arm/Disarm | Chốt có chụp khi Disarmed không; quyền riêng tư.
+Cloud / chi phí | Kiểm tra gói Firebase Storage và hạn mức hiện hành; URL và token thật.
+App dự phòng | App phải đọc lịch sử cả hai nguồn và loại trùng, không chỉ fallback khi GET lỗi.
+Thông báo FCM | Backend tin cậy gửi; nếu Firebase gián đoạn, FCM có thể không đến ngay.
+Mất điện / router | Không cam kết thời lượng pin hoặc thông báo mất điện khi thiếu tín hiệu UPS/mạng.
+MQTT trên mockup | Slide 20 ghi MQTT; đề xuất REST, thống nhất trước khi triển khai.
+---
+## 14.3. Kết luận và việc thực hiện ngay
+Bắt đầu tạo project, chạy chương trình MC-38 ở mục 7 và xác nhận mức GPIO thực tế. Sau đó tích hợp còi, camera, SD trước khi gọi Cloud. Tài liệu này là thiết kế kỹ thuật và hướng dẫn thực hiện; chưa có firmware hoàn chỉnh, endpoint thật hoặc kết quả kiểm thử thiết bị.
+## 14.4. Tài liệu căn cứ
+Tài liệu nội bộ nhóm: iot.pptx (slide 4–10, 17–22); ảnh phân công; sơ đồ SnapDoor IoT; bảng đấu nối chân chi tiết. Các thông số và API ghi “đề xuất” cần xác nhận khi thực hiện.
+[inline images: 2]
