@@ -1,0 +1,4 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT\docs\live_camera\testing\SnapDoor_IoT_V1.1_Software_Test_Results.xlsx.inspect.ndjson
+{"kind":"region","sheet":"Summary","address":"B18:F19","rows":2,"cols":5,"nonEmpty":10,"text":10,"maxTextLength":19,"preview":[["Software host total","225","225","0","0"],["Acceptance total","81","0","0","81"]],"previewAddress":"B18:F19","previewRows":2,"previewCols":5}
+EXPORTED C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT\docs\live_camera\testing\SnapDoor_IoT_V1.1_Software_Test_Results.xlsx SHEETS 14

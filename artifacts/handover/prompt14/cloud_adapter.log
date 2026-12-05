@@ -1,0 +1,15 @@
+test_duplicate_idempotent (__main__.AdapterMockIntegration.test_duplicate_idempotent) ... ok
+test_firebase_full_commit (__main__.AdapterMockIntegration.test_firebase_full_commit) ... ok
+test_http_401_and_429 (__main__.AdapterMockIntegration.test_http_401_and_429) ... ok
+test_http_403_409_413_500_503 (__main__.AdapterMockIntegration.test_http_403_409_413_500_503) ... ok
+test_image_committed_metadata_failed (__main__.AdapterMockIntegration.test_image_committed_metadata_failed) ... ok
+test_invalid_json_ack_never_commits (__main__.AdapterMockIntegration.test_invalid_json_ack_never_commits) ... ok
+test_lost_ack_retry_same_id (__main__.AdapterMockIntegration.test_lost_ack_retry_same_id) ... ok
+test_lost_image_ack_retry_same_id (__main__.AdapterMockIntegration.test_lost_image_ack_retry_same_id) ... ok
+test_metadata_only_camera_error (__main__.AdapterMockIntegration.test_metadata_only_camera_error) ... ok
+test_supabase_independent_commit (__main__.AdapterMockIntegration.test_supabase_independent_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 15.152s
+
+OK

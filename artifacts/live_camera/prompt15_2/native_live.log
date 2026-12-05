@@ -1,0 +1,22 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 13 tests
+
+Processing test_native_live in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_live\test_main.cpp:180: test_real_p256_signature_and_claims	[PASSED]
+test\test_native_live\test_main.cpp:181: test_claim_context_and_boundaries	[PASSED]
+test\test_native_live\test_main.cpp:182: test_session_duplicate_busy_and_stop	[PASSED]
+test\test_native_live\test_main.cpp:183: test_pause_expiry_rollover_and_gate	[PASSED]
+test\test_native_live\test_main.cpp:184: test_disconnect_disarm_revoke_wifi_reboot	[PASSED]
+test\test_native_live\test_main.cpp:185: test_slot_copy_releases_driver_before_sender	[PASSED]
+test\test_native_live\test_main.cpp:186: test_slot_busy_stale_and_allocation_failure	[PASSED]
+test\test_native_live\test_main.cpp:187: test_priority_order	[PASSED]
+-------------- native:test_native_live [PASSED] Took 5.59 seconds --------------
+
+=================================== SUMMARY ===================================
+Environment    Test              Status    Duration
+-------------  ----------------  --------  ------------
+native         test_native_live  PASSED    00:00:05.590
+================== 8 test cases: 8 succeeded in 00:00:05.590 ==================

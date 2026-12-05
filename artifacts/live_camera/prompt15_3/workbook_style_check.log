@@ -1,0 +1,76 @@
+{
+  "workbook": "docs\\live_camera\\testing\\SnapDoor_IoT_V1.1_Software_Test_Results.xlsx",
+  "expected": "Helvetica Neue",
+  "pass": false,
+  "checked": {
+    "titleRanges": 1,
+    "theme": 2,
+    "normal": 1,
+    "worksheets": 14,
+    "cells": 2872,
+    "ordinaryTableRows": 6
+  },
+  "titleRanges": {
+    "Summary!B2:H2": {
+      "expectedColumns": 7,
+      "missing": [],
+      "extendsTo": []
+    }
+  },
+  "gutters": {
+    "Summary": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    }
+  },
+  "resultBodies": {},
+  "periodHeaders": {},
+  "supportingLabels": {},
+  "neutralHeaders": [],
+  "centerValues": {},
+  "authoredProse": {},
+  "stackedText": {},
+  "decisionFontSizes": {
+    "Summary": {
+      "bodySizePt": 10,
+      "checkedCells": 65
+    }
+  },
+  "violations": {
+    "cells": 32,
+    "tableRowHeight": 6,
+    "decisionFontSize": 40
+  },
+  "examples": {
+    "cells": [
+      "Summary!C9: Carlito",
+      "Summary!D9: Carlito",
+      "Summary!E9: Carlito",
+      "Summary!F9: Carlito",
+      "Summary!C10: Carlito"
+    ],
+    "tableRowHeight": [
+      "Summary!5: 20 pt; set this single-line table row to 14 pt",
+      "Summary!6: 22 pt; set this single-line table row to 14 pt",
+      "Summary!7: 22 pt; set this single-line table row to 14 pt",
+      "Summary!8: 22 pt; set this single-line table row to 14 pt",
+      "Summary!18: 22 pt; set this single-line table row to 14 pt"
+    ],
+    "decisionFontSize": [
+      "Summary!C9: 11 pt; ordinary body 10 pt",
+      "Summary!B9: 11 pt; ordinary body 10 pt",
+      "Summary!D9: 11 pt; ordinary body 10 pt",
+      "Summary!E9: 11 pt; ordinary body 10 pt",
+      "Summary!F9: 11 pt; ordinary body 10 pt"
+    ]
+  },
+  "coverGeometry": {},
+  "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check.",
+  "printLayout": {
+    "pass": true,
+    "mismatchedParts": []
+  }
+}

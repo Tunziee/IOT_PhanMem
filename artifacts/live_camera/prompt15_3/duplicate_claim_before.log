@@ -1,0 +1,27 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 14 tests
+
+Processing test_native_live_transport in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_live_transport\test_main.cpp:244: test_decoder_and_real_signature	[PASSED]
+test\test_native_live_transport\test_main.cpp:68: test_duplicate_capability_claim_rejected: Expected FALSE Was TRUE	[FAILED]
+test\test_native_live_transport\test_main.cpp:246: test_start_status_stop_replay_and_ownership	[PASSED]
+test\test_native_live_transport\test_main.cpp:247: test_malformed_missing_auth_and_policy	[PASSED]
+test\test_native_live_transport\test_main.cpp:248: test_disconnect_wifi_and_allocation_failure	[PASSED]
+test\test_native_live_transport\test_main.cpp:249: test_request_revocation_does_not_stop_other_session	[PASSED]
+test\test_native_live_transport\test_main.cpp:250: test_priority_and_invalid_frame	[PASSED]
+test\test_native_live_transport\test_main.cpp:251: test_disarm_and_monotonic_session_deadline	[PASSED]
+test\test_native_live_transport\test_main.cpp:252: test_slot_busy_and_generation_cancel	[PASSED]
+test\test_native_live_transport\test_main.cpp:253: test_send_policy_chunks_and_socket_failure_mock	[PASSED]
+test\test_native_live_transport\test_main.cpp:254: test_send_policy_deadline_and_cancel_mock	[PASSED]
+Program received signal CTRL_BREAK_EVENT (None)
+-------- native:test_native_live_transport [ERRORED] Took 2.62 seconds --------
+
+=================================== SUMMARY ===================================
+Environment    Test                        Status    Duration
+-------------  --------------------------  --------  ------------
+native         test_native_live_transport  ERRORED   00:00:02.624
+
+============ 12 test cases: 1 failed, 10 succeeded in 00:00:02.624 ============

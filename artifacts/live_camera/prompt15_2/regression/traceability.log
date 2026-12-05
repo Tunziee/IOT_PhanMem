@@ -1,0 +1,1 @@
+OK: 49 TC, 15 FR; NFR-only=['TC_ENV_001', 'TC_PWR_001', 'TC_PERF_001', 'TC_PERF_002', 'TC_SEC_001']; thin=['FR14']; native=38; mock=15

@@ -35,6 +35,9 @@ GoogleService-Info.plist
 *.log
 !artifacts/build_logs/*.log
 !artifacts/test_logs/*.log
+!artifacts/live_camera/**/*.log
+!artifacts/handover/**/*.log
+!artifacts/qc/**/*.log
 artifacts/test_logs/*serial*.log
 artifacts/test_logs/private/
 # Ảnh chụp thật từ thiết bị (riêng tư)

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 240, in _get_main_module_details
+  File "<frozen runpy>", line 142, in _get_module_details
+ImportError: No module named __main__
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT\work\prompt15_3\run_formatter_windows.py", line 10, in <module>
+    runpy.run_path(tool, run_name="__main__")
+  File "<frozen runpy>", line 300, in run_path
+  File "<frozen runpy>", line 243, in _get_main_module_details
+ImportError: can't find '__main__' module in 'docs/live_camera/testing/SnapDoor_IoT_V1.1_Software_Test_Results.xlsx'

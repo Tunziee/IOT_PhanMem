@@ -1,0 +1,31 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 14 tests
+
+Processing test_native_live_transport in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_live_transport\test_main.cpp:329: test_decoder_and_real_signature	[PASSED]
+test\test_native_live_transport\test_main.cpp:330: test_duplicate_capability_claim_rejected	[PASSED]
+test\test_native_live_transport\test_main.cpp:331: test_decoder_rejects_escaped_duplicate_and_unknown_claim	[PASSED]
+test\test_native_live_transport\test_main.cpp:332: test_decoder_rejects_malformed_base64_and_wrong_types	[PASSED]
+test\test_native_live_transport\test_main.cpp:333: test_start_body_boundaries_and_duplicate_keys	[PASSED]
+test\test_native_live_transport\test_main.cpp:334: test_start_body_and_path_reject_bad_requests	[PASSED]
+test\test_native_live_transport\test_main.cpp:335: test_bearer_header_exact_scheme_and_limit	[PASSED]
+test\test_native_live_transport\test_main.cpp:336: test_send_deadline_before_at_after_and_rollover	[PASSED]
+test\test_native_live_transport\test_main.cpp:337: test_start_status_stop_replay_and_ownership	[PASSED]
+test\test_native_live_transport\test_main.cpp:338: test_malformed_missing_auth_and_policy	[PASSED]
+test\test_native_live_transport\test_main.cpp:339: test_disconnect_wifi_and_allocation_failure	[PASSED]
+test\test_native_live_transport\test_main.cpp:340: test_request_revocation_does_not_stop_other_session	[PASSED]
+test\test_native_live_transport\test_main.cpp:341: test_priority_and_invalid_frame	[PASSED]
+test\test_native_live_transport\test_main.cpp:342: test_disarm_and_monotonic_session_deadline	[PASSED]
+test\test_native_live_transport\test_main.cpp:343: test_slot_busy_and_generation_cancel	[PASSED]
+test\test_native_live_transport\test_main.cpp:344: test_send_policy_chunks_and_socket_failure_mock	[PASSED]
+test\test_native_live_transport\test_main.cpp:345: test_send_policy_deadline_and_cancel_mock	[PASSED]
+--------- native:test_native_live_transport [PASSED] Took 7.38 seconds ---------
+
+=================================== SUMMARY ===================================
+Environment    Test                        Status    Duration
+-------------  --------------------------  --------  ------------
+native         test_native_live_transport  PASSED    00:00:07.375
+================= 17 test cases: 17 succeeded in 00:00:07.375 =================

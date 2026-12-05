@@ -1,0 +1,31 @@
+{
+  "workbook": "docs\\live_camera\\testing\\SnapDoor_IoT_V1.1_Software_Test_Results.xlsx",
+  "expected": "Helvetica Neue",
+  "pass": true,
+  "checked": {
+    "titleRanges": 0,
+    "theme": 2,
+    "normal": 1,
+    "worksheets": 14,
+    "cells": 2872
+  },
+  "titleRanges": {},
+  "gutters": {},
+  "resultBodies": {},
+  "periodHeaders": {},
+  "supportingLabels": {},
+  "neutralHeaders": [],
+  "centerValues": {},
+  "authoredProse": {},
+  "stackedText": {},
+  "decisionFontSizes": {
+    "Summary": {
+      "bodySizePt": 10,
+      "checkedCells": 65
+    }
+  },
+  "violations": {},
+  "examples": {},
+  "coverGeometry": {},
+  "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check."
+}

@@ -1,0 +1,60 @@
+{
+  "workbook": "docs\\live_camera\\testing\\SnapDoor_IoT_V1.1_Software_Test_Results.xlsx",
+  "expected": "Helvetica Neue",
+  "pass": false,
+  "checked": {
+    "titleRanges": 1,
+    "theme": 2,
+    "normal": 1,
+    "worksheets": 14,
+    "cells": 2872,
+    "ordinaryTableRows": 14
+  },
+  "titleRanges": {
+    "Summary!B2:H2": {
+      "expectedColumns": 7,
+      "missing": [],
+      "extendsTo": []
+    }
+  },
+  "gutters": {
+    "Summary": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    }
+  },
+  "resultBodies": {},
+  "periodHeaders": {},
+  "supportingLabels": {},
+  "neutralHeaders": [],
+  "centerValues": {},
+  "authoredProse": {},
+  "stackedText": {},
+  "decisionFontSizes": {
+    "Summary": {
+      "bodySizePt": 10,
+      "checkedCells": 65
+    }
+  },
+  "violations": {
+    "tableRowHeight": 14
+  },
+  "examples": {
+    "tableRowHeight": [
+      "Summary!5: 20 pt; set this single-line table row to 14 pt",
+      "Summary!6: 22 pt; set this single-line table row to 14 pt",
+      "Summary!7: 22 pt; set this single-line table row to 14 pt",
+      "Summary!8: 22 pt; set this single-line table row to 14 pt",
+      "Summary!9: 22 pt; set this single-line table row to 14 pt"
+    ]
+  },
+  "coverGeometry": {},
+  "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check.",
+  "printLayout": {
+    "pass": true,
+    "mismatchedParts": []
+  }
+}

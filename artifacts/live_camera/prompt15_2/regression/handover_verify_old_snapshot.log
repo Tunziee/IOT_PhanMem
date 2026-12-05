@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT\qc\prompt12_1\verify_handover.py", line 43, in <module>
+    assert not (final / "SnapDoor_IoT_Bug_Report.xlsx").exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

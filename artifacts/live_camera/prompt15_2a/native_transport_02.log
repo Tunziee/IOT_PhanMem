@@ -1,0 +1,22 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 14 tests
+
+Processing test_native_live_transport in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_live_transport\test_main.cpp:198: test_decoder_and_real_signature	[PASSED]
+test\test_native_live_transport\test_main.cpp:199: test_start_status_stop_replay_and_ownership	[PASSED]
+test\test_native_live_transport\test_main.cpp:200: test_malformed_missing_auth_and_policy	[PASSED]
+test\test_native_live_transport\test_main.cpp:201: test_disconnect_wifi_and_allocation_failure	[PASSED]
+test\test_native_live_transport\test_main.cpp:202: test_request_revocation_does_not_stop_other_session	[PASSED]
+test\test_native_live_transport\test_main.cpp:203: test_priority_and_invalid_frame	[PASSED]
+test\test_native_live_transport\test_main.cpp:204: test_disarm_and_monotonic_session_deadline	[PASSED]
+test\test_native_live_transport\test_main.cpp:205: test_slot_busy_and_generation_cancel	[PASSED]
+--------- native:test_native_live_transport [PASSED] Took 6.19 seconds ---------
+
+=================================== SUMMARY ===================================
+Environment    Test                        Status    Duration
+-------------  --------------------------  --------  ------------
+native         test_native_live_transport  PASSED    00:00:06.190
+================== 8 test cases: 8 succeeded in 00:00:06.190 ==================

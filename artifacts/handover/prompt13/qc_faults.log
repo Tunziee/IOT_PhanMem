@@ -1,0 +1,20 @@
+PASS save pending
+PASS quarantine 16 full fails closed
+PASS corrupt ack remains untrusted
+PASS JPEG JSON ready unchanged after exhaustion
+PASS post-rename readback reports failure
+PASS post-rename marker valid after reboot
+PASS post-rename retry idempotent
+PASS post-rename provider conflict
+PASS post-rename payload unchanged
+PASS parse command
+PASS accept before expiry
+PASS make deadline
+PASS before monotonic boundary
+PASS at monotonic boundary
+PASS UTC exact deadline
+PASS UTC rollback
+PASS wrong device
+PASS policy blocked
+PASS duplicate not reaccepted
+TOTAL 19/19

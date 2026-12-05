@@ -1,0 +1,31 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 12 tests
+
+Processing test_native_storage in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_storage\test_main.cpp:285: test_save_ready_and_read_both_files	[PASSED]
+test\test_native_storage\test_main.cpp:286: test_capture_error_is_metadata_only	[PASSED]
+test\test_native_storage\test_main.cpp:287: test_reject_duplicate_and_path_traversal	[PASSED]
+test\test_native_storage\test_main.cpp:288: test_bad_metadata_and_jpeg_rejected_before_write	[PASSED]
+test\test_native_storage\test_main.cpp:289: test_card_full_never_writes_ready	[PASSED]
+test\test_native_storage\test_main.cpp:290: test_partial_write_and_rename_failure_remain_incomplete	[PASSED]
+test\test_native_storage\test_main.cpp:291: test_corrupt_file_or_missing_image_is_not_ready	[PASSED]
+test\test_native_storage\test_main.cpp:292: test_missing_card_and_unfinished_crash_state	[PASSED]
+test\test_native_storage\test_main.cpp:293: test_ack_marker_survives_reboot_without_removing_pending	[PASSED]
+test\test_native_storage\test_main.cpp:294: test_partial_ack_write_never_claims_synced	[PASSED]
+test\test_native_storage\test_main.cpp:295: test_corrupt_ack_recovery_preserves_event_and_conflict	[PASSED]
+test\test_native_storage\test_main.cpp:296: test_ack_rename_and_read_failure_retry_without_false_ack	[PASSED]
+test\test_native_storage\test_main.cpp:297: test_ack_readback_failure_does_not_claim_local_ack	[PASSED]
+test\test_native_storage\test_main.cpp:298: test_corrupt_ack_quarantine_rename_failure_is_non_destructive	[PASSED]
+test\test_native_storage\test_main.cpp:299: test_ack_final_readback_failure_is_durable_after_reboot	[PASSED]
+test\test_native_storage\test_main.cpp:300: test_ack_full_card_does_not_touch_event	[PASSED]
+test\test_native_storage\test_main.cpp:301: test_terminal_block_marker_survives_reboot	[PASSED]
+------------ native:test_native_storage [PASSED] Took 2.34 seconds ------------
+
+=================================== SUMMARY ===================================
+Environment    Test                 Status    Duration
+-------------  -------------------  --------  ------------
+native         test_native_storage  PASSED    00:00:02.342
+================= 17 test cases: 17 succeeded in 00:00:02.342 =================

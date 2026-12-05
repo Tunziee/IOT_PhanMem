@@ -1,0 +1,5 @@
+MANIFEST PASS 576 files; two self-referential manifest files excluded
+SOURCE PASS 372 files; PlatformIO project root present
+SECRET SCAN PASS prohibited filenames/private-key payloads absent; binary TLS parser markers ignored; example values are placeholders
+WORKBOOK PASS 195 software tests, 49 original acceptance rows NOT RUN, 3 defect rows
+EVIDENCE PASS build/regression exits, binary hashes, profile isolation and GPIO12 lock

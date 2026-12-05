@@ -1,0 +1,26 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 13 tests
+
+Processing test_native_live in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_live\test_main.cpp:243: test_real_p256_signature_and_claims	[PASSED]
+test\test_native_live\test_main.cpp:244: test_claim_context_and_boundaries	[PASSED]
+test\test_native_live\test_main.cpp:245: test_signed_wrong_scope_and_permission	[PASSED]
+test\test_native_live\test_main.cpp:246: test_session_duplicate_busy_and_stop	[PASSED]
+test\test_native_live\test_main.cpp:247: test_pause_expiry_rollover_and_gate	[PASSED]
+test\test_native_live\test_main.cpp:248: test_clock_rollback_and_camera_error	[PASSED]
+test\test_native_live\test_main.cpp:249: test_disconnect_disarm_revoke_wifi_reboot	[PASSED]
+test\test_native_live\test_main.cpp:250: test_slot_copy_releases_driver_before_sender	[PASSED]
+test\test_native_live\test_main.cpp:251: test_slot_busy_stale_and_allocation_failure	[PASSED]
+test\test_native_live\test_main.cpp:252: test_slot_rejects_bad_and_oversize_jpeg	[PASSED]
+test\test_native_live\test_main.cpp:253: test_priority_order	[PASSED]
+test\test_native_live\test_main.cpp:254: test_replay_ledger_fails_closed_when_full	[PASSED]
+-------------- native:test_native_live [PASSED] Took 2.68 seconds --------------
+
+=================================== SUMMARY ===================================
+Environment    Test              Status    Duration
+-------------  ----------------  --------  ------------
+native         test_native_live  PASSED    00:00:02.678
+================= 12 test cases: 12 succeeded in 00:00:02.678 =================

@@ -1,0 +1,28 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 12 tests
+
+Processing test_native_event_pipeline in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_event_pipeline\test_main.cpp:258: test_id_restart_and_validation	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:259: test_id_fail_closed_and_rollover	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:260: test_event_snapshot_no_duplicate_and_reopen	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:261: test_boot_open_and_disarmed_deferred	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:262: test_queue_full_and_alarm_intent_survives	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:263: test_queue_initialization_failure_is_not_overflow	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:264: test_consumer_unavailable_never_captures	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:265: test_capture_failure_metadata_only	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:266: test_remote_deadline_abort_skips_driver_and_cloud_handoff	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:267: test_frame_ownership_and_storage_failure	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:268: test_null_handoff_and_no_image	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:269: test_reservation_failure_never_captures	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:270: test_invalid_cloud_identity_never_captures	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:271: test_handoff_failure_releases_frame_and_permit_once	[PASSED]
+--------- native:test_native_event_pipeline [PASSED] Took 3.65 seconds ---------
+
+=================================== SUMMARY ===================================
+Environment    Test                        Status    Duration
+-------------  --------------------------  --------  ------------
+native         test_native_event_pipeline  PASSED    00:00:03.648
+================= 14 test cases: 14 succeeded in 00:00:03.648 =================

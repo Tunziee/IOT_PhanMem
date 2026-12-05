@@ -1,0 +1,1 @@
+PROFILE_ISOLATION PASS: diagnostics absent from production binary; hardware profile contains diagnostics; buzzer lock preserved

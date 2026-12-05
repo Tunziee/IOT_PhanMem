@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT\qc\prompt12_1\verify_handover.py", line 68, in <module>
+    assert not changes, changes
+           ^^^^^^^^^^^
+AssertionError: ['include\\config.h', 'platformio.ini', 'src\\main.cpp', 'src\\services\\EventRuntime.cpp', 'src\\services\\EventRuntime.h', 'src\\storage\\SDStorage.cpp', 'src\\storage\\SDStorage.h']
