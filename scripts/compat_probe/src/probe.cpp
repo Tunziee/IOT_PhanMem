@@ -18,18 +18,18 @@
 static camera_config_t cam_cfg;
 volatile bool g_never = false;  // volatile: optimizer cannot drop the branch, so symbols are really linked
 void setup() {
-    Serial.begin(SERIAL_BAUD);
+    Serial.begin(snapdoor::cfg::SERIAL_BAUD_RATE);
     if (g_never) {  // never runs: only forces symbols to link
-        cam_cfg.pixel_format = PIXFORMAT_JPEG; esp_camera_init(&cam_cfg);
+        cam_cfg.pixel_format = PIXFORMAT_JPEG; cam_cfg.frame_size = FRAMESIZE_VGA; cam_cfg.fb_count = 1; esp_camera_init(&cam_cfg);
         camera_fb_t* fb = esp_camera_fb_get(); esp_camera_fb_return(fb);
-        SD_MMC.begin("/sdcard", SD_MMC_ONE_BIT_MODE);
-        WiFiClientSecure c; c.setCACert(""); HTTPClient h; h.begin(c, "https://example.invalid");
+        SD_MMC.begin(snapdoor::cfg::SD_MOUNT_POINT, snapdoor::cfg::SD_MODE == snapdoor::cfg::SdMode::OneBit);
+        WiFiClientSecure c; c.setCACert(""); HTTPClient h; h.begin(c, "https://example.invalid"); h.setConnectTimeout(snapdoor::cfg::HTTP_CONNECT_TIMEOUT_MS); h.setTimeout(snapdoor::cfg::HTTP_RESPONSE_TIMEOUT_MS);
         Preferences p; p.begin("probe", true);
         JsonDocument d; d["armed"] = true;
         configTime(0, 0, "pool.ntp.org");
         QueueHandle_t q = xQueueCreate(4, sizeof(int)); SemaphoreHandle_t m = xSemaphoreCreateMutex(); (void)q; (void)m;
         Serial.println(psramFound()); Serial.println(ESP.getFreePsram());
-        DoorState s = DoorState::Unknown; (void)s;
+        snapdoor::DoorState s = snapdoor::DoorState::Unknown; (void)s;
     }
 }
 void loop() { yield(); }

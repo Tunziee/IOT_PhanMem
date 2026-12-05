@@ -1,0 +1,85 @@
+SOURCE_FILES=60
+FORBIDDEN_CALLS
+include\secrets.example.h:28:// Không dùng setInsecure(). Để trống = firmware phải từ chối kết nối HTTPS.
+RUNTIME_BLOCKING_AND_OWNERSHIP
+src\storage\SDStorage.cpp:16:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:18:        xSemaphoreGive(mutex_); return SdInitResult::Ok;
+src\storage\SDStorage.cpp:22:        xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:27:        xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:34:            xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:39:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:45:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:47:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:112:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:114:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:120:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:122:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:128:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:130:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:136:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:138:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:144:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:146:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:152:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:154:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:160:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:162:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:181:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:182:    if (!available()) { xSemaphoreGive(mutex_); return report; }
+src\storage\SDStorage.cpp:186:        xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:224:    xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:232:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\storage\SDStorage.cpp:233:    if (!available()) { xSemaphoreGive(mutex_); return PendingResult::Unavailable; }
+src\storage\SDStorage.cpp:237:        xSemaphoreGive(mutex_);
+src\storage\SDStorage.cpp:255:    if (!candidate[0]) { xSemaphoreGive(mutex_); return PendingResult::Missing; }
+src\storage\SDStorage.cpp:256:    if (strlen(candidate) >= capacity) { xSemaphoreGive(mutex_); return PendingResult::InvalidId; }
+src\storage\SDStorage.cpp:259:    xSemaphoreGive(mutex_);
+src\storage\SDPendingRepository.cpp:10:static void freeReplayFrame(void*, void* handle) { heap_caps_free(handle); }
+src\storage\SDPendingRepository.cpp:45:    uint8_t* bytes = static_cast<uint8_t*>(heap_caps_malloc(size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+src\network\NetworkRuntime.cpp:58:    return ready() && xSemaphoreTake(frame_gate_, portMAX_DELAY) == pdTRUE;
+src\network\NetworkRuntime.cpp:62:    if (frame_gate_) xSemaphoreGive(frame_gate_);
+src\network\NetworkRuntime.cpp:71:    if (xQueueSend(requests_, &pointer, 0) != pdTRUE) {
+src\network\NetworkRuntime.cpp:77:    xSemaphoreTake(complete, portMAX_DELAY);
+src\network\NetworkRuntime.cpp:101:        if (frame_gate_) xSemaphoreGive(frame_gate_);
+src\network\NetworkRuntime.cpp:112:    return remote_completions_ && xQueueSend(remote_completions_, &result, 0) == pdTRUE;
+src\network\NetworkRuntime.cpp:116:    return control_requests_ && xQueueReceive(control_requests_, &request, 0) == pdTRUE;
+src\network\NetworkRuntime.cpp:120:    return control_results_ && xQueueSend(control_results_, &result, 0) == pdTRUE;
+src\network\NetworkRuntime.cpp:163:    if (control_results_ && xQueueReceive(control_results_, &response, 0) == pdTRUE) {
+src\network\NetworkRuntime.cpp:177:        xQueueReceive(remote_completions_, &capture, 0) == pdTRUE &&
+src\network\NetworkRuntime.cpp:247:                if (xQueueSend(control_requests_, &request, 0) != pdTRUE)
+src\network\NetworkRuntime.cpp:289:            config_inflight_ = xQueueSend(control_requests_, &request, 0) == pdTRUE;
+src\network\NetworkRuntime.cpp:356:        if (requests_ && xQueueReceive(requests_, &request, 0) == pdTRUE && request) {
+src\network\NetworkRuntime.cpp:366:            xSemaphoreGive(request->complete);
+src\network\NetworkRuntime.cpp:371:                   xSemaphoreTake(frame_gate_, 0) == pdTRUE) {
+src\network\NetworkRuntime.cpp:382:            xSemaphoreGive(frame_gate_);
+src\services\EventRuntime.cpp:49:    return xQueueSend(remote_queue_, &request, 0) == pdTRUE;
+src\services\EventRuntime.cpp:54:    if (xQueueSend(queue_, &event, 0) != pdTRUE) return PushResult::Full;
+src\services\EventRuntime.cpp:87:        if (remote_queue_ && xQueueReceive(remote_queue_, &remote, 0) == pdTRUE) {
+src\services\EventRuntime.cpp:101:        if (xQueueReceive(queue_, &event, pdMS_TO_TICKS(cfg::NETWORK_TICK_MS)) != pdTRUE) continue;
+src\hardware\Camera.cpp:20:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\hardware\Camera.cpp:22:    xSemaphoreGive(mutex_);
+src\hardware\Camera.cpp:28:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\hardware\Camera.cpp:30:    xSemaphoreGive(mutex_);
+src\hardware\Camera.cpp:36:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\hardware\Camera.cpp:38:    xSemaphoreGive(mutex_);
+src\hardware\Camera.cpp:55:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\hardware\Camera.cpp:56:    if (initialized_) { xSemaphoreGive(mutex_); return CameraResult::Ok; }
+src\hardware\Camera.cpp:89:    xSemaphoreGive(mutex_);
+src\hardware\Camera.cpp:95:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\hardware\Camera.cpp:96:    if (!initialized_) { xSemaphoreGive(mutex_); return CameraResult::NotInitialized; }
+src\hardware\Camera.cpp:98:        xSemaphoreGive(mutex_);
+src\hardware\Camera.cpp:102:    xSemaphoreGive(mutex_);
+src\hardware\Camera.cpp:103:    camera_fb_t* fb = esp_camera_fb_get();
+src\hardware\Camera.cpp:105:        xSemaphoreTake(mutex_, portMAX_DELAY);
+src\hardware\Camera.cpp:107:        xSemaphoreGive(mutex_);
+src\hardware\Camera.cpp:127:    xSemaphoreTake(self->mutex_, portMAX_DELAY);
+src\hardware\Camera.cpp:128:    esp_camera_fb_return(fb);
+src\hardware\Camera.cpp:130:    xSemaphoreGive(self->mutex_);
+src\hardware\Camera.cpp:135:    xSemaphoreTake(mutex_, portMAX_DELAY);
+src\hardware\Camera.cpp:136:    if (inFlight_) { xSemaphoreGive(mutex_); return CameraResult::Busy; }
+src\hardware\Camera.cpp:139:        if (result != ESP_OK) { xSemaphoreGive(mutex_); return CameraResult::InitFailed; }
+src\hardware\Camera.cpp:142:    xSemaphoreGive(mutex_);
+SECRETS_FILE_PRESENT=False
+CLOUD_CONFIGURE_CALLS
+src\network\NetworkRuntime.cpp:15:bool NetworkRuntime::configureCloud(const CloudEndpoint& firebase, const CloudEndpoint& supabase) {
+src\network\NetworkRuntime.h:28:    bool configureCloud(const CloudEndpoint& firebase, const CloudEndpoint& supabase);

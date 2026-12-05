@@ -1,0 +1,26 @@
+{
+  "SD001": {
+    "token": "MOCK-ONLY-sd001-not-a-real-token",
+    "token_expired": false,
+    "config": {
+      "device_id": "SD001",
+      "armed": true,
+      "buzzer_enabled": true,
+      "buzzer_duration": 30,
+      "notification_enabled": true,
+      "config_version": 1
+    }
+  },
+  "SD002": {
+    "token": "MOCK-ONLY-sd002-expired-token",
+    "token_expired": true,
+    "config": {
+      "device_id": "SD002",
+      "armed": false,
+      "buzzer_enabled": true,
+      "buzzer_duration": 30,
+      "notification_enabled": true,
+      "config_version": 1
+    }
+  }
+}

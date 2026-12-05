@@ -1,0 +1,56 @@
+﻿# PRE-00 environment check | 2026-12-01T01:48:26.1131260+07:00
+## OS
+Microsoft Windows 11 Home Single Language 10.0.26300 build 26300
+## PowerShell
+5.1.26100.9818
+## VS Code (code --version)
+1.148.0
+661626d0e72f97806550790a98fb87116c9db825
+x64
+## VS Code extensions
+
+ms-vscode.cpptools@1.35.6
+platformio.platformio-ide@3.3.4
+## Python
+Python 3.11.9
+pip 26.2.1 from C:\Users\admin\AppData\Local\Programs\Python\Python311\Lib\site-packages\pip (python 3.11)
+
+## Python libs
+python-docx 1.2.0 | python-pptx 1.0.2 | openpyxl 3.1.5
+## Git
+git version 2.51.0.windows.2
+## pio on PATH
+NO -> using C:\Users\admin\.platformio\penv\Scripts\pio.exe
+## pio --version
+PlatformIO Core, version 6.2.0
+## pio system info
+--------------------------  --------------------------------------------------
+PlatformIO Core             6.2.0
+Python                      3.11.7-final.0
+System Type                 windows_amd64
+Platform                    Windows-10
+File System Encoding        utf-8
+Locale Encoding             cp1252
+PlatformIO Core Directory   C:\Users\admin\.platformio
+PlatformIO Core Executable  platformio.exe
+Python Executable           C:\Users\admin\.platformio\penv\Scripts\python.exe
+Global Libraries            0
+Development Platforms       1
+Tools & Toolchains          6
+--------------------------  --------------------------------------------------
+## pio device list
+(empty - no serial port detected)
+## Serial ports (.NET)
+(none)
+## USB-UART PnP devices
+(none)
+## Network: registry.platformio.org
+200
+## Disk
+C: free 44.3 GB
+D: free 71.5 GB
+## firmware.bin
+D:\DoAn_IoT\.pio\build\esp32cam\firmware.bin 279504 bytes 2026-12-01T01:47:30.6937509+07:00
+32D87EBD2A9C8A61D81B4CF6306089B349FB815C2D4B6B3BD6651E199BFB519D
+
+

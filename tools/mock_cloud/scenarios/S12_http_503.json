@@ -1,0 +1,11 @@
+{
+  "id": "S12",
+  "title": "HTTP 503",
+  "firebase": {
+    "fault": "http_503"
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_002, TC_SYNC_003",
+  "firmware_expectation": "Lỗi tạm thời: fallback/backoff",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

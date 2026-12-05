@@ -1,0 +1,13 @@
+test_command_executes_once_then_acks (__main__.RemoteMockIntegration.test_command_executes_once_then_acks) ... ok
+test_duplicate_command_in_one_poll_executes_once (__main__.RemoteMockIntegration.test_duplicate_command_in_one_poll_executes_once) ... ok
+test_heartbeat_http_429_is_not_ack (__main__.RemoteMockIntegration.test_heartbeat_http_429_is_not_ack) ... ok
+test_heartbeat_reports_applied_snapshot (__main__.RemoteMockIntegration.test_heartbeat_reports_applied_snapshot) ... ok
+test_lost_ack_retries_without_reexecution (__main__.RemoteMockIntegration.test_lost_ack_retries_without_reexecution) ... ok
+test_offline_config_makes_no_request (__main__.RemoteMockIntegration.test_offline_config_makes_no_request) ... ok
+test_remote_config_applies_only_after_valid_payload (__main__.RemoteMockIntegration.test_remote_config_applies_only_after_valid_payload) ... ok
+test_unauthorized_command_is_not_executed (__main__.RemoteMockIntegration.test_unauthorized_command_is_not_executed) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 12.509s
+
+OK

@@ -1,0 +1,18 @@
+SOURCE_ACTIVE_SETINSECURE
+NONE
+FORBIDDEN_BROWNOUT_WDT
+NONE
+SECRETS_H_EXISTS=False
+SECRETS_H_TRACKED=False
+SECRETS_H_IGNORED=True
+MOCK_COMPILE_GUARDS
+src/cloud/CloudAdapter.cpp:27:#if defined(ARDUINO) && !defined(SNAPDOOR_TEST_PROFILE)
+include/config.h:178:#if defined(SNAPDOOR_ALLOW_INSECURE_MOCK) && !defined(SNAPDOOR_TEST_PROFILE)
+include/config.h:179:#error "SNAPDOOR_ALLOW_INSECURE_MOCK chỉ dùng kèm SNAPDOOR_TEST_PROFILE (không dùng cho production)"
+PRODUCTION_CONFIGURECLOUD_REFERENCES
+src\network\NetworkRuntime.cpp:15:bool NetworkRuntime::configureCloud(const CloudEndpoint& firebase, const CloudEndpoint& supabase) {
+src\network\NetworkRuntime.h:28:    bool configureCloud(const CloudEndpoint& firebase, const CloudEndpoint& supabase);
+ELF_MATCHED_GENERIC_STRINGS
+MOCK-ONLY-
+BEGIN PRIVATE KEY
+setInsecure

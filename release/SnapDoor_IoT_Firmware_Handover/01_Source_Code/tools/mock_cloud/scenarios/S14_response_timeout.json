@@ -1,0 +1,12 @@
+{
+  "id": "S14",
+  "title": "Phản hồi chậm hơn HTTP_RESPONSE_TIMEOUT_MS",
+  "firebase": {
+    "fault": "response_timeout",
+    "delay_s": 12
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_002",
+  "firmware_expectation": "Timeout hữu hạn; có thể đã lưu → retry cùng event_id",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

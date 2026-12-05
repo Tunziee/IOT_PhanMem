@@ -1,0 +1,11 @@
+{
+  "id": "S04",
+  "title": "HTTP 400",
+  "firebase": {
+    "fault": "http_400"
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_* (bổ sung)",
+  "firmware_expectation": "Lỗi vĩnh viễn: không retry nóng, ghi lỗi, fallback",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

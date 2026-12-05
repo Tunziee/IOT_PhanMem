@@ -1,0 +1,12 @@
+{
+  "id": "S24",
+  "title": "Lỗi 3 lần rồi khôi phục",
+  "firebase": {
+    "fault": "http_503",
+    "remaining": 3
+  },
+  "supabase": null,
+  "related_tc": "TC_SYNC_001, TC_NET_004",
+  "firmware_expectation": "Đồng bộ lại sau khi Cloud phục hồi",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

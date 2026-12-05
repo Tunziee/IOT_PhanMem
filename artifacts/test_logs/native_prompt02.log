@@ -1,0 +1,73 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 5 tests
+
+Processing test_native_buzzer in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_buzzer\test_main.cpp:54: test_timer_boundary_and_stop	[PASSED]
+test\test_native_buzzer\test_main.cpp:55: test_invalid_duration_does_not_extend_alarm	[PASSED]
+test\test_native_buzzer\test_main.cpp:56: test_retrigger_restarts_provisional_timer	[PASSED]
+test\test_native_buzzer\test_main.cpp:57: test_rollover_and_max_duration	[PASSED]
+------------- native:test_native_buzzer [PASSED] Took 9.96 seconds -------------
+
+Processing test_native_config in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_config\test_main.cpp:63: test_pinout_fixed	[PASSED]
+test\test_native_config\test_main.cpp:64: test_levels_marked_unverified	[PASSED]
+test\test_native_config\test_main.cpp:65: test_provisional_timing_values	[PASSED]
+test\test_native_config\test_main.cpp:66: test_retry_bounds_reproduce_docx_sequence	[PASSED]
+test\test_native_config\test_main.cpp:67: test_boot_open_policy_defaults_are_conservative	[PASSED]
+------------- native:test_native_config [PASSED] Took 2.73 seconds -------------
+
+Processing test_native_config_manager in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_config_manager\test_main.cpp:108: test_factory_default_is_safe_and_missing_does_not_write	[PASSED]
+test\test_native_config_manager\test_main.cpp:109: test_apply_idempotent_stale_and_conflict	[PASSED]
+test\test_native_config_manager\test_main.cpp:110: test_reject_schema_and_range_without_changing_applied	[PASSED]
+test\test_native_config_manager\test_main.cpp:111: test_reboot_restores_last_good_and_corruption_falls_back	[PASSED]
+test\test_native_config_manager\test_main.cpp:112: test_persistence_failure_keeps_applied_version	[PASSED]
+--------- native:test_native_config_manager [PASSED] Took 2.41 seconds ---------
+
+Processing test_native_policy in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_policy\test_main.cpp:117: test_armed_door_open_full_alarm	[PASSED]
+test\test_native_policy\test_main.cpp:118: test_armed_buzzer_disabled	[PASSED]
+test\test_native_policy\test_main.cpp:119: test_armed_notification_disabled	[PASSED]
+test\test_native_policy\test_main.cpp:120: test_disarmed_never_buzzes_or_notifies	[PASSED]
+test\test_native_policy\test_main.cpp:121: test_disarmed_capture_is_configurable	[PASSED]
+test\test_native_policy\test_main.cpp:122: test_boot_open_default_reports_only	[PASSED]
+test\test_native_policy\test_main.cpp:123: test_boot_open_when_enabled_respects_mode	[PASSED]
+test\test_native_policy\test_main.cpp:124: test_disarm_stops_buzzer	[PASSED]
+test\test_native_policy\test_main.cpp:125: test_buzzer_duration_bounds	[PASSED]
+test\test_native_policy\test_main.cpp:126: test_invalid_duration_in_snapshot_falls_back_to_default	[PASSED]
+test\test_native_policy\test_main.cpp:127: test_test_capture_not_an_alarm	[PASSED]
+------------- native:test_native_policy [PASSED] Took 2.42 seconds -------------
+
+Processing test_native_sensor in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_sensor\test_main.cpp:58: test_boot_open_is_status_only	[PASSED]
+test\test_native_sensor\test_main.cpp:59: test_open_once_then_rearm_after_stable_close	[PASSED]
+test\test_native_sensor\test_main.cpp:60: test_bounce_and_49ms_are_rejected	[PASSED]
+test\test_native_sensor\test_main.cpp:61: test_both_edges_and_inverse_polarity	[PASSED]
+test\test_native_sensor\test_main.cpp:62: test_millis_rollover	[PASSED]
+------------- native:test_native_sensor [PASSED] Took 2.55 seconds -------------
+
+=================================== SUMMARY ===================================
+Environment    Test                        Status    Duration
+-------------  --------------------------  --------  ------------
+native         test_native_buzzer          PASSED    00:00:09.965
+native         test_native_config          PASSED    00:00:02.728
+native         test_native_config_manager  PASSED    00:00:02.415
+native         test_native_policy          PASSED    00:00:02.422
+native         test_native_sensor          PASSED    00:00:02.552
+================= 30 test cases: 30 succeeded in 00:00:20.081 =================
+exit code: 0

@@ -1,0 +1,11 @@
+{
+  "id": "S15",
+  "title": "JSON phản hồi hỏng",
+  "firebase": {
+    "fault": "invalid_json"
+  },
+  "supabase": null,
+  "related_tc": "bổ sung",
+  "firmware_expectation": "Không coi là thành công",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

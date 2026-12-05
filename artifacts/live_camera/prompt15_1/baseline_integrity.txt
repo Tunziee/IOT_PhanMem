@@ -1,0 +1,4 @@
+Compared source/config/tests/reference: 123 files
+Mismatches against V1.0 source package: 0
+V1.0 ZIP SHA256: 11DDE5C273C149CFAC50A445360F7C26F1F56A4D0EEA97A7D1CB1B9257355B06
+V1.0 ZIP bytes: 13130039

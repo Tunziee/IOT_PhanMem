@@ -1,0 +1,6 @@
+﻿# cmd: pio test -e esp32cam --without-uploading --without-testing (expect: test_native_sanity skipped, no upload) | 2026-12-01T02:18:53.3856231+07:00
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 1 tests
+
+================== 0 test cases: 0 succeeded in 00:00:00.000 ==================
+# exit code: 0

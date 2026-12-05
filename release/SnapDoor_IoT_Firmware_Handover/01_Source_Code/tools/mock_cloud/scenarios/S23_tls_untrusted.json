@@ -1,0 +1,9 @@
+{
+  "id": "S23",
+  "title": "Chứng chỉ không tin cậy (chạy server với --tls-cert tự ký)",
+  "firebase": null,
+  "supabase": null,
+  "related_tc": "TC_CLOUD_006",
+  "firmware_expectation": "Không bỏ qua TLS, từ chối, dùng đường dự phòng",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

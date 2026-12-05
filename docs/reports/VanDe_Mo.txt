@@ -1,0 +1,115 @@
+SNAPDOOR IoT - DANH SÁCH VIỆC CHƯA LÀM ĐƯỢC VÀ MÂU THUẪN CÒN TỒN TẠI
+Cập nhật: 2026-12-01 | Mốc: PRE-00 (đã xong phần không cần thiết bị)
+
+Chi tiết đầy đủ: docs/requirements/SOURCE_CONFLICTS.md, docs/DECISIONS.md,
+docs/RISK_REGISTER.md, docs/reports/PREPARATION_REPORT.md.
+
+======================================================================
+A. VIỆC CHƯA LÀM ĐƯỢC (BLOCKED / CHỜ BÊN KHÁC)
+======================================================================
+
+A1. Chưa có cổng COM / board ESP32-CAM
+    - pio device list rỗng; không có thiết bị USB-UART.
+    - TC_ENV_001 phần nạp board và Serial Monitor: BLOCKED.
+    - Cần: cắm board qua đế ESP32-CAM-MB, cáp có truyền dữ liệu, driver CH340/CP210x
+      (người dùng tự cài nếu cần quyền Administrator).
+
+A2. Chưa kiểm chứng chạy thật trên phần cứng
+    - PSRAM, camera OV2640, SD_MMC 1-bit, Wi-Fi, TLS mới chỉ biên dịch + link OK.
+    - Cần board thật để kiểm tra.
+
+A3. Thiếu tài liệu đầu vào #8: ảnh phân công nhiệm vụ nhóm
+    - Không có trong workspace. Không tạo tài liệu thay thế.
+    - Cần người dùng cung cấp.
+
+A4. Chưa có thông tin Cloud thật (nhóm Cloud & App)
+    - URL ingress Firebase và Supabase (staging), độc lập nhau.
+    - Token riêng theo thiết bị, Root CA cho TLS.
+    - Schema thật: config, event, heartbeat, command, ACK; upsert theo event_id.
+    - Backend gửi FCM, chống FCM trùng.
+    - App đọc hợp nhất lịch sử hai Cloud theo event_id.
+    - Ngưỡng offline heartbeat, thời hạn lệnh TEST_BUZZER/TEST_CAPTURE.
+    - Bucket riêng tư, hạn mức/chi phí Firebase Storage.
+    => Test Cloud/App thật: BLOCKED.
+
+A5. Chưa chọn công cụ mock server cục bộ cho Prompt 06
+    - Ví dụ: Python http.server + ssl, hoặc công cụ khác. Cần chốt trước mốc 06.
+
+A6. Việc cần nhóm review / xác nhận
+    - Bảng nối FR <-> TC (docs/REQUIREMENTS_TRACEABILITY.md) do agent tự lập vì Excel
+      không có cột FR.
+    - docs/architecture/ARCHITECTURE.md và docs/testing/TEST_RESULTS_TEMPLATE.md
+      đang là bản nháp.
+
+A7. Chưa đọc file "# 1. VAI TRÒ VÀ NHIỆM VỤ.txt"
+    - Theo yêu cầu người dùng tạm hoãn. Nếu file có yêu cầu khác, tài liệu hiện tại
+      có thể bị lệch.
+
+======================================================================
+B. RỦI RO PHẦN CỨNG CẦN NHÓM PHẦN CỨNG XÁC NHẬN
+======================================================================
+
+B1. (R-01) GPIO12 là chân strapping. Module còi kéo GPIO12 lên HIGH lúc reset có thể
+    làm board không khởi động. Phương án eFuse cố định điện áp flash là KHÔNG ĐẢO
+    NGƯỢC - chỉ nhóm phần cứng quyết định.
+B2. (R-02) Còi có thể hú khi boot; chưa biết active level (HIGH/LOW) của module 3 chân.
+B3. (R-03) GPIO13 nối vật lý tới SD D3. Cửa đóng kéo GPIO13 xuống GND, có thể làm
+    SD_MMC 1-bit khởi tạo thất bại. Đây là suy luận, tài liệu gốc chưa nêu.
+B4. (R-05) Driver còi phải tương thích tín hiệu 3,3V; không cấp 5V vào GPIO.
+B5. Mức logic MC-38 thực tế (giả định: đóng = LOW, mở = HIGH) chưa đo.
+B6. (R-07, R-08) Nguồn: adapter >= 2A, brownout khi chụp + Wi-Fi; không tắt brownout.
+B7. (R-14, R-15) UPS có tín hiệu báo nguồn không; thời lượng pin 4-7 giờ chỉ ước tính.
+B8. (R-16) Đi dây nguồn còi: Pics/1.jpg khác Pics/2.jpg, 3.jpg.
+
+======================================================================
+C. QUYẾT ĐỊNH CÒN TẠM (PROVISIONAL) / CHƯA QUYẾT (OPEN)
+======================================================================
+
+C1. (P-001) Debounce MC-38 = 50 ms - cần đo cảm biến thật.
+C2. (P-002) Còi mặc định 30 s - cần giới hạn min/max.
+C3. (P-003) Backoff retry 5/10/20/40/60 s + jitter.
+C4. (P-004) Disarmed vẫn chụp ảnh/ghi log, không còi, không push - liên quan quyền
+    riêng tư, chưa có văn bản chốt.
+C5. (P-005) HTTPS REST, không MQTT.
+C6. (P-006) Camera bắt đầu VGA.
+C7. (O-001) Chính sách BOOT_OPEN (cửa đang mở khi khởi động).
+C8. (O-002) Giới hạn queue, timeout HTTP, chu kỳ heartbeat, ngưỡng offline,
+    command expiry, buzzer min/max.
+C9. (O-003) Durable outbox (ghi SD trước Cloud) - mặc định TẮT, chưa duyệt.
+C10. (O-004) Authority cấu hình khi có hai Cloud.
+
+======================================================================
+D. MÂU THUẪN GIỮA CÁC TÀI LIỆU (chưa được nhóm chốt)
+======================================================================
+Thứ tự ưu tiên đang áp dụng (D-008): docx > Excel > Pics > pptx.
+
+D1. (C-01) Giao thức: slide 20 ghi "Online (MQTT)" <> docx 9.1, 14.2 dùng HTTPS REST.
+    Đề xuất: REST.
+D2. (C-02) Lớp dự phòng 2: slide 21 "Supabase / ImgBB" <> docx chỉ Supabase.
+    Đề xuất: chỉ Supabase.
+D3. (C-03) Truy cập ảnh: slide 18 "trả về public URL" <> docx 9.3 bucket riêng tư,
+    TC_SEC_001. Đề xuất: bucket riêng tư.
+D4. (C-04) Slide 7 "loại bỏ hoàn toàn báo động giả" <> docx 6.3 không tuyên bố tuyệt đối.
+D5. (C-05) Slide 7 "không bỏ sót sự kiện" <> docx 6.3: sự kiện ngắn hơn debounce có thể
+    bị bỏ qua; TC_SEN_004/005.
+D6. (C-06) Slide 5: Telegram/email, cấu hình người nhận, khung giờ cảnh báo, thông báo
+    mất điện <> docx FR01-FR15 không có. Đề xuất: ngoài phạm vi.
+D7. (C-07) Slide 7 "chỉ bật Camera và WiFi khi cửa mở" <> docx FR06/FR12/FR14 cần Wi-Fi
+    thường trực. Đề xuất: Wi-Fi thường trực.
+D8. (C-08) Slide 4 "cấu hình độ nhạy theo loại cửa" <> docx FR13 không có.
+    Đề xuất: debounce là hằng số firmware.
+D9. (C-09) Slide 18 "ảnh 2MP" <> docx 8.1 bắt đầu VGA.
+D10. (C-10) Slide 22 pin "4-7 giờ" <> docx 2.2 không cam kết; chỉ ghi số đo thật.
+D11. (C-11) Slide 9-11 ESP32 ghi trực tiếp Firebase <> docx 9.2 API ingress qua backend.
+D12. (C-12) Pics/1.jpg, 2.jpg chỉ có Firebase <> docx có Supabase dự phòng.
+D13. (C-13) Pics/1.jpg đi dây 5V còi khác Pics/2.jpg, 3.jpg (5V từ UPS).
+D14. (C-14) Vị trí test case: docx 5.1 docs/TEST_CASES.md <> cấu trúc VAI TRÒ
+    docs/testing/. Đã chọn docs/testing/ (D-006).
+D15. (C-15) Chính sách Disarmed: docx 6.2 ghi "đề xuất" <> TC_ALM_002 ghi "đã chốt".
+
+Mâu thuẫn trong Prompt Pack (không sửa file gốc, đã xử lý bằng quyết định):
+D16. Prompt Pack gợi ý D:\IoT\SnapDoor_IoT <> workspace thực tế D:\DoAn_IoT (D-001).
+D17. Prompt Pack dùng nhãn BUILD_VERIFIED/MOCK PASS <> Excel chỉ cho NOT RUN/PASS/FAIL/
+     BLOCKED (D-009).
+D18. Prompt Pack chưa nêu rủi ro GPIO13/SD D3 (R-03) và chưa có tiêu chí duyệt tham số
+     (D-011).

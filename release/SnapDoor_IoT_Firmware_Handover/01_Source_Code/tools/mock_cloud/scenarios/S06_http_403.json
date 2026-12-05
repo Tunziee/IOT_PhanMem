@@ -1,0 +1,11 @@
+{
+  "id": "S06",
+  "title": "HTTP 403",
+  "firebase": {
+    "fault": "http_403"
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_005",
+  "firmware_expectation": "Như 401",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

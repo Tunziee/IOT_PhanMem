@@ -1,0 +1,11 @@
+{
+  "id": "S22",
+  "title": "Token hết hạn",
+  "firebase": {
+    "fault": "token_expired"
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_005",
+  "firmware_expectation": "Lỗi auth, không retry vô hạn",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

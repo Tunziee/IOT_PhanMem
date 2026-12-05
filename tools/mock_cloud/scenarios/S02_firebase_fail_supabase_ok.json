@@ -1,0 +1,11 @@
+{
+  "id": "S02",
+  "title": "Firebase lỗi, Supabase thành công",
+  "firebase": {
+    "fault": "http_503"
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_002",
+  "firmware_expectation": "Thử Firebase trước, chuyển Supabase cùng event_id",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

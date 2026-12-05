@@ -1,0 +1,6 @@
+
+Algorithm : SHA256
+Hash      : 11DDE5C273C149CFAC50A445360F7C26F1F56A4D0EEA97A7D1CB1B9257355B06
+Path      : C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT\release\SnapDoor_IoT_Firmware_Handover.zip
+
+

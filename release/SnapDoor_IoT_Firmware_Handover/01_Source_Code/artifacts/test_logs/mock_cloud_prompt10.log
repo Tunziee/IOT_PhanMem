@@ -1,0 +1,33 @@
+test_all_24_scenarios_load_and_apply (test_mock_cloud.TestContractBasics.test_all_24_scenarios_load_and_apply) ... ok
+test_config_heartbeat_roundtrip (test_mock_cloud.TestContractBasics.test_config_heartbeat_roundtrip) ... ok
+test_error_metadata_only_event (test_mock_cloud.TestContractBasics.test_error_metadata_only_event) ... ok
+test_event_requires_image_before_ok_metadata (test_mock_cloud.TestContractBasics.test_event_requires_image_before_ok_metadata) ... ok
+test_event_validation (test_mock_cloud.TestContractBasics.test_event_validation) ... ok
+test_listens_on_localhost_only (test_mock_cloud.TestContractBasics.test_listens_on_localhost_only) ... ok
+test_missing_and_wrong_token (test_mock_cloud.TestContractBasics.test_missing_and_wrong_token) ... ok
+test_S23_pinned_test_ca_accepted (test_mock_cloud.TestS23Tls.test_S23_pinned_test_ca_accepted) ... ok
+test_S23_untrusted_cert_rejected_by_verifying_client (test_mock_cloud.TestS23Tls.test_S23_untrusted_cert_rejected_by_verifying_client) ... ok
+test_S01_firebase_ok (test_mock_cloud.TestScenarios.test_S01_firebase_ok) ... ok
+test_S02_firebase_fail_supabase_ok_independent (test_mock_cloud.TestScenarios.test_S02_firebase_fail_supabase_ok_independent) ... ok
+test_S03_both_fail (test_mock_cloud.TestScenarios.test_S03_both_fail) ... ok
+test_S04_to_S12_forced_http_codes (test_mock_cloud.TestScenarios.test_S04_to_S12_forced_http_codes) ... ok
+test_S09_real_size_limit (test_mock_cloud.TestScenarios.test_S09_real_size_limit) ... ok
+test_S10_429_retry_after_then_recovers (test_mock_cloud.TestScenarios.test_S10_429_retry_after_then_recovers) ... ok
+test_S13_connect_stall_times_out (test_mock_cloud.TestScenarios.test_S13_connect_stall_times_out) ... ok
+test_S14_response_timeout (test_mock_cloud.TestScenarios.test_S14_response_timeout) ... ok
+test_S15_invalid_json_body (test_mock_cloud.TestScenarios.test_S15_invalid_json_body) ... ok
+test_S16_image_ok_metadata_fail (test_mock_cloud.TestScenarios.test_S16_image_ok_metadata_fail) ... ok
+test_S17_lost_ack_then_idempotent_retry (test_mock_cloud.TestScenarios.test_S17_lost_ack_then_idempotent_retry) ... ok
+test_S18_duplicate_event_upsert (test_mock_cloud.TestScenarios.test_S18_duplicate_event_upsert) ... ok
+test_S19_duplicate_command (test_mock_cloud.TestScenarios.test_S19_duplicate_command) ... ok
+test_S20_expired_command (test_mock_cloud.TestScenarios.test_S20_expired_command) ... ok
+test_S21_invalid_config (test_mock_cloud.TestScenarios.test_S21_invalid_config) ... ok
+test_S22_token_expired (test_mock_cloud.TestScenarios.test_S22_token_expired) ... ok
+test_S24_recovery_after_failures (test_mock_cloud.TestScenarios.test_S24_recovery_after_failures) ... ok
+test_unknown_fault_rejected (test_mock_cloud.TestScenarios.test_unknown_fault_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 29.104s
+
+OK
+EXIT_CODE=0

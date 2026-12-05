@@ -1,0 +1,35 @@
+﻿# PRE-01 baseline quality checks | 2026-12-02T22:40:46.2229873+07:00
+## SUP-SEC-01a: -DSNAPDOOR_ALLOW_INSECURE_MOCK only (expect compile ERROR)
+g++ : In file included from <stdin>:1:
+At line:6 char:25
++ ... onfig.h"' | g++ -std=gnu++17 -fsyntax-only -DSNAPDOOR_ALLOW_INSECURE_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (In file included from <stdin>:1::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+include/config.h:126:2: error: #error "SNAPDOOR_ALLOW_INSECURE_MOCK chỉ dùng kèm SNAPDOOR_TEST_PROFILE (không dùng cho 
+production)"
+  126 | #error "SNAPDOOR_ALLOW_INSECURE_MOCK chỉ dùng kèm SNAPDOOR_TEST_PROFILE (không dùng cho production)"
+      |  ^~~~~
+exit=1 (expect non-zero)
+## SUP-SEC-01b: with SNAPDOOR_TEST_PROFILE (expect OK)
+exit=0 (expect 0)
+## setInsecure / http:// / delay( in firmware sources
+
+include\secrets.example.h:28:// Không dùng setInsecure(). Để trống = firmware phải từ chối kết nối HTTPS.
+## hardcoded config values outside config.h (GPIO/timeouts) in src/
+none
+## secrets: tracked or staged files
+## secret-like strings in tracked+untracked (excluding docs/reference) — re-run via bash
+none
+## mock tokens are MOCK-ONLY
+"token": "MOCK-ONLY-sd001-not-a-real-token",
+"token": "MOCK-ONLY-sd002-expired-token",
+## .gitignore check-ignore
+.gitignore:12:secrets.h	include/secrets.h
+.gitignore:14:.env	.env
+.gitignore:21:*.pem	cert.pem
+.gitignore:21:*.pem	key.pem
+.gitignore:2:.pio/	.pio
+
+

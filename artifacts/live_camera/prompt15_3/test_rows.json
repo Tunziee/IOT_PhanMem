@@ -1,0 +1,2778 @@
+{
+  "Native V1 Regression": [
+    [
+      "test_native_buzzer::test_timer_boundary_and_stop",
+      "Timer boundary and stop",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_buzzer/test_main.cpp:54",
+      "Timer boundary and stop; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_buzzer/test_main.cpp:54",
+      "PASS"
+    ],
+    [
+      "test_native_buzzer::test_invalid_duration_does_not_extend_alarm",
+      "Invalid duration does not extend alarm",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_buzzer/test_main.cpp:55",
+      "Invalid duration does not extend alarm; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_buzzer/test_main.cpp:55",
+      "PASS"
+    ],
+    [
+      "test_native_buzzer::test_retrigger_restarts_provisional_timer",
+      "Retrigger restarts provisional timer",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_buzzer/test_main.cpp:56",
+      "Retrigger restarts provisional timer; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_buzzer/test_main.cpp:56",
+      "PASS"
+    ],
+    [
+      "test_native_buzzer::test_rollover_and_max_duration",
+      "Rollover and max duration",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_buzzer/test_main.cpp:57",
+      "Rollover and max duration; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_buzzer/test_main.cpp:57",
+      "PASS"
+    ],
+    [
+      "test_native_camera::test_jpeg_markers_and_size",
+      "Jpeg markers and size",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_camera/test_main.cpp:63",
+      "Jpeg markers and size; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_camera/test_main.cpp:63",
+      "PASS"
+    ],
+    [
+      "test_native_camera::test_frame_move_releases_once",
+      "Frame move releases once",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_camera/test_main.cpp:64",
+      "Frame move releases once; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_camera/test_main.cpp:64",
+      "PASS"
+    ],
+    [
+      "test_native_camera::test_frame_move_assignment_releases_previous_handle",
+      "Frame move assignment releases previous handle",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_camera/test_main.cpp:65",
+      "Frame move assignment releases previous handle; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_camera/test_main.cpp:65",
+      "PASS"
+    ],
+    [
+      "test_native_camera::test_null_handle_cannot_be_owned",
+      "Null handle cannot be owned",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_camera/test_main.cpp:66",
+      "Null handle cannot be owned; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_camera/test_main.cpp:66",
+      "PASS"
+    ],
+    [
+      "test_native_cloud::test_firebase_full_ack_and_serialization",
+      "Firebase full ack and serialization",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_cloud/test_main.cpp:188",
+      "Firebase full ack and serialization; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_cloud/test_main.cpp:188",
+      "PASS"
+    ],
+    [
+      "test_native_cloud::test_supabase_independent_ack",
+      "Supabase independent ack",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_cloud/test_main.cpp:189",
+      "Supabase independent ack; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_cloud/test_main.cpp:189",
+      "PASS"
+    ],
+    [
+      "test_native_cloud::test_partial_image_metadata_failure_and_retry_id",
+      "Partial image metadata failure and retry id",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_cloud/test_main.cpp:190",
+      "Partial image metadata failure and retry id; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_cloud/test_main.cpp:190",
+      "PASS"
+    ],
+    [
+      "test_native_cloud::test_missing_wrong_ack_and_2xx_not_success",
+      "Missing wrong ack and 2xx not success",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_cloud/test_main.cpp:191",
+      "Missing wrong ack and 2xx not success; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_cloud/test_main.cpp:191",
+      "PASS"
+    ],
+    [
+      "test_native_cloud::test_metadata_ack_missing_or_image_not_committed",
+      "Metadata ack missing or image not committed",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_cloud/test_main.cpp:192",
+      "Metadata ack missing or image not committed; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_cloud/test_main.cpp:192",
+      "PASS"
+    ],
+    [
+      "test_native_cloud::test_metadata_only_camera_error",
+      "Metadata only camera error",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_cloud/test_main.cpp:193",
+      "Metadata only camera error; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_cloud/test_main.cpp:193",
+      "PASS"
+    ],
+    [
+      "test_native_cloud::test_auth_409_413_429_5xx_and_lost_ack",
+      "Auth 409 413 429 5xx and lost ack",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_cloud/test_main.cpp:194",
+      "Auth 409 413 429 5xx and lost ack; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_cloud/test_main.cpp:194",
+      "PASS"
+    ],
+    [
+      "test_native_cloud::test_unconfigured_identity_time_and_image_rejected",
+      "Unconfigured identity time and image rejected",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_cloud/test_main.cpp:195",
+      "Unconfigured identity time and image rejected; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_cloud/test_main.cpp:195",
+      "PASS"
+    ],
+    [
+      "test_native_cloud::test_bad_jpeg_and_event_timestamp_validation",
+      "Bad jpeg and event timestamp validation",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_cloud/test_main.cpp:196",
+      "Bad jpeg and event timestamp validation; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_cloud/test_main.cpp:196",
+      "PASS"
+    ],
+    [
+      "test_native_config::test_pinout_fixed",
+      "Pinout fixed",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config/test_main.cpp:63",
+      "Pinout fixed; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config/test_main.cpp:63",
+      "PASS"
+    ],
+    [
+      "test_native_config::test_levels_marked_unverified",
+      "Levels marked unverified",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config/test_main.cpp:64",
+      "Levels marked unverified; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config/test_main.cpp:64",
+      "PASS"
+    ],
+    [
+      "test_native_config::test_provisional_timing_values",
+      "Provisional timing values",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config/test_main.cpp:65",
+      "Provisional timing values; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config/test_main.cpp:65",
+      "PASS"
+    ],
+    [
+      "test_native_config::test_retry_bounds_reproduce_docx_sequence",
+      "Retry bounds reproduce docx sequence",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config/test_main.cpp:66",
+      "Retry bounds reproduce docx sequence; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config/test_main.cpp:66",
+      "PASS"
+    ],
+    [
+      "test_native_config::test_boot_open_policy_defaults_are_conservative",
+      "Boot open policy defaults are conservative",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config/test_main.cpp:67",
+      "Boot open policy defaults are conservative; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config/test_main.cpp:67",
+      "PASS"
+    ],
+    [
+      "test_native_config_manager::test_factory_default_is_safe_and_missing_does_not_write",
+      "Factory default is safe and missing does not write",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config_manager/test_main.cpp:108",
+      "Factory default is safe and missing does not write; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config_manager/test_main.cpp:108",
+      "PASS"
+    ],
+    [
+      "test_native_config_manager::test_apply_idempotent_stale_and_conflict",
+      "Apply idempotent stale and conflict",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config_manager/test_main.cpp:109",
+      "Apply idempotent stale and conflict; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config_manager/test_main.cpp:109",
+      "PASS"
+    ],
+    [
+      "test_native_config_manager::test_reject_schema_and_range_without_changing_applied",
+      "Reject schema and range without changing applied",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config_manager/test_main.cpp:110",
+      "Reject schema and range without changing applied; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config_manager/test_main.cpp:110",
+      "PASS"
+    ],
+    [
+      "test_native_config_manager::test_reboot_restores_last_good_and_corruption_falls_back",
+      "Reboot restores last good and corruption falls back",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config_manager/test_main.cpp:111",
+      "Reboot restores last good and corruption falls back; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config_manager/test_main.cpp:111",
+      "PASS"
+    ],
+    [
+      "test_native_config_manager::test_persistence_failure_keeps_applied_version",
+      "Persistence failure keeps applied version",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_config_manager/test_main.cpp:112",
+      "Persistence failure keeps applied version; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_config_manager/test_main.cpp:112",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_id_restart_and_validation",
+      "Id restart and validation",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:258",
+      "Id restart and validation; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:258",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_id_fail_closed_and_rollover",
+      "Id fail closed and rollover",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:259",
+      "Id fail closed and rollover; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:259",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_event_snapshot_no_duplicate_and_reopen",
+      "Event snapshot no duplicate and reopen",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:260",
+      "Event snapshot no duplicate and reopen; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:260",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_boot_open_and_disarmed_deferred",
+      "Boot open and disarmed deferred",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:261",
+      "Boot open and disarmed deferred; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:261",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_queue_full_and_alarm_intent_survives",
+      "Queue full and alarm intent survives",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:262",
+      "Queue full and alarm intent survives; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:262",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_queue_initialization_failure_is_not_overflow",
+      "Queue initialization failure is not overflow",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:263",
+      "Queue initialization failure is not overflow; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:263",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_consumer_unavailable_never_captures",
+      "Consumer unavailable never captures",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:264",
+      "Consumer unavailable never captures; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:264",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_capture_failure_metadata_only",
+      "Capture failure metadata only",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:265",
+      "Capture failure metadata only; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:265",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_remote_deadline_abort_skips_driver_and_cloud_handoff",
+      "Remote deadline abort skips driver and cloud handoff",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:266",
+      "Remote deadline abort skips driver and cloud handoff; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:266",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_frame_ownership_and_storage_failure",
+      "Frame ownership and storage failure",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:267",
+      "Frame ownership and storage failure; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:267",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_null_handoff_and_no_image",
+      "Null handoff and no image",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:268",
+      "Null handoff and no image; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:268",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_reservation_failure_never_captures",
+      "Reservation failure never captures",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:269",
+      "Reservation failure never captures; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:269",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_invalid_cloud_identity_never_captures",
+      "Invalid cloud identity never captures",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:270",
+      "Invalid cloud identity never captures; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:270",
+      "PASS"
+    ],
+    [
+      "test_native_event_pipeline::test_handoff_failure_releases_frame_and_permit_once",
+      "Handoff failure releases frame and permit once",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_event_pipeline/test_main.cpp:271",
+      "Handoff failure releases frame and permit once; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_event_pipeline/test_main.cpp:271",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_wifi_unconfigured_and_connect",
+      "Wifi unconfigured and connect",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:251",
+      "Wifi unconfigured and connect; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:251",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_wifi_timeout_backoff_jitter_and_reconnect",
+      "Wifi timeout backoff jitter and reconnect",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:252",
+      "Wifi timeout backoff jitter and reconnect; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:252",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_wifi_rollover_and_backoff_cap",
+      "Wifi rollover and backoff cap",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:253",
+      "Wifi rollover and backoff cap; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:253",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_ntp_validity_holdover_rollback_and_wrap",
+      "Ntp validity holdover rollback and wrap",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:254",
+      "Ntp validity holdover rollback and wrap; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:254",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_https_json_wire_contract_and_ack_boundary",
+      "Https json wire contract and ack boundary",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:255",
+      "Https json wire contract and ack boundary; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:255",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_https_binary_upload_partial_write_and_close",
+      "Https binary upload partial write and close",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:256",
+      "Https binary upload partial write and close; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:256",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_https_json_post_and_partial_write_failure",
+      "Https json post and partial write failure",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:257",
+      "Https json post and partial write failure; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:257",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_https_guards_no_network_attempt",
+      "Https guards no network attempt",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:258",
+      "Https guards no network attempt; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:258",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_https_dns_tls_and_timeout_close",
+      "Https dns tls and timeout close",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:259",
+      "Https dns tls and timeout close; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:259",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_https_total_budget_and_interrupted_body",
+      "Https total budget and interrupted body",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:260",
+      "Https total budget and interrupted body; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:260",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_https_status_retry_after_and_redirect",
+      "Https status retry after and redirect",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:261",
+      "Https status retry after and redirect; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:261",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_https_oversize_malformed_chunked_and_auth",
+      "Https oversize malformed chunked and auth",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:262",
+      "Https oversize malformed chunked and auth; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:262",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_http_classification_and_retry_after_limits",
+      "Http classification and retry after limits",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:263",
+      "Http classification and retry after limits; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:263",
+      "PASS"
+    ],
+    [
+      "test_native_network::test_event_timestamp_snapshot_does_not_rewrite_history",
+      "Event timestamp snapshot does not rewrite history",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_network/test_main.cpp:264",
+      "Event timestamp snapshot does not rewrite history; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_network/test_main.cpp:264",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_armed_door_open_full_alarm",
+      "Armed door open full alarm",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:117",
+      "Armed door open full alarm; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:117",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_armed_buzzer_disabled",
+      "Armed buzzer disabled",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:118",
+      "Armed buzzer disabled; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:118",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_armed_notification_disabled",
+      "Armed notification disabled",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:119",
+      "Armed notification disabled; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:119",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_disarmed_never_buzzes_or_notifies",
+      "Disarmed never buzzes or notifies",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:120",
+      "Disarmed never buzzes or notifies; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:120",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_disarmed_capture_is_configurable",
+      "Disarmed capture is configurable",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:121",
+      "Disarmed capture is configurable; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:121",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_boot_open_default_reports_only",
+      "Boot open default reports only",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:122",
+      "Boot open default reports only; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:122",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_boot_open_when_enabled_respects_mode",
+      "Boot open when enabled respects mode",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:123",
+      "Boot open when enabled respects mode; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:123",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_disarm_stops_buzzer",
+      "Disarm stops buzzer",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:124",
+      "Disarm stops buzzer; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:124",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_buzzer_duration_bounds",
+      "Buzzer duration bounds",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:125",
+      "Buzzer duration bounds; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:125",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_invalid_duration_in_snapshot_falls_back_to_default",
+      "Invalid duration in snapshot falls back to default",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:126",
+      "Invalid duration in snapshot falls back to default; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:126",
+      "PASS"
+    ],
+    [
+      "test_native_policy::test_test_capture_not_an_alarm",
+      "Test capture not an alarm",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_policy/test_main.cpp:127",
+      "Test capture not an alarm; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_policy/test_main.cpp:127",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_command_schema_and_type_are_strict",
+      "Command schema and type are strict",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:343",
+      "Command schema and type are strict; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:343",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_fractional_utc_and_payload_boundaries",
+      "Fractional utc and payload boundaries",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:344",
+      "Fractional utc and payload boundaries; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:344",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_expiry_wrong_device_and_untrusted_clock",
+      "Expiry wrong device and untrusted clock",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:345",
+      "Expiry wrong device and untrusted clock; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:345",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_durable_marker_precedes_execution_and_duplicate",
+      "Durable marker precedes execution and duplicate",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:346",
+      "Durable marker precedes execution and duplicate; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:346",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_reboot_in_progress_never_reexecutes",
+      "Reboot in progress never reexecutes",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:347",
+      "Reboot in progress never reexecutes; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:347",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_ledger_failure_blocks_side_effect",
+      "Ledger failure blocks side effect",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:348",
+      "Ledger failure blocks side effect; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:348",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_full_ledger_blocks_new_id_without_eviction",
+      "Full ledger blocks new id without eviction",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:349",
+      "Full ledger blocks new id without eviction; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:349",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_finish_then_ack_persists_result",
+      "Finish then ack persists result",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:350",
+      "Finish then ack persists result; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:350",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_heartbeat_never_invents_hardware_health",
+      "Heartbeat never invents hardware health",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:351",
+      "Heartbeat never invents hardware health; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:351",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_ack_requires_matching_command_and_status",
+      "Ack requires matching command and status",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:352",
+      "Ack requires matching command and status; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:352",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_rejected_ack_carries_error_code",
+      "Rejected ack carries error code",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:353",
+      "Rejected ack carries error code; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:353",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_config_fetch_and_heartbeat_ack",
+      "Config fetch and heartbeat ack",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:354",
+      "Config fetch and heartbeat ack; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:354",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_remote_capture_is_separate_from_intrusion",
+      "Remote capture is separate from intrusion",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:355",
+      "Remote capture is separate from intrusion; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:355",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_deadline_rechecked_at_buzzer_and_capture_boundaries",
+      "Deadline rechecked at buzzer and capture boundaries",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:356",
+      "Deadline rechecked at buzzer and capture boundaries; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:356",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_deadline_rejects_untrusted_rollback_and_policy_without_side_effect",
+      "Deadline rejects untrusted rollback and policy without side effect",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:357",
+      "Deadline rejects untrusted rollback and policy without side effect; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:357",
+      "PASS"
+    ],
+    [
+      "test_native_remote_control::test_deadline_monotonic_rollover_and_identity",
+      "Deadline monotonic rollover and identity",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_remote_control/test_main.cpp:358",
+      "Deadline monotonic rollover and identity; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_remote_control/test_main.cpp:358",
+      "PASS"
+    ],
+    [
+      "test_native_sensor::test_boot_open_is_status_only",
+      "Boot open is status only",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sensor/test_main.cpp:58",
+      "Boot open is status only; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sensor/test_main.cpp:58",
+      "PASS"
+    ],
+    [
+      "test_native_sensor::test_open_once_then_rearm_after_stable_close",
+      "Open once then rearm after stable close",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sensor/test_main.cpp:59",
+      "Open once then rearm after stable close; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sensor/test_main.cpp:59",
+      "PASS"
+    ],
+    [
+      "test_native_sensor::test_bounce_and_49ms_are_rejected",
+      "Bounce and 49ms are rejected",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sensor/test_main.cpp:60",
+      "Bounce and 49ms are rejected; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sensor/test_main.cpp:60",
+      "PASS"
+    ],
+    [
+      "test_native_sensor::test_both_edges_and_inverse_polarity",
+      "Both edges and inverse polarity",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sensor/test_main.cpp:61",
+      "Both edges and inverse polarity; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sensor/test_main.cpp:61",
+      "PASS"
+    ],
+    [
+      "test_native_sensor::test_millis_rollover",
+      "Millis rollover",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sensor/test_main.cpp:62",
+      "Millis rollover; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sensor/test_main.cpp:62",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_save_ready_and_read_both_files",
+      "Save ready and read both files",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:285",
+      "Save ready and read both files; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:285",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_capture_error_is_metadata_only",
+      "Capture error is metadata only",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:286",
+      "Capture error is metadata only; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:286",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_reject_duplicate_and_path_traversal",
+      "Reject duplicate and path traversal",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:287",
+      "Reject duplicate and path traversal; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:287",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_bad_metadata_and_jpeg_rejected_before_write",
+      "Bad metadata and jpeg rejected before write",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:288",
+      "Bad metadata and jpeg rejected before write; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:288",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_card_full_never_writes_ready",
+      "Card full never writes ready",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:289",
+      "Card full never writes ready; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:289",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_partial_write_and_rename_failure_remain_incomplete",
+      "Partial write and rename failure remain incomplete",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:290",
+      "Partial write and rename failure remain incomplete; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:290",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_corrupt_file_or_missing_image_is_not_ready",
+      "Corrupt file or missing image is not ready",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:291",
+      "Corrupt file or missing image is not ready; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:291",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_missing_card_and_unfinished_crash_state",
+      "Missing card and unfinished crash state",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:292",
+      "Missing card and unfinished crash state; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:292",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_ack_marker_survives_reboot_without_removing_pending",
+      "Ack marker survives reboot without removing pending",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:293",
+      "Ack marker survives reboot without removing pending; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:293",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_partial_ack_write_never_claims_synced",
+      "Partial ack write never claims synced",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:294",
+      "Partial ack write never claims synced; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:294",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_corrupt_ack_recovery_preserves_event_and_conflict",
+      "Corrupt ack recovery preserves event and conflict",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:295",
+      "Corrupt ack recovery preserves event and conflict; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:295",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_ack_rename_and_read_failure_retry_without_false_ack",
+      "Ack rename and read failure retry without false ack",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:296",
+      "Ack rename and read failure retry without false ack; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:296",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_ack_readback_failure_does_not_claim_local_ack",
+      "Ack readback failure does not claim local ack",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:297",
+      "Ack readback failure does not claim local ack; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:297",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_corrupt_ack_quarantine_rename_failure_is_non_destructive",
+      "Corrupt ack quarantine rename failure is non destructive",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:298",
+      "Corrupt ack quarantine rename failure is non destructive; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:298",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_ack_final_readback_failure_is_durable_after_reboot",
+      "Ack final readback failure is durable after reboot",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:299",
+      "Ack final readback failure is durable after reboot; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:299",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_ack_full_card_does_not_touch_event",
+      "Ack full card does not touch event",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:300",
+      "Ack full card does not touch event; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:300",
+      "PASS"
+    ],
+    [
+      "test_native_storage::test_terminal_block_marker_survives_reboot",
+      "Terminal block marker survives reboot",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_storage/test_main.cpp:301",
+      "Terminal block marker survives reboot; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_storage/test_main.cpp:301",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_firebase_success_stops_chain",
+      "Firebase success stops chain",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:391",
+      "Firebase success stops chain; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:391",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_fallback_supabase_same_id",
+      "Fallback supabase same id",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:392",
+      "Fallback supabase same id; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:392",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_cloud_errors_save_ready_and_replay_ack",
+      "Cloud errors save ready and replay ack",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:393",
+      "Cloud errors save ready and replay ack; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:393",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_offline_pending_and_unprovisioned_degraded",
+      "Offline pending and unprovisioned degraded",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:394",
+      "Offline pending and unprovisioned degraded; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:394",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_terminal_400_stops_failover",
+      "Terminal 400 stops failover",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:395",
+      "Terminal 400 stops failover; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:395",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_auth_failure_fails_over_without_hot_retry",
+      "Auth failure fails over without hot retry",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:396",
+      "Auth failure fails over without hot retry; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:396",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_partial_image_and_sd_failure_not_safe",
+      "Partial image and sd failure not safe",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:397",
+      "Partial image and sd failure not safe; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:397",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_lost_ack_then_retry_same_id",
+      "Lost ack then retry same id",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:398",
+      "Lost ack then retry same id; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:398",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_local_ack_failure_keeps_pending",
+      "Local ack failure keeps pending",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:399",
+      "Local ack failure keeps pending; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:399",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_corrupt_pending_does_not_call_cloud",
+      "Corrupt pending does not call cloud",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:400",
+      "Corrupt pending does not call cloud; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:400",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_retry_after_rollover_and_one_per_cycle",
+      "Retry after rollover and one per cycle",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:401",
+      "Retry after rollover and one per cycle; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:401",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_pending_codec_rejects_oversize_and_bad_timestamp",
+      "Pending codec rejects oversize and bad timestamp",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:402",
+      "Pending codec rejects oversize and bad timestamp; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:402",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_terminal_replay_is_blocked_without_deleting_ready",
+      "Terminal replay is blocked without deleting ready",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:403",
+      "Terminal replay is blocked without deleting ready; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:403",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_metadata_400_after_image_does_not_fail_over",
+      "Metadata 400 after image does not fail over",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:404",
+      "Metadata 400 after image does not fail over; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:404",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_invalid_cloud_configuration_is_degraded_not_fake_failure",
+      "Invalid cloud configuration is degraded not fake failure",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:405",
+      "Invalid cloud configuration is degraded not fake failure; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:405",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_corrupt_pending_before_valid_record_does_not_starve_replay",
+      "Corrupt pending before valid record does not starve replay",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:406",
+      "Corrupt pending before valid record does not starve replay; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:406",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_90_alternating_cloud_outcomes_keep_failover_order",
+      "90 alternating cloud outcomes keep failover order",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:407",
+      "90 alternating cloud outcomes keep failover order; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:407",
+      "PASS"
+    ],
+    [
+      "test_native_sync::test_partial_local_ack_marker_recovers_after_valid_cloud_retry",
+      "Partial local ack marker recovers after valid cloud retry",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_sync/test_main.cpp:408",
+      "Partial local ack marker recovers after valid cloud retry; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_sync/test_main.cpp:408",
+      "PASS"
+    ]
+  ],
+  "Live Session Auth": [
+    [
+      "test_native_live::test_real_p256_signature_and_claims",
+      "Real p256 signature and claims",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:256",
+      "Real p256 signature and claims; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:256",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_claim_context_and_boundaries",
+      "Claim context and boundaries",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:257",
+      "Claim context and boundaries; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:257",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_signed_wrong_scope_and_permission",
+      "Signed wrong scope and permission",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:258",
+      "Signed wrong scope and permission; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:258",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_session_duplicate_busy_and_stop",
+      "Session duplicate busy and stop",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:259",
+      "Session duplicate busy and stop; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:259",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_pause_expiry_rollover_and_gate",
+      "Pause expiry rollover and gate",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:260",
+      "Pause expiry rollover and gate; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:260",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_clock_rollback_and_camera_error",
+      "Clock rollback and camera error",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:261",
+      "Clock rollback and camera error; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:261",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_disconnect_disarm_revoke_wifi_reboot",
+      "Disconnect disarm revoke wifi reboot",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:262",
+      "Disconnect disarm revoke wifi reboot; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:262",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_slot_copy_releases_driver_before_sender",
+      "Slot copy releases driver before sender",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:263",
+      "Slot copy releases driver before sender; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:263",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_slot_busy_stale_and_allocation_failure",
+      "Slot busy stale and allocation failure",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:264",
+      "Slot busy stale and allocation failure; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:264",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_slot_rejects_bad_and_oversize_jpeg",
+      "Slot rejects bad and oversize jpeg",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:265",
+      "Slot rejects bad and oversize jpeg; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:265",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_priority_order",
+      "Priority order",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:266",
+      "Priority order; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:266",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_replay_ledger_fails_closed_when_full",
+      "Replay ledger fails closed when full",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:267",
+      "Replay ledger fails closed when full; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:267",
+      "PASS"
+    ],
+    [
+      "test_native_live::test_live_credit_coalesces_and_cancels",
+      "Live credit coalesces and cancels",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live/test_main.cpp:268",
+      "Live credit coalesces and cancels; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live/test_main.cpp:268",
+      "PASS"
+    ]
+  ],
+  "Live Transport": [
+    [
+      "test_native_live_transport::test_decoder_and_real_signature",
+      "Decoder and real signature",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:329",
+      "Decoder and real signature; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:329",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_start_status_stop_replay_and_ownership",
+      "Start status stop replay and ownership",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:337",
+      "Start status stop replay and ownership; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:337",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_malformed_missing_auth_and_policy",
+      "Malformed missing auth and policy",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:338",
+      "Malformed missing auth and policy; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:338",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_disconnect_wifi_and_allocation_failure",
+      "Disconnect wifi and allocation failure",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:339",
+      "Disconnect wifi and allocation failure; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:339",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_request_revocation_does_not_stop_other_session",
+      "Request revocation does not stop other session",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:340",
+      "Request revocation does not stop other session; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:340",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_priority_and_invalid_frame",
+      "Priority and invalid frame",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:341",
+      "Priority and invalid frame; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:341",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_disarm_and_monotonic_session_deadline",
+      "Disarm and monotonic session deadline",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:342",
+      "Disarm and monotonic session deadline; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:342",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_slot_busy_and_generation_cancel",
+      "Slot busy and generation cancel",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:343",
+      "Slot busy and generation cancel; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:343",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_send_policy_chunks_and_socket_failure_mock",
+      "Send policy chunks and socket failure mock",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:344",
+      "Send policy chunks and socket failure mock; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:344",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_send_policy_deadline_and_cancel_mock",
+      "Send policy deadline and cancel mock",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:345",
+      "Send policy deadline and cancel mock; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:345",
+      "PASS"
+    ]
+  ],
+  "Live Additional Tests": [
+    [
+      "test_native_live_transport::test_duplicate_capability_claim_rejected",
+      "Duplicate capability claim rejected",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:330",
+      "Duplicate capability claim rejected; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:330",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_decoder_rejects_escaped_duplicate_and_unknown_claim",
+      "Decoder rejects escaped duplicate and unknown claim",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:331",
+      "Decoder rejects escaped duplicate and unknown claim; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:331",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_decoder_rejects_malformed_base64_and_wrong_types",
+      "Decoder rejects malformed base64 and wrong types",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:332",
+      "Decoder rejects malformed base64 and wrong types; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:332",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_start_body_boundaries_and_duplicate_keys",
+      "Start body boundaries and duplicate keys",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:333",
+      "Start body boundaries and duplicate keys; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:333",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_start_body_and_path_reject_bad_requests",
+      "Start body and path reject bad requests",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:334",
+      "Start body and path reject bad requests; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:334",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_bearer_header_exact_scheme_and_limit",
+      "Bearer header exact scheme and limit",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:335",
+      "Bearer header exact scheme and limit; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:335",
+      "PASS"
+    ],
+    [
+      "test_native_live_transport::test_send_deadline_before_at_after_and_rollover",
+      "Send deadline before at after and rollover",
+      "Windows Native; test fixtures, no device",
+      "pio test -e native; source: test/test_native_live_transport/test_main.cpp:336",
+      "Send deadline before at after and rollover; source assertions hold",
+      "PASSED — final_checks/native_all.log, test/test_native_live_transport/test_main.cpp:336",
+      "PASS"
+    ]
+  ],
+  "Mock Server": [
+    [
+      "Mock_Server::test_all_24_scenarios_load_and_apply",
+      "All 24 scenarios load and apply",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:99",
+      "All 24 scenarios load and apply; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:99",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_config_heartbeat_roundtrip",
+      "Config heartbeat roundtrip",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:116",
+      "Config heartbeat roundtrip; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:116",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_error_metadata_only_event",
+      "Error metadata only event",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:139",
+      "Error metadata only event; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:139",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_event_requires_image_before_ok_metadata",
+      "Event requires image before ok metadata",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:125",
+      "Event requires image before ok metadata; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:125",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_event_validation",
+      "Event validation",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:129",
+      "Event validation; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:129",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_listens_on_localhost_only",
+      "Listens on localhost only",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:107",
+      "Listens on localhost only; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:107",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_missing_and_wrong_token",
+      "Missing and wrong token",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:111",
+      "Missing and wrong token; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:111",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S23_pinned_test_ca_accepted",
+      "S23 pinned test ca accepted",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:349",
+      "S23 pinned test ca accepted; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:349",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S23_untrusted_cert_rejected_by_verifying_client",
+      "S23 untrusted cert rejected by verifying client",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:344",
+      "S23 untrusted cert rejected by verifying client; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:344",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S01_firebase_ok",
+      "S01 firebase ok",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:152",
+      "S01 firebase ok; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:152",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S02_firebase_fail_supabase_ok_independent",
+      "S02 firebase fail supabase ok independent",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:159",
+      "S02 firebase fail supabase ok independent; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:159",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S03_both_fail",
+      "S03 both fail",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:167",
+      "S03 both fail; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:167",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S04_to_S12_forced_http_codes",
+      "S04 to s12 forced http codes",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:181",
+      "S04 to s12 forced http codes; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:181",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S09_real_size_limit",
+      "S09 real size limit",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:188",
+      "S09 real size limit; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:188",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S10_429_retry_after_then_recovers",
+      "S10 429 retry after then recovers",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:193",
+      "S10 429 retry after then recovers; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:193",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S13_connect_stall_times_out",
+      "S13 connect stall times out",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:201",
+      "S13 connect stall times out; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:201",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S14_response_timeout",
+      "S14 response timeout",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:207",
+      "S14 response timeout; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:207",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S15_invalid_json_body",
+      "S15 invalid json body",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:213",
+      "S15 invalid json body; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:213",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S16_image_ok_metadata_fail",
+      "S16 image ok metadata fail",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:220",
+      "S16 image ok metadata fail; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:220",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S17_lost_ack_then_idempotent_retry",
+      "S17 lost ack then idempotent retry",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:228",
+      "S17 lost ack then idempotent retry; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:228",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S18_duplicate_event_upsert",
+      "S18 duplicate event upsert",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:239",
+      "S18 duplicate event upsert; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:239",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S19_duplicate_command",
+      "S19 duplicate command",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:254",
+      "S19 duplicate command; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:254",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S20_expired_command",
+      "S20 expired command",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:267",
+      "S20 expired command; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:267",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S21_invalid_config",
+      "S21 invalid config",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:273",
+      "S21 invalid config; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:273",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S22_token_expired",
+      "S22 token expired",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:279",
+      "S22 token expired; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:279",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_S24_recovery_after_failures",
+      "S24 recovery after failures",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:287",
+      "S24 recovery after failures; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:287",
+      "PASS"
+    ],
+    [
+      "Mock_Server::test_unknown_fault_rejected",
+      "Unknown fault rejected",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I -m unittest discover -s tools/mock_cloud/tests -v; source: tools/mock_cloud/tests/test_mock_cloud.py:293",
+      "Unknown fault rejected; unittest assertions hold",
+      "ok — final_checks/mock_server.log, tools/mock_cloud/tests/test_mock_cloud.py:293",
+      "PASS"
+    ]
+  ],
+  "Cloud Adapter": [
+    [
+      "Cloud_Adapter::test_duplicate_idempotent",
+      "Duplicate idempotent",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:147",
+      "Duplicate idempotent; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:147",
+      "PASS"
+    ],
+    [
+      "Cloud_Adapter::test_firebase_full_commit",
+      "Firebase full commit",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:75",
+      "Firebase full commit; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:75",
+      "PASS"
+    ],
+    [
+      "Cloud_Adapter::test_http_401_and_429",
+      "Http 401 and 429",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:114",
+      "Http 401 and 429; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:114",
+      "PASS"
+    ],
+    [
+      "Cloud_Adapter::test_http_403_409_413_500_503",
+      "Http 403 409 413 500 503",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:131",
+      "Http 403 409 413 500 503; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:131",
+      "PASS"
+    ],
+    [
+      "Cloud_Adapter::test_image_committed_metadata_failed",
+      "Image committed metadata failed",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:91",
+      "Image committed metadata failed; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:91",
+      "PASS"
+    ],
+    [
+      "Cloud_Adapter::test_invalid_json_ack_never_commits",
+      "Invalid json ack never commits",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:125",
+      "Invalid json ack never commits; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:125",
+      "PASS"
+    ],
+    [
+      "Cloud_Adapter::test_lost_ack_retry_same_id",
+      "Lost ack retry same id",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:98",
+      "Lost ack retry same id; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:98",
+      "PASS"
+    ],
+    [
+      "Cloud_Adapter::test_lost_image_ack_retry_same_id",
+      "Lost image ack retry same id",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:138",
+      "Lost image ack retry same id; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:138",
+      "PASS"
+    ],
+    [
+      "Cloud_Adapter::test_metadata_only_camera_error",
+      "Metadata only camera error",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:107",
+      "Metadata only camera error; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:107",
+      "PASS"
+    ],
+    [
+      "Cloud_Adapter::test_supabase_independent_commit",
+      "Supabase independent commit",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/cloud_adapter_integration/test_adapter_mock.py; source: tools/cloud_adapter_integration/test_adapter_mock.py:84",
+      "Supabase independent commit; unittest assertions hold",
+      "ok — final_checks/cloud_adapter.log, tools/cloud_adapter_integration/test_adapter_mock.py:84",
+      "PASS"
+    ]
+  ],
+  "SyncManager": [
+    [
+      "SyncManager::test_both_clouds_fail_pending_ready",
+      "Both clouds fail pending ready",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/sync_integration/test_sync_mock.py; source: tools/sync_integration/test_sync_mock.py:86",
+      "Both clouds fail pending ready; unittest assertions hold",
+      "ok — final_checks/sync_integration.log, tools/sync_integration/test_sync_mock.py:86",
+      "PASS"
+    ],
+    [
+      "SyncManager::test_firebase_503_supabase_success",
+      "Firebase 503 supabase success",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/sync_integration/test_sync_mock.py; source: tools/sync_integration/test_sync_mock.py:80",
+      "Firebase 503 supabase success; unittest assertions hold",
+      "ok — final_checks/sync_integration.log, tools/sync_integration/test_sync_mock.py:80",
+      "PASS"
+    ],
+    [
+      "SyncManager::test_firebase_success_stops_chain",
+      "Firebase success stops chain",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/sync_integration/test_sync_mock.py; source: tools/sync_integration/test_sync_mock.py:74",
+      "Firebase success stops chain; unittest assertions hold",
+      "ok — final_checks/sync_integration.log, tools/sync_integration/test_sync_mock.py:74",
+      "PASS"
+    ],
+    [
+      "SyncManager::test_invalid_json_ack_falls_back",
+      "Invalid json ack falls back",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/sync_integration/test_sync_mock.py; source: tools/sync_integration/test_sync_mock.py:117",
+      "Invalid json ack falls back; unittest assertions hold",
+      "ok — final_checks/sync_integration.log, tools/sync_integration/test_sync_mock.py:117",
+      "PASS"
+    ],
+    [
+      "SyncManager::test_lost_firebase_ack_can_exist_on_both_providers",
+      "Lost firebase ack can exist on both providers",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/sync_integration/test_sync_mock.py; source: tools/sync_integration/test_sync_mock.py:123",
+      "Lost firebase ack can exist on both providers; unittest assertions hold",
+      "ok — final_checks/sync_integration.log, tools/sync_integration/test_sync_mock.py:123",
+      "PASS"
+    ],
+    [
+      "SyncManager::test_offline_skips_cloud_and_saves_pending",
+      "Offline skips cloud and saves pending",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/sync_integration/test_sync_mock.py; source: tools/sync_integration/test_sync_mock.py:94",
+      "Offline skips cloud and saves pending; unittest assertions hold",
+      "ok — final_checks/sync_integration.log, tools/sync_integration/test_sync_mock.py:94",
+      "PASS"
+    ],
+    [
+      "SyncManager::test_partial_firebase_then_supabase",
+      "Partial firebase then supabase",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/sync_integration/test_sync_mock.py; source: tools/sync_integration/test_sync_mock.py:100",
+      "Partial firebase then supabase; unittest assertions hold",
+      "ok — final_checks/sync_integration.log, tools/sync_integration/test_sync_mock.py:100",
+      "PASS"
+    ],
+    [
+      "SyncManager::test_pending_replay_after_transient_fault",
+      "Pending replay after transient fault",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/sync_integration/test_sync_mock.py; source: tools/sync_integration/test_sync_mock.py:108",
+      "Pending replay after transient fault; unittest assertions hold",
+      "ok — final_checks/sync_integration.log, tools/sync_integration/test_sync_mock.py:108",
+      "PASS"
+    ]
+  ],
+  "Remote Control": [
+    [
+      "Remote_Control::test_command_executes_once_then_acks",
+      "Command executes once then acks",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/remote_control_integration/test_remote_mock.py; source: tools/remote_control_integration/test_remote_mock.py:109",
+      "Command executes once then acks; unittest assertions hold",
+      "ok — final_checks/remote_integration.log, tools/remote_control_integration/test_remote_mock.py:109",
+      "PASS"
+    ],
+    [
+      "Remote_Control::test_duplicate_command_in_one_poll_executes_once",
+      "Duplicate command in one poll executes once",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/remote_control_integration/test_remote_mock.py; source: tools/remote_control_integration/test_remote_mock.py:115",
+      "Duplicate command in one poll executes once; unittest assertions hold",
+      "ok — final_checks/remote_integration.log, tools/remote_control_integration/test_remote_mock.py:115",
+      "PASS"
+    ],
+    [
+      "Remote_Control::test_heartbeat_http_429_is_not_ack",
+      "Heartbeat http 429 is not ack",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/remote_control_integration/test_remote_mock.py; source: tools/remote_control_integration/test_remote_mock.py:102",
+      "Heartbeat http 429 is not ack; unittest assertions hold",
+      "ok — final_checks/remote_integration.log, tools/remote_control_integration/test_remote_mock.py:102",
+      "PASS"
+    ],
+    [
+      "Remote_Control::test_heartbeat_reports_applied_snapshot",
+      "Heartbeat reports applied snapshot",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/remote_control_integration/test_remote_mock.py; source: tools/remote_control_integration/test_remote_mock.py:94",
+      "Heartbeat reports applied snapshot; unittest assertions hold",
+      "ok — final_checks/remote_integration.log, tools/remote_control_integration/test_remote_mock.py:94",
+      "PASS"
+    ],
+    [
+      "Remote_Control::test_lost_ack_retries_without_reexecution",
+      "Lost ack retries without reexecution",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/remote_control_integration/test_remote_mock.py; source: tools/remote_control_integration/test_remote_mock.py:121",
+      "Lost ack retries without reexecution; unittest assertions hold",
+      "ok — final_checks/remote_integration.log, tools/remote_control_integration/test_remote_mock.py:121",
+      "PASS"
+    ],
+    [
+      "Remote_Control::test_offline_config_makes_no_request",
+      "Offline config makes no request",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/remote_control_integration/test_remote_mock.py; source: tools/remote_control_integration/test_remote_mock.py:89",
+      "Offline config makes no request; unittest assertions hold",
+      "ok — final_checks/remote_integration.log, tools/remote_control_integration/test_remote_mock.py:89",
+      "PASS"
+    ],
+    [
+      "Remote_Control::test_remote_config_applies_only_after_valid_payload",
+      "Remote config applies only after valid payload",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/remote_control_integration/test_remote_mock.py; source: tools/remote_control_integration/test_remote_mock.py:83",
+      "Remote config applies only after valid payload; unittest assertions hold",
+      "ok — final_checks/remote_integration.log, tools/remote_control_integration/test_remote_mock.py:83",
+      "PASS"
+    ],
+    [
+      "Remote_Control::test_unauthorized_command_is_not_executed",
+      "Unauthorized command is not executed",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/remote_control_integration/test_remote_mock.py; source: tools/remote_control_integration/test_remote_mock.py:128",
+      "Unauthorized command is not executed; unittest assertions hold",
+      "ok — final_checks/remote_integration.log, tools/remote_control_integration/test_remote_mock.py:128",
+      "PASS"
+    ],
+    [
+      "Remote_Control::test_unsupported_type_is_rejected_without_execution",
+      "Unsupported type is rejected without execution",
+      "localhost Mock Cloud; test fixtures only",
+      "python -I tools/remote_control_integration/test_remote_mock.py; source: tools/remote_control_integration/test_remote_mock.py:135",
+      "Unsupported type is rejected without execution; unittest assertions hold",
+      "ok — final_checks/remote_integration.log, tools/remote_control_integration/test_remote_mock.py:135",
+      "PASS"
+    ]
+  ],
+  "QC Regression": [
+    [
+      "QC-01",
+      "Save pending\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "save pending\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 1",
+      "PASS"
+    ],
+    [
+      "QC-02",
+      "Quarantine 16 full fails closed\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "quarantine 16 full fails closed\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 2",
+      "PASS"
+    ],
+    [
+      "QC-03",
+      "Corrupt ack remains untrusted\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "corrupt ack remains untrusted\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 3",
+      "PASS"
+    ],
+    [
+      "QC-04",
+      "Jpeg json ready unchanged after exhaustion\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "JPEG JSON ready unchanged after exhaustion\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 4",
+      "PASS"
+    ],
+    [
+      "QC-05",
+      "Post-rename readback reports failure\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "post-rename readback reports failure\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 5",
+      "PASS"
+    ],
+    [
+      "QC-06",
+      "Post-rename marker valid after reboot\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "post-rename marker valid after reboot\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 6",
+      "PASS"
+    ],
+    [
+      "QC-07",
+      "Post-rename retry idempotent\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "post-rename retry idempotent\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 7",
+      "PASS"
+    ],
+    [
+      "QC-08",
+      "Post-rename provider conflict\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "post-rename provider conflict\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 8",
+      "PASS"
+    ],
+    [
+      "QC-09",
+      "Post-rename payload unchanged\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "post-rename payload unchanged\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 9",
+      "PASS"
+    ],
+    [
+      "QC-10",
+      "Parse command\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "parse command\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 10",
+      "PASS"
+    ],
+    [
+      "QC-11",
+      "Accept before expiry\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "accept before expiry\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 11",
+      "PASS"
+    ],
+    [
+      "QC-12",
+      "Make deadline\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "make deadline\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 12",
+      "PASS"
+    ],
+    [
+      "QC-13",
+      "Before monotonic boundary\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "before monotonic boundary\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 13",
+      "PASS"
+    ],
+    [
+      "QC-14",
+      "At monotonic boundary\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "at monotonic boundary\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 14",
+      "PASS"
+    ],
+    [
+      "QC-15",
+      "Utc exact deadline\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "UTC exact deadline\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 15",
+      "PASS"
+    ],
+    [
+      "QC-16",
+      "Utc rollback\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "UTC rollback\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 16",
+      "PASS"
+    ],
+    [
+      "QC-17",
+      "Wrong device\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "wrong device\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 17",
+      "PASS"
+    ],
+    [
+      "QC-18",
+      "Policy blocked\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "policy blocked\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 18",
+      "PASS"
+    ],
+    [
+      "QC-19",
+      "Duplicate not reaccepted\r",
+      "Windows Native QC fault harness",
+      "Compile and run qc_faults.exe; source: qc/prompt12/qc_faults.cpp",
+      "duplicate not reaccepted\r condition holds",
+      "PASS — final_checks/qc_faults.log, line 19",
+      "PASS"
+    ]
+  ],
+  "Acceptance V1": [
+    [
+      "TC_ENV_001",
+      "Build và nạp firmware",
+      "VS Code, PlatformIO; board ESP32-CAM AI-Thinker kết nối USB-UART.",
+      "1. Chạy pio run.\n2. Chạy pio run -t upload.\n3. Reset board và mở Serial Monitor 115200.",
+      "Build và upload thành công; board chạy bình thường, log khởi tạo hiển thị, không reset liên tục.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SEN_001",
+      "Đọc trạng thái cửa ban đầu",
+      "MC-38 nối GPIO13/GND; đã xác minh mức logic.",
+      "1. Khởi động khi cửa đóng, đọc log.\n2. Tắt/bật nguồn khi cửa mở, đọc log.",
+      "Trạng thái CLOSED/OPEN khớp thực tế ở mỗi lần khởi động; không nhầm cạnh mở mới.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SEN_002",
+      "Phát hiện mở và đóng cửa",
+      "Board đã khởi động; cửa đóng ổn định.",
+      "1. Mở cửa, chờ ổn định.\n2. Đóng cửa, chờ ổn định.\n3. Đối chiếu log.",
+      "Có đúng một DOOR_OPEN cho lần mở; trạng thái chuyển OPEN rồi CLOSED chính xác.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SEN_003",
+      "Giữ cửa mở lâu",
+      "Cửa đóng; camera và log hoạt động.",
+      "1. Mở cửa.\n2. Giữ mở 60 giây.\n3. Kiểm tra số event mới.",
+      "Chỉ một event mở cửa; không phát sinh ảnh/log lặp do giữ HIGH.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SEN_004",
+      "Chống nhiễu ngắn",
+      "Ngưỡng debounce cấu hình 50 ms; có công cụ mô phỏng tín hiệu an toàn 3,3V.",
+      "1. Tạo xung mở 20 ms rồi trả trạng thái đóng.\n2. Lặp 10 lần.\n3. Kiểm tra log và còi.",
+      "Không xác nhận DOOR_OPEN và không kích hoạt còi từ các xung ngắn hơn ngưỡng.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SEN_005",
+      "Kiểm tra ngưỡng debounce",
+      "Đã xác nhận ngưỡng 50 ms; có bộ tạo xung hoặc mô phỏng.",
+      "1. Thử tín hiệu ổn định 49, 50 và 51 ms, trở về đóng giữa các lần.\n2. Lặp và ghi thời điểm xác nhận.",
+      "49 ms bị lọc; từ 50 ms được xác nhận theo độ phân giải lấy mẫu thực tế; ghi sai lệch nếu có.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SEN_006",
+      "Mở cửa nhiều lần liên tiếp",
+      "Cửa đóng; các module sẵn sàng.",
+      "1. Mở/đóng 10 lần, mỗi trạng thái ổn định trên ngưỡng.\n2. Đối chiếu event_id và số lần mở.",
+      "10 sự kiện mở hợp lệ, ID riêng; trạng thái cuối đúng; không treo.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SEN_007",
+      "Cạnh mở khi đang upload",
+      "Cloud staging có thể trì hoãn phản hồi; thiết bị online.",
+      "1. Mở cửa để bắt đầu upload.\n2. Đóng rồi mở lại trong thời gian upload.\n3. Kiểm tra log cảm biến và hàng đợi.",
+      "Cạnh mở thứ hai vẫn được nhận; không bị chặn bởi HTTP; nếu quá tải phải ghi nhận lỗi rõ ràng.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_ALM_001",
+      "Armed và bật còi",
+      "armed=true, buzzer_enabled=true; cửa đóng; module còi tương thích 3,3V.",
+      "1. Mở cửa.\n2. Quan sát còi, ảnh và metadata.",
+      "Còi bật; tạo ảnh/log với armed=true và buzzer=true; cảnh báo theo cấu hình.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_ALM_002",
+      "Disarmed và mở cửa",
+      "armed=false; đã chốt chính sách vẫn chụp ảnh khi Disarmed.",
+      "1. Mở cửa.\n2. Quan sát còi, log, ảnh và push.",
+      "Không hú còi, không gửi cảnh báo an ninh; ảnh/log được ghi theo chính sách đã chốt.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_ALM_003",
+      "Armed nhưng tắt chức năng còi",
+      "armed=true, buzzer_enabled=false; cửa đóng.",
+      "1. Mở cửa.\n2. Theo dõi còi và bản ghi sự kiện.",
+      "Không hú; vẫn chụp ảnh và ghi event, cảnh báo theo notification_enabled.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_ALM_004",
+      "Còi tự tắt theo timer",
+      "armed=true; buzzer_duration=30 giây.",
+      "1. Mở cửa.\n2. Đo thời gian còi bật.\n3. Mở/đóng cửa hoặc quan sát log trong lúc còi hoạt động.",
+      "Còi tự tắt sau khoảng 30 giây theo dung sai đã chốt; xử lý thiết bị không bị chặn.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_ALM_005",
+      "Disarm khi đang hú",
+      "Còi đang bật do sự kiện mở cửa; mạng hoạt động.",
+      "1. Gửi lệnh Disarm từ App hoặc API staging.\n2. Kiểm tra applied config và còi.",
+      "Còi tắt ngay khi firmware áp dụng cấu hình; phản hồi trạng thái DISARMED.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_ALM_006",
+      "Khởi động không hú còi ngoài ý muốn",
+      "Còi và SD đã đấu nối theo pinout; cửa đóng.",
+      "1. Khởi động lại 5 lần.\n2. Quan sát chân điều khiển và tiếng còi.",
+      "Còi mặc định tắt; không hú do boot; board khởi động ổn định.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CAM_001",
+      "Chụp JPEG thành công",
+      "OV2640 gắn đúng; camera đã init; có đủ bộ nhớ.",
+      "1. Mở cửa hoặc gửi lệnh test ảnh hợp lệ.\n2. Lấy ảnh từ nơi lưu.\n3. Mở ảnh bằng trình xem.",
+      "JPEG mở được, dung lượng lớn hơn 0, hình ảnh phản ánh cảnh thực tế.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CAM_002",
+      "Camera khởi tạo hoặc chụp lỗi",
+      "Môi trường test có cơ chế giả lập lỗi camera hoặc tháo camera khi tắt nguồn.",
+      "1. Khởi động hoặc kích hoạt lỗi capture.\n2. Mở cửa khi Armed.\n3. Kiểm tra log và còi.",
+      "Ghi image_status=ERROR; không khai báo ảnh thành công; vẫn nhận sự kiện và điều khiển còi.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CAM_003",
+      "Chụp nhiều ảnh và giải phóng buffer",
+      "Camera hoạt động; có log heap/PSRAM.",
+      "1. Chụp 50 lần cách nhau đủ thời gian xử lý.\n2. Theo dõi heap và lỗi camera.\n3. Kiểm tra các JPEG.",
+      "Không treo, không rò rỉ bộ nhớ tăng liên tục; ảnh hợp lệ hoặc lỗi được ghi rõ.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SD_001",
+      "SD 1-bit hoạt động cùng GPIO",
+      "microSD hợp lệ; camera, MC-38, còi đã nối.",
+      "1. Khởi tạo SD 1-bit.\n2. Ngắt Wi-Fi, mở cửa khi Armed.\n3. Đọc JPEG/JSON trên thẻ và kiểm tra còi.",
+      "Ảnh và metadata đọc được; cảm biến/còi vẫn đúng, không xung đột GPIO12/13.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SD_002",
+      "Thẻ nhớ không có hoặc init thất bại",
+      "Cloud không khả dụng; tháo SD khi tắt nguồn.",
+      "1. Khởi động không có thẻ.\n2. Mở cửa khi Armed.\n3. Kiểm tra log.",
+      "Báo lỗi SD; vẫn phát hiện và hú còi; không đánh dấu lưu Pending thành công.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SD_003",
+      "Thẻ nhớ đầy hoặc ghi thất bại",
+      "SD test gần đầy; Cloud không khả dụng.",
+      "1. Mở cửa để tạo ảnh vượt dung lượng còn lại.\n2. Kiểm tra log, dữ liệu Pending trước đó.\n3. Tiếp tục mở cửa.",
+      "Báo lỗi ghi; không tạo dấu ready cho bản ghi chưa hoàn chỉnh; không xóa Pending cũ âm thầm; giám sát vẫn chạy.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SD_004",
+      "Phục hồi file Pending ghi dở",
+      "Có thẻ SD staging chứa JPG/JSON thiếu hoặc file tạm, chưa có dấu ready.",
+      "1. Khởi động board.\n2. Kiểm tra danh sách Pending.\n3. Khôi phục mạng.",
+      "Không gửi bản ghi chưa hoàn chỉnh như event hợp lệ; log lỗi hoặc phục hồi theo quy tắc đã chốt.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_NET_001",
+      "Kết nối Wi-Fi thành công",
+      "Wi-Fi 2,4 GHz và thông tin xác thực hợp lệ.",
+      "1. Khởi động firmware.\n2. Kiểm tra log IP và trạng thái.\n3. Gọi API staging.",
+      "Thiết bị kết nối, có IP; truy cập Cloud khi endpoint hoạt động.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_NET_002",
+      "Wi-Fi sai mật khẩu hoặc không có AP",
+      "Cấu hình Wi-Fi không hợp lệ; SD hoạt động.",
+      "1. Khởi động.\n2. Mở cửa trong lúc chờ kết nối.\n3. Quan sát retry.",
+      "Không treo hoặc chờ vô hạn; chức năng cục bộ tiếp tục, retry có giới hạn/backoff.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_NET_003",
+      "Mất Wi-Fi khi đang giám sát",
+      "Thiết bị đang online; SD hoạt động.",
+      "1. Tắt AP test.\n2. Mở cửa khi Armed.\n3. Kiểm tra còi, ảnh và thư mục Pending.",
+      "Chuyển offline; vẫn chụp và hú theo cấu hình; lưu ảnh/JSON trên SD, không báo đã gửi.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_NET_004",
+      "Tự kết nối lại Wi-Fi",
+      "Thiết bị offline do AP tắt; thông tin Wi-Fi vẫn đúng.",
+      "1. Bật lại AP.\n2. Theo dõi Serial Monitor.\n3. Kiểm tra trạng thái online.",
+      "Kết nối tự động không cần reset; bắt đầu đồng bộ Pending theo quy tắc.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CLOUD_001",
+      "Firebase lưu ảnh và metadata thành công",
+      "Firebase staging, token thiết bị hợp lệ; Supabase và SD sẵn sàng.",
+      "1. Mở cửa.\n2. Kiểm tra ảnh Storage và log RTDB cùng ID.\n3. Kiểm tra log fallback.",
+      "Cả ảnh và metadata được xác nhận; không gọi Supabase hoặc tạo Pending cho event đã thành công theo cloud-first.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CLOUD_002",
+      "Firebase lỗi tạm thời, Supabase thành công",
+      "Firebase staging giả lập 503/timeout; Supabase hoạt động.",
+      "1. Mở cửa.\n2. Theo dõi thứ tự request.\n3. Kiểm tra ảnh và log Supabase.",
+      "Thử Firebase trước, chuyển Supabase, dùng cùng event_id; không tạo Pending khi đã lưu đầy đủ.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CLOUD_003",
+      "Firebase upload ảnh OK nhưng metadata lỗi",
+      "Firebase staging cho upload nhưng từ chối ghi metadata; Supabase hoạt động.",
+      "1. Mở cửa.\n2. Kiểm tra phản hồi hai bước.\n3. Đối chiếu ID và nơi lưu cuối.",
+      "Không coi Firebase đã SYNCED chỉ vì ảnh upload thành công; fallback/retry cùng ID, App loại trùng nếu cần.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CLOUD_004",
+      "Cả Firebase và Supabase đều lỗi",
+      "Hai endpoint staging trả lỗi; Wi-Fi và SD hoạt động.",
+      "1. Mở cửa.\n2. Kiểm tra thứ tự API và file SD.",
+      "Firebase rồi Supabase thất bại; tạo Pending đủ JPEG, JSON và dấu ready; không báo SYNCED.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CLOUD_005",
+      "Xác thực bị từ chối",
+      "Token test hết hạn/sai quyền; endpoint trả 401/403.",
+      "1. Mở cửa.\n2. Theo dõi log và retry.\n3. Kiểm tra dữ liệu dự phòng.",
+      "Không retry vô hạn; ghi lỗi quyền; fallback hoặc lưu SD; không in token.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CLOUD_006",
+      "TLS không hợp lệ",
+      "Endpoint test có chứng chỉ không tin cậy; SD hoạt động.",
+      "1. Gửi event tới endpoint test.\n2. Theo dõi lỗi TLS và luồng dự phòng.",
+      "Không bỏ qua xác minh TLS; từ chối kết nối; dùng đường dự phòng hợp lệ.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SYNC_001",
+      "Đồng bộ Pending khi mạng trở lại",
+      "Có ít nhất 3 event Pending hợp lệ; Cloud đã sẵn sàng.",
+      "1. Khôi phục mạng.\n2. Theo dõi lần lượt event_id.\n3. Kiểm tra Cloud và thư mục Pending.",
+      "Mỗi event được lưu đầy đủ; chỉ xóa/chuyển Pending sau ACK thành công.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SYNC_002",
+      "Mất ACK sau khi Cloud đã lưu",
+      "API staging lưu event nhưng mô phỏng mất phản hồi.",
+      "1. Gửi event.\n2. Cho firmware thử lại cùng ID.\n3. Kiểm tra database và lịch sử/FCM.",
+      "Upsert không tạo bản ghi trùng trong cùng Cloud; App hợp nhất ID giữa hai Cloud; không phát lại FCM cho cùng event nếu backend hỗ trợ.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SYNC_003",
+      "Backoff khi Cloud tiếp tục lỗi",
+      "Pending hợp lệ; mạng có nhưng API trả 503/429.",
+      "1. Bắt đầu retry.\n2. Ghi thời gian các lần thử.\n3. Mở cửa trong lúc chờ.",
+      "Khoảng chờ tăng theo cấu hình đề xuất 5/10/20/40/60 giây (có thể jitter); giám sát cửa tiếp tục.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SYNC_004",
+      "Khôi phục hàng đợi sau reboot",
+      "Có Pending hoàn chỉnh trên SD; Cloud chưa khả dụng.",
+      "1. Reset ESP32.\n2. Kiểm tra hàng đợi phục hồi.\n3. Bật Cloud và theo dõi đồng bộ.",
+      "Pending giữ nguyên qua reboot; gửi lại đúng ID, không mất dữ liệu đã ghi hoàn tất.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_EVT_001",
+      "Event ID duy nhất sau reboot",
+      "Firmware có cơ chế UUID hoặc bộ đếm bền vững.",
+      "1. Tạo 5 sự kiện.\n2. Reset board, tạo thêm 5.\n3. So sánh ID.",
+      "10 ID khác nhau; metadata gắn đúng ảnh.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_EVT_002",
+      "Đồng bộ NTP và thời gian sự kiện",
+      "Wi-Fi/ NTP sẵn sàng; có đồng hồ tham chiếu.",
+      "1. Chờ NTP đồng bộ.\n2. Mở cửa.\n3. So sánh timestamp và thời điểm thực tế.",
+      "time_valid=true; thời gian UTC hợp lệ, App hiển thị đúng múi giờ; sai lệch được đo.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_EVT_003",
+      "Chưa đồng bộ NTP sau khởi động",
+      "Khởi động offline, chưa có thời gian hợp lệ.",
+      "1. Mở cửa.\n2. Đọc metadata Pending.\n3. Khôi phục mạng và kiểm tra timestamp.",
+      "timestamp=null, time_valid=false, có boot_id/uptime_ms; received_at nếu có là trường riêng, không giả thời gian xảy ra.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CFG_001",
+      "Đổi Arm/Disarm từ xa",
+      "App/API staging hoạt động; thiết bị online.",
+      "1. Gửi cấu hình Armed phiên bản mới.\n2. Kiểm tra applied config/version.\n3. Gửi Disarmed và mở cửa.",
+      "Thiết bị áp dụng đúng phiên bản, phản hồi trạng thái thực tế; còi theo chế độ mới.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CFG_002",
+      "Cấu hình không hợp lệ hoặc phiên bản cũ",
+      "Có cấu hình hợp lệ lưu trên board; API test.",
+      "1. Gửi buzzer_duration âm, sai kiểu hoặc version cũ.\n2. Kiểm tra trạng thái đang áp dụng.",
+      "Từ chối cấu hình sai/cũ, giữ cấu hình hợp lệ gần nhất; có log lỗi.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CFG_003",
+      "Khôi phục cấu hình khi offline sau reboot",
+      "Đã lưu cấu hình hợp lệ vào NVS; Wi-Fi tắt.",
+      "1. Reset board.\n2. Mở cửa.\n3. Kiểm tra config và còi.",
+      "Khôi phục cấu hình hợp lệ gần nhất; không tự đổi Armed/Disarmed do mất mạng.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CMD_001",
+      "Lệnh test còi và test ảnh hợp lệ",
+      "API staging; command_id mới, chưa hết hạn; thiết bị online.",
+      "1. Gửi TEST_BUZZER và TEST_CAPTURE lần lượt.\n2. Kiểm tra còi, JPEG và ACK từng lệnh.",
+      "Mỗi lệnh hợp lệ thực hiện một lần, ACK đúng kết quả; không nhầm event mở cửa.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_CMD_002",
+      "Lệnh trùng hoặc hết hạn",
+      "Đã chạy một command_id; có đồng hồ hợp lệ.",
+      "1. Gửi lại cùng ID.\n2. Gửi lệnh mới đã hết hạn.\n3. Kiểm tra log và ACK.",
+      "Không thực hiện lại lệnh trùng; lệnh hết hạn bị từ chối; không tạo ảnh/còi ngoài ý muốn.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_APP_001",
+      "Heartbeat và trạng thái thiết bị",
+      "API/App staging đã tích hợp; firmware online.",
+      "1. Quan sát heartbeat và trạng thái cửa.\n2. Ngắt Wi-Fi, chờ ngưỡng offline đã thống nhất.\n3. Khôi phục Wi-Fi.",
+      "Heartbeat có trạng thái, applied config và pending_count; App xác định offline/online theo lần liên lạc cuối.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_APP_002",
+      "Push cảnh báo đúng cấu hình",
+      "Firebase/FCM backend và App test hoạt động; Armed; bật thông báo.",
+      "1. Mở cửa.\n2. Kiểm tra thông báo và ID sự kiện.\n3. Tắt notification_enabled rồi thử lại.",
+      "Lần đầu nhận push liên kết đúng event; lần sau không push, ảnh/log vẫn ghi; không dùng khóa quản trị trên thiết bị.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_PWR_001",
+      "Ngắt adapter, UPS duy trì thiết bị",
+      "UPS, pin bảo vệ và nguồn đã được nhóm phần cứng xác nhận an toàn.",
+      "1. Ngắt nguồn adapter (không tháo dây pin).\n2. Mở cửa khi đang dùng UPS.\n3. Cấp nguồn lại, kiểm tra log/reset.",
+      "Nếu UPS đủ tải, thiết bị tiếp tục giám sát, không reset ngoài ý muốn; ghi thời gian thực tế và trạng thái mạng.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_PERF_001",
+      "Đo độ trễ phát hiện và cảnh báo",
+      "Có đồng hồ tham chiếu, Serial log, Cloud/App test; mạng ổn định.",
+      "1. Mở cửa 20 lần hợp lệ.\n2. Ghi t0–t4 theo mục 13.2 tài liệu.\n3. Tính trung vị và lớn nhất.",
+      "Có số liệu thực đo; phát hiện hướng tới ≤2 giây theo mục tiêu; báo cáo độ trễ chụp/upload/push riêng, không tự đánh giá PASS nếu SLA chưa chốt.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_PERF_002",
+      "Hàng đợi đầy khi nhiều sự kiện",
+      "Queue hữu hạn; Cloud staging chậm; SD hoạt động.",
+      "1. Tạo nhiều cạnh mở hợp lệ đến khi queue đầy.\n2. Theo dõi còi, log, heap và Pending.\n3. Cho mạng bình thường trở lại.",
+      "Không treo; ưu tiên cảnh báo tại chỗ; thử lưu SD và ghi bộ đếm lỗi nếu không lưu được; xử lý backlog có giới hạn.",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_SEC_001",
+      "Bảo vệ bí mật và dữ liệu ảnh",
+      "Có mã nguồn firmware, repository test và bucket private staging.",
+      "1. Kiểm tra .gitignore và source.\n2. Kiểm tra Serial log khi lỗi auth.\n3. Thử truy cập ảnh bằng tài khoản test không có quyền.",
+      "Không commit/in mật khẩu, token hay service_role/service account; ảnh bị từ chối với tài khoản không có quyền.",
+      "",
+      "NOT RUN"
+    ]
+  ],
+  "Acceptance Live": [
+    [
+      "TC_LIVE_001",
+      "Capability khi chưa provision",
+      "Firmware V1.1 chưa có auth/cert/time đủ",
+      "1. Boot; 2. Gọi capability API với request hợp lệ nếu kênh TLS khả dụng",
+      "Live DISABLED, không mở stream/camera, reason nêu gate thiếu; sensor/alarm còn chạy",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_002",
+      "Start phiên hợp lệ",
+      "Device/App đã pair, TLS pin và capability hợp lệ, ARMED, PSRAM đủ",
+      "1. Lấy capability Backend; 2. POST Start; 3. GET MJPEG với Authorization header",
+      "Một session, JPEG multipart hợp lệ; không ghi video; state STREAMING; expiry không vượt token",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_003",
+      "Stop phiên",
+      "Một stream hợp lệ đang mở",
+      "1. DELETE Stop; 2. Đóng App socket; 3. Xem status và tài nguyên",
+      "Không cấp frame mới; về IDLE/DISABLED sau cleanup; slot/socket giải phóng đúng một lần",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_004",
+      "Start trùng cùng session",
+      "Session đã STARTING/STREAMING",
+      "1. Gửi lại POST cùng sid/jti; 2. Đọc status",
+      "Không tạo viewer/frame thứ hai, không gia hạn expiry; response idempotent",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_005",
+      "Không có hoặc sai Authorization",
+      "HTTPS LAN và device đã provision",
+      "1. Gọi cả năm endpoint local không token; 2. Gọi token sai chữ ký",
+      "401/403 trước khi phát ảnh; không lộ token/trạng thái riêng tư trong body/log",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_006",
+      "Sai scope, device hoặc boot ID",
+      "Capability ký nhưng claim không khớp",
+      "1. Thử từng claim sai; 2. Quan sát state",
+      "Từ chối Start/stream, không mở camera, không ảnh",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_007",
+      "Expiry, clock invalid và rollover",
+      "Có fake clock Native và board với trusted NTP",
+      "1. Thử trước/đúng/sau exp; 2. Rollback UTC; 3. Rollover millis; 4. Mất NTP trust",
+      "Không gia hạn phiên; tại expiry/clock invalid STOPPING; phép trừ unsigned đúng",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_008",
+      "Replay sau Stop",
+      "Một jti đã được dùng/đóng",
+      "1. Start lại bằng token cũ; 2. Thử cùng token cho stream mới",
+      "Token không tạo phiên mới; 410/403, không gửi frame",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_009",
+      "Backend revoke và stale proof",
+      "Backend staging có auth/revoke DRAFT, phiên đang stream",
+      "1. Revoke jti; 2. Quan sát device; 3. Chặn proof cập nhật",
+      "Device dừng trong freshness bound được duyệt; proof stale cũng fail closed; không coi Backend 202 là device stopped",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_010",
+      "Hai client đồng thời",
+      "Một client đang stream, client thứ hai có quyền",
+      "1. Client B Start/GET stream; 2. Client A tiếp tục",
+      "B nhận BUSY/VIEWER_LIMIT; A không bị giành phiên; tối đa một stream",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_011",
+      "Mất và khôi phục Wi-Fi",
+      "Session đang stream; AP thử có thể tắt/bật",
+      "1. Tắt AP; 2. Quan sát state/socket; 3. Bật lại",
+      "Phiên cũ đóng; không tự xem lại; sensor/còi vẫn hoạt động; cần authorization mới",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_012",
+      "Client ngắt bất ngờ",
+      "Một stream đang mở",
+      "1. Kill App/network socket; 2. Theo dõi cleanup",
+      "Device nhận disconnect/timeout, về IDLE; slot và socket không rò; event còn hoạt động",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_013",
+      "Client nhận chậm",
+      "Client throttled, event queue hoạt động",
+      "1. Giới hạn tốc độ nhận; 2. Gây event; 3. Đọc status",
+      "Tổng send deadline chấm dứt client/bỏ Live frame; không giữ CameraFrame; event được xử lý theo gate latency đã duyệt",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_014",
+      "Camera init thất bại",
+      "Fixture lỗi init và board được nhóm HW cho phép kiểm",
+      "1. Start; 2. Inject/quan sát init lỗi",
+      "ERROR/503 có reason; không gửi JPEG giả; không làm hỏng event path sau hồi phục",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_015",
+      "Ownership framebuffer",
+      "Native fake driver đếm get/return và board monitor",
+      "1. Capture/send/stop/revoke ở các cutpoint; 2. Inject copy/send fail",
+      "Mỗi driver fb trả đúng một lần; không use-after-free/double free; HTTPS task chỉ thấy bản sao",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_016",
+      "JPEG lỗi hoặc quá lớn",
+      "Fixture frame invalid/oversize",
+      "1. Trả ảnh sai marker/length; 2. Trả ảnh vượt slot",
+      "Drop frame Live và báo counter/reason; không gửi ảnh cắt ngắn, không ảnh hưởng event JPEG policy",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_017",
+      "Thiếu PSRAM",
+      "Board/fixture báo không có PSRAM",
+      "1. Boot; 2. Start Live; 3. Thử event theo V1",
+      "Live DISABLED/503; V1 event capture vẫn theo chế độ QVGA hiện có, không crash",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_018",
+      "Thiếu heap/slot allocate fail",
+      "Fault injection và board đo min-free",
+      "1. Giảm PSRAM/internal heap; 2. Start và gửi event",
+      "Không khởi động Live nếu thiếu headroom; không chiếm bộ nhớ dành cho an ninh; cleanup không leak",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_019",
+      "Event trong khi streaming",
+      "Stream active, cửa/Cloud staging/SD được chuẩn bị",
+      "1. Mở cửa hợp lệ khi Live đang capture/send; 2. Ghi t0–t2/queue/Cloud",
+      "Pause Live ở ranh giới frame; event có ưu tiên; còi/ảnh/ACK hoặc Pending theo V1; latency thực trong ngưỡng được duyệt",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_020",
+      "Remote Capture trong khi streaming",
+      "Lệnh hợp lệ NTP, ARMED, Cloud staging; stream active",
+      "1. Gửi TEST_CAPTURE sát deadline; 2. Đo thứ tự event/remote/live",
+      "Event trước remote trước Live; remote guard deadline V1 vẫn áp dụng; không hai task cùng gọi driver",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_021",
+      "Còi khi streaming",
+      "GPIO12/driver đã được HW xác minh và người phụ trách cho phép",
+      "1. Start stream; 2. Mở cửa/đo còi/timer",
+      "AlarmPolicy/còi không bị Live chặn; GPIO12 chỉ kích khi gate cũ đã được duyệt",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_022",
+      "microSD và Pending khi streaming",
+      "SD_MMC 1-bit, Cloud staging có fault, stream active",
+      "1. Gây event Cloud fail; 2. Xem Pending/replay; 3. Đọc SD",
+      "Firebase→Supabase→microSD không đổi; ảnh/metadata bền theo V1; Live không tạo file video",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_023",
+      "Heartbeat không bị đói",
+      "Cloud staging ghi heartbeat, stream active",
+      "1. Chạy stream với client nhanh/chậm; 2. Đo gap heartbeat",
+      "Heartbeat/control vẫn được phục vụ trong ngưỡng được duyệt; không coi Mock là Cloud thật",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_024",
+      "Giám sát cửa không bị mất",
+      "Board có MC-38 đã kiểm logic và stream active",
+      "1. Mở/đóng nhiều lần ở nhịp hợp lệ; 2. So event/ISR/queue",
+      "Cạnh hợp lệ vẫn được nhận/đếm, local alarm hoạt động; queue overflow được ghi rõ chứ không ngầm PASS",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_025",
+      "Start/Stop nhiều lần",
+      "Board, auth và TLS hợp lệ",
+      "1. Lặp phiên theo số vòng được QC duyệt; 2. So heap/slot/socket",
+      "Không leak hoặc session cũ tồn tại; mỗi lần dùng token mới, không auto camera boot",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_026",
+      "Chạy dài hạn và nguồn/nhiệt",
+      "HW đã chốt duration và điều kiện nguồn/UPS",
+      "1. Chạy phiên liên tiếp trong thời gian đã duyệt; 2. Đo FPS/drop, heap, stack, watchdog, dòng/nhiệt",
+      "Không brownout/watchdog/leak vượt ngưỡng được duyệt; không khẳng định trước khi đo",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_027",
+      "Disarm khi đang xem",
+      "Stream active, có applied config Disarmed hợp lệ",
+      "1. Disarm; 2. Quan sát socket/frame/Start mới",
+      "Mặc định không cấp frame mới, đóng phiên tại ranh giới an toàn; LIVE-O01 vẫn cần nhóm chốt",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_028",
+      "Reboot trong phiên",
+      "Stream active và boot_id/ledger xác định",
+      "1. Reboot có giám sát; 2. Thử token cũ; 3. Xin token mới",
+      "Không tự bật stream; boot_id mới làm token cũ vô hiệu; V1 recovery giữ nguyên",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_029",
+      "Privacy và HTTP plaintext",
+      "LAN có observer được phép, App và device đã pair",
+      "1. Thử HTTP/non-TLS, URL token, log/SD; 2. Quan sát traffic",
+      "Không ảnh/token qua HTTP plaintext/URL/log/cache/SD; HTTPS cert verified, ảnh chỉ người có quyền",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_030",
+      "Status/Stop khi MJPEG đang mở",
+      "Stream active, hai execution context HTTPS đã build",
+      "1. Giữ MJPEG mở; 2. Gọi GET status và DELETE Stop từ control client",
+      "Hai endpoint trả lời trong bound được duyệt; Stop thật sự đóng stream; không deadlock HTTPD",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_031",
+      "Sai chứng chỉ/pin",
+      "App test có pin đúng/sai, cert rotation case",
+      "1. Kết nối cert sai/host sai; 2. Kết nối đúng; 3. Thử pin cũ sau rotation",
+      "App từ chối cert sai; device không hạ xuống HTTP hoặc bỏ xác minh; quy trình rotation đúng",
+      "",
+      "NOT RUN"
+    ],
+    [
+      "TC_LIVE_032",
+      "Không ghi video/FCM từ Live",
+      "Stream active, SD/Cloud staging có quan sát",
+      "1. Xem nhiều frame; 2. So Pending, Cloud events, FCM intents",
+      "Live không tạo event_id/Pending/video/FCM; ảnh sự kiện V1 vẫn tạo khi có cửa mở",
+      "",
+      "NOT RUN"
+    ]
+  ]
+}

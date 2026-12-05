@@ -1,0 +1,17 @@
+[
+  {
+    "profile": "esp32cam",
+    "exit_code": 0,
+    "bin_bytes": 1144032
+  },
+  {
+    "profile": "esp32cam_hw_test",
+    "exit_code": 0,
+    "bin_bytes": 1147792
+  },
+  {
+    "profile": "esp32cam_live_test",
+    "exit_code": 0,
+    "bin_bytes": 1201280
+  }
+]

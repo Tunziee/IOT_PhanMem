@@ -1,0 +1,14 @@
+{
+  "id": "S21",
+  "title": "Cấu hình không hợp lệ",
+  "firebase": {
+    "fault": "invalid_config",
+    "endpoints": [
+      "config"
+    ]
+  },
+  "supabase": null,
+  "related_tc": "TC_CFG_002",
+  "firmware_expectation": "Từ chối, giữ cấu hình hợp lệ gần nhất",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

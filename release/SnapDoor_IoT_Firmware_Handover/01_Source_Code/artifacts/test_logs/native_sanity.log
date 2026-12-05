@@ -1,0 +1,18 @@
+﻿# cmd: pio test -e native | 2026-12-01T02:18:24.8179756+07:00
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 1 tests
+
+Processing test_native_sanity in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_sanity\test_main.cpp:28: test_provisional_defaults_match_decisions	[PASSED]
+test\test_native_sanity\test_main.cpp:29: test_pinout_constants	[PASSED]
+------------- native:test_native_sanity [PASSED] Took 2.22 seconds -------------
+
+=================================== SUMMARY ===================================
+Environment    Test                Status    Duration
+-------------  ------------------  --------  ------------
+native         test_native_sanity  PASSED    00:00:02.220
+================== 2 test cases: 2 succeeded in 00:00:02.220 ==================
+# exit code: 0

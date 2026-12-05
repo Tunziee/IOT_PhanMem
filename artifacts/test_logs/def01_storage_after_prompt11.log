@@ -1,0 +1,30 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 12 tests
+
+Processing test_native_storage in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_storage\test_main.cpp:260: test_save_ready_and_read_both_files	[PASSED]
+test\test_native_storage\test_main.cpp:261: test_capture_error_is_metadata_only	[PASSED]
+test\test_native_storage\test_main.cpp:262: test_reject_duplicate_and_path_traversal	[PASSED]
+test\test_native_storage\test_main.cpp:263: test_bad_metadata_and_jpeg_rejected_before_write	[PASSED]
+test\test_native_storage\test_main.cpp:264: test_card_full_never_writes_ready	[PASSED]
+test\test_native_storage\test_main.cpp:265: test_partial_write_and_rename_failure_remain_incomplete	[PASSED]
+test\test_native_storage\test_main.cpp:266: test_corrupt_file_or_missing_image_is_not_ready	[PASSED]
+test\test_native_storage\test_main.cpp:267: test_missing_card_and_unfinished_crash_state	[PASSED]
+test\test_native_storage\test_main.cpp:268: test_ack_marker_survives_reboot_without_removing_pending	[PASSED]
+test\test_native_storage\test_main.cpp:269: test_partial_ack_write_never_claims_synced	[PASSED]
+test\test_native_storage\test_main.cpp:270: test_corrupt_ack_recovery_preserves_event_and_conflict	[PASSED]
+test\test_native_storage\test_main.cpp:271: test_ack_rename_and_read_failure_retry_without_false_ack	[PASSED]
+test\test_native_storage\test_main.cpp:272: test_ack_readback_failure_does_not_claim_local_ack	[PASSED]
+test\test_native_storage\test_main.cpp:273: test_ack_full_card_does_not_touch_event	[PASSED]
+test\test_native_storage\test_main.cpp:274: test_terminal_block_marker_survives_reboot	[PASSED]
+------------ native:test_native_storage [PASSED] Took 2.99 seconds ------------
+
+=================================== SUMMARY ===================================
+Environment    Test                 Status    Duration
+-------------  -------------------  --------  ------------
+native         test_native_storage  PASSED    00:00:02.991
+================= 15 test cases: 15 succeeded in 00:00:02.991 =================
+EXIT_CODE=0

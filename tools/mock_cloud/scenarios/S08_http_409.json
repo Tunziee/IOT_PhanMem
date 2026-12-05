@@ -1,0 +1,14 @@
+{
+  "id": "S08",
+  "title": "HTTP 409",
+  "firebase": {
+    "fault": "http_409",
+    "endpoints": [
+      "event_meta"
+    ]
+  },
+  "supabase": null,
+  "related_tc": "bổ sung",
+  "firmware_expectation": "Xung đột: ghi lỗi, không ghi đè mù",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

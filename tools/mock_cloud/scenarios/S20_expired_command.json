@@ -1,0 +1,14 @@
+{
+  "id": "S20",
+  "title": "Lệnh hết hạn",
+  "firebase": {
+    "fault": "expired_command",
+    "endpoints": [
+      "commands"
+    ]
+  },
+  "supabase": null,
+  "related_tc": "TC_CMD_002",
+  "firmware_expectation": "Từ chối, không tạo ảnh/còi",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

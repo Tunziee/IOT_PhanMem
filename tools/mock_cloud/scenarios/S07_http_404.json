@@ -1,0 +1,11 @@
+{
+  "id": "S07",
+  "title": "HTTP 404",
+  "firebase": {
+    "fault": "http_404"
+  },
+  "supabase": null,
+  "related_tc": "bổ sung",
+  "firmware_expectation": "Sai endpoint/cấu hình: ghi lỗi, không lặp nóng",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

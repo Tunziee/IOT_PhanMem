@@ -1,0 +1,13 @@
+{
+  "id": "S03",
+  "title": "Cả hai Cloud lỗi",
+  "firebase": {
+    "fault": "http_503"
+  },
+  "supabase": {
+    "fault": "http_503"
+  },
+  "related_tc": "TC_CLOUD_004",
+  "firmware_expectation": "Lưu Pending SD đủ JPEG+JSON+.ready, không báo SYNCED",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

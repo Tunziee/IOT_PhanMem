@@ -1,0 +1,28 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 12 tests
+
+Processing test_native_remote_control in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_remote_control\test_main.cpp:284: test_command_schema_and_type_are_strict	[PASSED]
+test\test_native_remote_control\test_main.cpp:285: test_fractional_utc_and_payload_boundaries	[PASSED]
+test\test_native_remote_control\test_main.cpp:286: test_expiry_wrong_device_and_untrusted_clock	[PASSED]
+test\test_native_remote_control\test_main.cpp:287: test_durable_marker_precedes_execution_and_duplicate	[PASSED]
+test\test_native_remote_control\test_main.cpp:288: test_reboot_in_progress_never_reexecutes	[PASSED]
+test\test_native_remote_control\test_main.cpp:289: test_ledger_failure_blocks_side_effect	[PASSED]
+test\test_native_remote_control\test_main.cpp:290: test_full_ledger_blocks_new_id_without_eviction	[PASSED]
+test\test_native_remote_control\test_main.cpp:291: test_finish_then_ack_persists_result	[PASSED]
+test\test_native_remote_control\test_main.cpp:292: test_heartbeat_never_invents_hardware_health	[PASSED]
+test\test_native_remote_control\test_main.cpp:293: test_ack_requires_matching_command_and_status	[PASSED]
+test\test_native_remote_control\test_main.cpp:294: test_rejected_ack_carries_error_code	[PASSED]
+test\test_native_remote_control\test_main.cpp:295: test_config_fetch_and_heartbeat_ack	[PASSED]
+test\test_native_remote_control\test_main.cpp:296: test_remote_capture_is_separate_from_intrusion	[PASSED]
+--------- native:test_native_remote_control [PASSED] Took 3.77 seconds ---------
+
+=================================== SUMMARY ===================================
+Environment    Test                        Status    Duration
+-------------  --------------------------  --------  ------------
+native         test_native_remote_control  PASSED    00:00:03.768
+================= 13 test cases: 13 succeeded in 00:00:03.768 =================
+EXIT_CODE=0

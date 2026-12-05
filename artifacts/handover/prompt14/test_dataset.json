@@ -1,0 +1,2429 @@
+{
+  "source_head": "c2e9b35300b376ad5626a937629b3b3bab9bc353",
+  "suites": {
+    "Native Test": {
+      "expected": 122,
+      "found": 122,
+      "rows": [
+        {
+          "TC-ID": "NATIVE_ALL-001",
+          "Title": "test_timer_boundary_and_stop",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_buzzer/test_main.cpp:8; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_timer_boundary_and_stop assertions at test/test_native_buzzer/test_main.cpp:8.",
+          "Expected Result": "TEST_ASSERT_TRUE(t.start(100, 1));; TEST_ASSERT_TRUE(t.active());; TEST_ASSERT_FALSE(t.active());; TEST_ASSERT_TRUE(t.start(1200, 30));; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:8",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-002",
+          "Title": "test_invalid_duration_does_not_extend_alarm",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_buzzer/test_main.cpp:20; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_invalid_duration_does_not_extend_alarm assertions at test/test_native_buzzer/test_main.cpp:20.",
+          "Expected Result": "TEST_ASSERT_FALSE(t.start(0, 0));; TEST_ASSERT_FALSE(t.active());; TEST_ASSERT_TRUE(t.start(100, 1));; TEST_ASSERT_FALSE(t.start(200, 61));; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:9",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-003",
+          "Title": "test_retrigger_restarts_provisional_timer",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_buzzer/test_main.cpp:30; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_retrigger_restarts_provisional_timer assertions at test/test_native_buzzer/test_main.cpp:30.",
+          "Expected Result": "TEST_ASSERT_TRUE(t.active());; TEST_ASSERT_FALSE(t.active());",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:10",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-004",
+          "Title": "test_rollover_and_max_duration",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_buzzer/test_main.cpp:40; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_rollover_and_max_duration assertions at test/test_native_buzzer/test_main.cpp:40.",
+          "Expected Result": "TEST_ASSERT_TRUE(t.start(0xFFFFFFF0U, 1));; TEST_ASSERT_TRUE(t.active());; TEST_ASSERT_FALSE(t.active());; TEST_ASSERT_TRUE(t.start(0, 60));; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:11",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-005",
+          "Title": "test_jpeg_markers_and_size",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_camera/test_main.cpp:12; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_jpeg_markers_and_size assertions at test/test_native_camera/test_main.cpp:12.",
+          "Expected Result": "TEST_ASSERT_TRUE(isValidJpeg(valid, sizeof(valid), cfg::CAMERA_MAX_JPEG_BYTES));; TEST_ASSERT_FALSE(isValidJpeg(nullptr, sizeof(valid), cfg::CAMERA_MAX_JPEG_BYTES));; TEST_ASSERT_FALSE(isValidJpeg(valid, 3, cfg::CAMERA_MAX_JPEG_BYTES));; TEST_ASSERT_FALSE(isValidJpeg(valid, sizeof(valid), 5));; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:18",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-006",
+          "Title": "test_frame_move_releases_once",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_camera/test_main.cpp:23; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_frame_move_releases_once assertions at test/test_native_camera/test_main.cpp:23.",
+          "Expected Result": "TEST_ASSERT_FALSE(first.valid());; TEST_ASSERT_TRUE(second.valid());; TEST_ASSERT_EQUAL_PTR(jpeg, second.data());; TEST_ASSERT_EQUAL_UINT32(sizeof(jpeg), second.size());; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:19",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-007",
+          "Title": "test_frame_move_assignment_releases_previous_handle",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_camera/test_main.cpp:40; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_frame_move_assignment_releases_previous_handle assertions at test/test_native_camera/test_main.cpp:40.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(1, releases);; TEST_ASSERT_FALSE(first.valid());; TEST_ASSERT_EQUAL_INT(2, releases);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:20",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-008",
+          "Title": "test_null_handle_cannot_be_owned",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_camera/test_main.cpp:53; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_null_handle_cannot_be_owned assertions at test/test_native_camera/test_main.cpp:53.",
+          "Expected Result": "TEST_ASSERT_FALSE(frame.valid());; TEST_ASSERT_EQUAL_INT(0, releases);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:21",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-009",
+          "Title": "test_firebase_full_ack_and_serialization",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_cloud/test_main.cpp:57; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_firebase_full_ack_and_serialization assertions at test/test_native_cloud/test_main.cpp:57.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CloudOutcome::Committed,r.outcome);; TEST_ASSERT_EQUAL(StorageProvider::Firebase,r.provider);; TEST_ASSERT_TRUE(r.image_committed && r.metadata_committed);; TEST_ASSERT_EQUAL(2,http.step);; ... (17 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:28",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-010",
+          "Title": "test_supabase_independent_ack",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_cloud/test_main.cpp:80; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_supabase_independent_ack assertions at test/test_native_cloud/test_main.cpp:80.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CloudOutcome::Committed,r.outcome);; TEST_ASSERT_EQUAL(StorageProvider::Supabase,r.provider);; TEST_ASSERT_EQUAL(2,http.step);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:29",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-011",
+          "Title": "test_partial_image_metadata_failure_and_retry_id",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_cloud/test_main.cpp:90; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_partial_image_metadata_failure_and_retry_id assertions at test/test_native_cloud/test_main.cpp:90.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CloudOutcome::PartialImage,first.outcome);; TEST_ASSERT_TRUE(first.image_committed); TEST_ASSERT_FALSE(first.metadata_committed);; TEST_ASSERT_EQUAL(CloudOutcome::Committed,second.outcome);; TEST_ASSERT_TRUE(second.duplicate);; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:30",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-012",
+          "Title": "test_missing_wrong_ack_and_2xx_not_success",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_cloud/test_main.cpp:103; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_missing_wrong_ack_and_2xx_not_success assertions at test/test_native_cloud/test_main.cpp:103.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CloudOutcome::Unverified,r.outcome);; TEST_ASSERT_EQUAL(CloudError::ImageAck,r.error);; TEST_ASSERT_EQUAL(4,http.step);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:31",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-013",
+          "Title": "test_metadata_ack_missing_or_image_not_committed",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_cloud/test_main.cpp:114; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_metadata_ack_missing_or_image_not_committed assertions at test/test_native_cloud/test_main.cpp:114.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CloudOutcome::PartialImage,r.outcome);; TEST_ASSERT_EQUAL(CloudError::MetadataAck,r.error);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:32",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-014",
+          "Title": "test_metadata_only_camera_error",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_cloud/test_main.cpp:124; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_metadata_only_camera_error assertions at test/test_native_cloud/test_main.cpp:124.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CloudOutcome::Committed,r.outcome);; TEST_ASSERT_EQUAL(1,http.step);; JsonDocument doc; TEST_ASSERT_FALSE(deserializeJson(doc,http.payloads[0]));; TEST_ASSERT_EQUAL_STRING(\"ERROR\",doc[\"image_status\"].as<const char*>());; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:33",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-015",
+          "Title": "test_auth_409_413_429_5xx_and_lost_ack",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_cloud/test_main.cpp:135; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_auth_409_413_429_5xx_and_lost_ack assertions at test/test_native_cloud/test_main.cpp:135.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CloudOutcome::Unverified,r.outcome);; TEST_ASSERT_EQUAL(errors[i],r.image_http.error);; TEST_ASSERT_EQUAL(i==4?12U:0U,r.image_http.retry_after_sec);; TEST_ASSERT_EQUAL(7,http.step);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:34",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-016",
+          "Title": "test_unconfigured_identity_time_and_image_rejected",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_cloud/test_main.cpp:149; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_unconfigured_identity_time_and_image_rejected assertions at test/test_native_cloud/test_main.cpp:149.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CloudOutcome::NotConfigured,svc.send(e,&f,ep,true,true).outcome);; TEST_ASSERT_EQUAL(CloudOutcome::NotConfigured,svc.send(e,&f,ep,true,true).outcome);; TEST_ASSERT_EQUAL(CloudOutcome::NotConfigured,svc.send(e,&f,ep,true,true).outcome);; TEST_ASSERT_EQUAL(CloudOutcome::NotConfigured,svc.send(e,&f,ep,true,true).outcome);; ... (8 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:35",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-017",
+          "Title": "test_bad_jpeg_and_event_timestamp_validation",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_cloud/test_main.cpp:166; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_bad_jpeg_and_event_timestamp_validation assertions at test/test_native_cloud/test_main.cpp:166.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CloudError::InvalidImage,svc.send(e,&f,endpoint(),true,true).error);; TEST_ASSERT_EQUAL(CloudError::InvalidImage,svc.send(e,&large,endpoint(),true,true).error);; TEST_ASSERT_FALSE(CloudAdapter::serializeMetadata(e,\"SD001\",StorageProvider::Firebase,nullptr,out,sizeof(out),len));; TEST_ASSERT_TRUE(CloudAdapter::serializeMetadata(e,\"SD001\",StorageProvider::Firebase,nullptr,out,sizeof(out),len));; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:36",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-018",
+          "Title": "test_pinout_fixed",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config/test_main.cpp:13; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_pinout_fixed assertions at test/test_native_config/test_main.cpp:13.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(13, DOOR_GPIO);; TEST_ASSERT_EQUAL_INT(12, BUZZER_GPIO);; TEST_ASSERT_TRUE(SD_MODE == SdMode::OneBit);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:43",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-019",
+          "Title": "test_levels_marked_unverified",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config/test_main.cpp:19; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_levels_marked_unverified assertions at test/test_native_config/test_main.cpp:19.",
+          "Expected Result": "TEST_ASSERT_FALSE(DOOR_LEVEL_VERIFIED);; TEST_ASSERT_FALSE(BUZZER_LEVEL_VERIFIED);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:44",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-020",
+          "Title": "test_provisional_timing_values",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config/test_main.cpp:24; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_provisional_timing_values assertions at test/test_native_config/test_main.cpp:24.",
+          "Expected Result": "TEST_ASSERT_EQUAL_UINT32(50, DOOR_DEBOUNCE_MS);; TEST_ASSERT_EQUAL_UINT32(30, BUZZER_DEFAULT_DURATION_SEC);; TEST_ASSERT_EQUAL_UINT32(1, BUZZER_MIN_DURATION_SEC);; TEST_ASSERT_EQUAL_UINT32(60, BUZZER_MAX_DURATION_SEC);; ... (17 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:45",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-021",
+          "Title": "test_retry_bounds_reproduce_docx_sequence",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config/test_main.cpp:45; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_retry_bounds_reproduce_docx_sequence assertions at test/test_native_config/test_main.cpp:45.",
+          "Expected Result": "TEST_ASSERT_EQUAL_UINT32(e, d);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:46",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-022",
+          "Title": "test_boot_open_policy_defaults_are_conservative",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config/test_main.cpp:54; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_boot_open_policy_defaults_are_conservative assertions at test/test_native_config/test_main.cpp:54.",
+          "Expected Result": "TEST_ASSERT_FALSE(BOOT_OPEN_EVENT_ENABLED);; TEST_ASSERT_FALSE(BOOT_OPEN_BUZZER);; TEST_ASSERT_FALSE(BOOT_OPEN_CAPTURE);; TEST_ASSERT_FALSE(BOOT_OPEN_NOTIFY);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:47",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-023",
+          "Title": "test_factory_default_is_safe_and_missing_does_not_write",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config_manager/test_main.cpp:35; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_factory_default_is_safe_and_missing_does_not_write assertions at test/test_native_config_manager/test_main.cpp:35.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(static_cast<int>(ConfigLoad::FactoryMissing), static_cast<int>(config.load()));; TEST_ASSERT_EQUAL_INT(static_cast<int>(ArmMode::Disarmed), static_cast<int>(s.mode));; TEST_ASSERT_FALSE(s.buzzer_enabled);; TEST_ASSERT_FALSE(s.notification_enabled);; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:54",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-024",
+          "Title": "test_apply_idempotent_stale_and_conflict",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config_manager/test_main.cpp:47; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_apply_idempotent_stale_and_conflict assertions at test/test_native_config_manager/test_main.cpp:47.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(static_cast<int>(ConfigApply::Applied), static_cast<int>(config.applyJson(valid)));; TEST_ASSERT_EQUAL_UINT32(1, config.snapshot().config_version);; TEST_ASSERT_EQUAL_INT(static_cast<int>(ConfigApply::Unchanged), static_cast<int>(config.applyJson(valid)));; TEST_ASSERT_EQUAL_INT(1, store.writes);; ... (8 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:55",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-025",
+          "Title": "test_reject_schema_and_range_without_changing_applied",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config_manager/test_main.cpp:63; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_reject_schema_and_range_without_changing_applied assertions at test/test_native_config_manager/test_main.cpp:63.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(static_cast<int>(ConfigApply::Invalid), static_cast<int>(config.applyJson(json)));; TEST_ASSERT_EQUAL_UINT32(0, config.snapshot().config_version);; TEST_ASSERT_EQUAL_INT(0, store.writes);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:56",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-026",
+          "Title": "test_reboot_restores_last_good_and_corruption_falls_back",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config_manager/test_main.cpp:83; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_reboot_restores_last_good_and_corruption_falls_back assertions at test/test_native_config_manager/test_main.cpp:83.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(static_cast<int>(ConfigApply::Applied), static_cast<int>(first.applyJson(valid)));; TEST_ASSERT_EQUAL_INT(static_cast<int>(ConfigLoad::Loaded), static_cast<int>(reboot.load()));; TEST_ASSERT_EQUAL_INT(static_cast<int>(ArmMode::Armed), static_cast<int>(reboot.snapshot().mode));; TEST_ASSERT_EQUAL_INT(static_cast<int>(ConfigLoad::FactoryCorrupt), static_cast<int>(corrupt.load()));; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:57",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-027",
+          "Title": "test_persistence_failure_keeps_applied_version",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_config_manager/test_main.cpp:97; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_persistence_failure_keeps_applied_version assertions at test/test_native_config_manager/test_main.cpp:97.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(static_cast<int>(ConfigApply::StoreError), static_cast<int>(config.applyJson(valid)));; TEST_ASSERT_EQUAL_UINT32(0, config.snapshot().config_version);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:58",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-028",
+          "Title": "test_id_restart_and_validation",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:39; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_id_restart_and_validation assertions at test/test_native_event_pipeline/test_main.cpp:39.",
+          "Expected Result": "TEST_ASSERT_TRUE(first.begin(\"SD-1234\"));; TEST_ASSERT_TRUE(first.next(a, sizeof(a)));; TEST_ASSERT_TRUE(PendingStore::validId(a));; TEST_ASSERT_TRUE(second.begin(\"SD-1234\"));; ... (7 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:65",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-029",
+          "Title": "test_id_fail_closed_and_rollover",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:52; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_id_fail_closed_and_rollover assertions at test/test_native_event_pipeline/test_main.cpp:52.",
+          "Expected Result": "TEST_ASSERT_FALSE(ids.begin(\"SD-1234\"));; TEST_ASSERT_FALSE(ids.next(id, sizeof(id)));; TEST_ASSERT_FALSE(ids.begin(\"bad/path\"));; TEST_ASSERT_TRUE(ids.begin(\"SD-1234\"));; ... (9 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:66",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-030",
+          "Title": "test_event_snapshot_no_duplicate_and_reopen",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:70; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_event_snapshot_no_duplicate_and_reopen assertions at test/test_native_event_pipeline/test_main.cpp:70.",
+          "Expected Result": "TEST_ASSERT_TRUE(ids.begin(\"SD-1\"));; TEST_ASSERT_EQUAL(DispatchResult::Accepted, first.result);; TEST_ASSERT_EQUAL_UINT32(5, queue.items[0].config.config_version);; TEST_ASSERT_FALSE(queue.items[0].time_valid);; ... (11 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:67",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-031",
+          "Title": "test_boot_open_and_disarmed_deferred",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:94; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_boot_open_and_disarmed_deferred assertions at test/test_native_event_pipeline/test_main.cpp:94.",
+          "Expected Result": "TEST_ASSERT_TRUE(ids.begin(\"SD-1\"));; TEST_ASSERT_EQUAL(DispatchResult::NoEvent,; TEST_ASSERT_EQUAL(DispatchResult::PolicyDeferred, out.result);; TEST_ASSERT_FALSE(out.actions.capture_image);; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:68",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-032",
+          "Title": "test_queue_full_and_alarm_intent_survives",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:108; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_queue_full_and_alarm_intent_survives assertions at test/test_native_event_pipeline/test_main.cpp:108.",
+          "Expected Result": "TEST_ASSERT_TRUE(ids.begin(\"SD-1\"));; TEST_ASSERT_EQUAL(DispatchResult::Accepted,; TEST_ASSERT_EQUAL(DispatchResult::QueueFull, overflow.result);; TEST_ASSERT_TRUE(overflow.actions.start_buzzer);; ... (7 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:69",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-033",
+          "Title": "test_queue_initialization_failure_is_not_overflow",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:125; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_queue_initialization_failure_is_not_overflow assertions at test/test_native_event_pipeline/test_main.cpp:125.",
+          "Expected Result": "TEST_ASSERT_TRUE(ids.begin(\"SD-1\"));; TEST_ASSERT_EQUAL(DispatchResult::QueueUnavailable, outcome.result);; TEST_ASSERT_TRUE(outcome.actions.start_buzzer);; TEST_ASSERT_EQUAL_UINT32(1, manager.rejected());; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:70",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-034",
+          "Title": "test_consumer_unavailable_never_captures",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:173; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_consumer_unavailable_never_captures assertions at test/test_native_event_pipeline/test_main.cpp:173.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CaptureProcessResult::NoConsumer, worker.process(event, 9));; TEST_ASSERT_EQUAL(0, camera.calls);; TEST_ASSERT_EQUAL(0, sink.calls);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:71",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-035",
+          "Title": "test_capture_failure_metadata_only",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:182; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_capture_failure_metadata_only assertions at test/test_native_event_pipeline/test_main.cpp:182.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CaptureProcessResult::CaptureError, worker.process(event, 9));; TEST_ASSERT_EQUAL(ImageStatus::Error, sink.observed);; TEST_ASSERT_FALSE(sink.sawFrame);; TEST_ASSERT_EQUAL(SyncStatus::New, event.sync_status);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:72",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-036",
+          "Title": "test_remote_deadline_abort_skips_driver_and_cloud_handoff",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:192; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_remote_deadline_abort_skips_driver_and_cloud_handoff assertions at test/test_native_event_pipeline/test_main.cpp:192.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CaptureProcessResult::Aborted, worker.process(event, 9));; TEST_ASSERT_EQUAL(0, camera.calls);; TEST_ASSERT_EQUAL(0, sink.calls);; TEST_ASSERT_EQUAL(1, sink.releases);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:73",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-037",
+          "Title": "test_frame_ownership_and_storage_failure",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:202; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_frame_ownership_and_storage_failure assertions at test/test_native_event_pipeline/test_main.cpp:202.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CaptureProcessResult::StorageError, worker.process(event, 99));; TEST_ASSERT_TRUE(sink.sawFrame);; TEST_ASSERT_EQUAL(ImageStatus::Ok, sink.observed);; TEST_ASSERT_EQUAL_UINT32(99, event.image_ready_ms);; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:74",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-038",
+          "Title": "test_null_handoff_and_no_image",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:215; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_null_handoff_and_no_image assertions at test/test_native_event_pipeline/test_main.cpp:215.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CaptureProcessResult::NoConsumer, unavailable.process(event, 9));; TEST_ASSERT_EQUAL(CaptureProcessResult::Accepted, available.process(event, 9));; TEST_ASSERT_EQUAL(0, camera.calls);; TEST_ASSERT_FALSE(sink.sawFrame);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:75",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-039",
+          "Title": "test_reservation_failure_never_captures",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:226; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_reservation_failure_never_captures assertions at test/test_native_event_pipeline/test_main.cpp:226.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CaptureProcessResult::HandoffError, worker.process(event, 9));; TEST_ASSERT_EQUAL(0, camera.calls);; TEST_ASSERT_EQUAL(0, sink.calls);; TEST_ASSERT_EQUAL(0, sink.releases);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:76",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-040",
+          "Title": "test_invalid_cloud_identity_never_captures",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:236; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_invalid_cloud_identity_never_captures assertions at test/test_native_event_pipeline/test_main.cpp:236.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CaptureProcessResult::NoConsumer, worker.process(event, 9));; TEST_ASSERT_EQUAL(0, camera.calls);; TEST_ASSERT_EQUAL(0, sink.reservations);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:77",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-041",
+          "Title": "test_handoff_failure_releases_frame_and_permit_once",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_event_pipeline/test_main.cpp:245; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_handoff_failure_releases_frame_and_permit_once assertions at test/test_native_event_pipeline/test_main.cpp:245.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CaptureProcessResult::HandoffError, worker.process(event, 9));; TEST_ASSERT_EQUAL(1, releases);; TEST_ASSERT_EQUAL(1, sink.releases);; TEST_ASSERT_EQUAL(1, sink.calls);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:78",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-042",
+          "Title": "test_wifi_unconfigured_and_connect",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:11; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_wifi_unconfigured_and_connect assertions at test/test_native_network/test_main.cpp:11.",
+          "Expected Result": "TEST_ASSERT_EQUAL(WifiPhase::Unconfigured, state.phase());; TEST_ASSERT_FALSE(state.step(100, false, 0));; TEST_ASSERT_TRUE(state.step(100, false, 0));; TEST_ASSERT_EQUAL(WifiPhase::Connecting, state.phase());; ... (7 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:85",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-043",
+          "Title": "test_wifi_timeout_backoff_jitter_and_reconnect",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:24; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_wifi_timeout_backoff_jitter_and_reconnect assertions at test/test_native_network/test_main.cpp:24.",
+          "Expected Result": "TEST_ASSERT_TRUE(state.step(0, false, 0));; TEST_ASSERT_FALSE(state.step(cfg::WIFI_CONNECT_TIMEOUT_MS - 1, false, 0));; TEST_ASSERT_EQUAL(WifiPhase::Connecting, state.phase());; TEST_ASSERT_FALSE(state.step(cfg::WIFI_CONNECT_TIMEOUT_MS, false, 100));; ... (18 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:86",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-044",
+          "Title": "test_wifi_rollover_and_backoff_cap",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:47; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_wifi_rollover_and_backoff_cap assertions at test/test_native_network/test_main.cpp:47.",
+          "Expected Result": "TEST_ASSERT_TRUE(state.step(start, false, 0));; TEST_ASSERT_FALSE(state.step(start + cfg::WIFI_CONNECT_TIMEOUT_MS, false, UINT32_MAX));; TEST_ASSERT_TRUE(state.retryDelayMs() <= cfg::RETRY_MAX_DELAY_MS);; TEST_ASSERT_TRUE(state.step(start + cfg::WIFI_CONNECT_TIMEOUT_MS + state.retryDelayMs(), false, 0));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:87",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-045",
+          "Title": "test_ntp_validity_holdover_rollback_and_wrap",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:56; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_ntp_validity_holdover_rollback_and_wrap assertions at test/test_native_network/test_main.cpp:56.",
+          "Expected Result": "TEST_ASSERT_FALSE(clock.estimate(0).valid);; TEST_ASSERT_FALSE(clock.onNtpSync(1234, 0));; TEST_ASSERT_TRUE(clock.onNtpSync(cfg::NTP_MIN_EPOCH_UTC + 100, start));; TEST_ASSERT_EQUAL_INT64(cfg::NTP_MIN_EPOCH_UTC + 103, clock.estimate(start + 3000).epoch_seconds);; ... (10 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:88",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-046",
+          "Title": "test_https_json_wire_contract_and_ack_boundary",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:102; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_https_json_wire_contract_and_ack_boundary assertions at test/test_native_network/test_main.cpp:102.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::AckUnverified, r.error);; TEST_ASSERT_EQUAL(200, r.status);; TEST_ASSERT_EQUAL_STRING(\"{\\\"ok\\\":true}\", out);; TEST_ASSERT_TRUE(wire.sent.find(\"Authorization: Bearer device-token\") != std::string::npos);; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:89",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-047",
+          "Title": "test_https_binary_upload_partial_write_and_close",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:115; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_https_binary_upload_partial_write_and_close assertions at test/test_native_network/test_main.cpp:115.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::AckUnverified, transport.request(req,out,sizeof(out),true,true).error);; TEST_ASSERT_TRUE(wire.sent.find(\"Content-Type: image/jpeg\") != std::string::npos);; TEST_ASSERT_TRUE(wire.sent.find(std::string(reinterpret_cast<const char*>(jpeg),sizeof(jpeg))) != std::string::npos);; TEST_ASSERT_EQUAL(1, wire.closes);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:90",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-048",
+          "Title": "test_https_json_post_and_partial_write_failure",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:128; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_https_json_post_and_partial_write_failure assertions at test/test_native_network/test_main.cpp:128.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::AckUnverified,transport.request(req,out,sizeof(out),true,true).error);; TEST_ASSERT_TRUE(wire.sent.find(\"Content-Type: application/json\") != std::string::npos);; TEST_ASSERT_TRUE(wire.sent.find(std::string(reinterpret_cast<const char*>(body),sizeof(body))) != std::string::npos);; TEST_ASSERT_EQUAL(HttpError::PartialWrite,transport.request(req,out,sizeof(out),true,true).error);; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:91",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-049",
+          "Title": "test_https_guards_no_network_attempt",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:143; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_https_guards_no_network_attempt assertions at test/test_native_network/test_main.cpp:143.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::WifiUnavailable, transport.request(req,out,sizeof(out),false,true).error);; TEST_ASSERT_EQUAL(HttpError::TimeInvalid, transport.request(req,out,sizeof(out),true,false).error);; TEST_ASSERT_EQUAL(HttpError::MissingTrustAnchor, transport.request(req,out,sizeof(out),true,true).error);; TEST_ASSERT_EQUAL(HttpError::InvalidEndpoint, transport.request(req,out,sizeof(out),true,true).error);; ... (8 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:92",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-050",
+          "Title": "test_https_dns_tls_and_timeout_close",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:161; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_https_dns_tls_and_timeout_close assertions at test/test_native_network/test_main.cpp:161.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::DnsFailure, transport.request(request(),out,sizeof(out),true,true).error);; TEST_ASSERT_EQUAL(1, wire.closes);; TEST_ASSERT_EQUAL(HttpError::InvalidCertificate, transport.request(request(),out,sizeof(out),true,true).error);; TEST_ASSERT_EQUAL(HttpError::ReadTimeout, transport.request(request(),out,sizeof(out),true,true).error);; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:93",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-051",
+          "Title": "test_https_total_budget_and_interrupted_body",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:173; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_https_total_budget_and_interrupted_body assertions at test/test_native_network/test_main.cpp:173.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::ReadTimeout,transport.request(request(),out,sizeof(out),true,true).error);; TEST_ASSERT_EQUAL(HttpError::Interrupted,transport.request(request(),out,sizeof(out),true,true).error);; TEST_ASSERT_EQUAL(2,wire.closes);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:94",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-052",
+          "Title": "test_https_status_retry_after_and_redirect",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:184; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_https_status_retry_after_and_redirect assertions at test/test_native_network/test_main.cpp:184.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::RateLimited,r.error);; TEST_ASSERT_EQUAL_UINT32(12,r.retry_after_sec);; TEST_ASSERT_EQUAL(RetryClass::Transient,retryClass(r.error));; TEST_ASSERT_EQUAL(HttpError::OtherHttpError,r.error);; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:95",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-053",
+          "Title": "test_https_oversize_malformed_chunked_and_auth",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:197; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_https_oversize_malformed_chunked_and_auth assertions at test/test_native_network/test_main.cpp:197.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::ResponseTooLarge,transport.request(request(),out,sizeof(out),true,true).error);; TEST_ASSERT_EQUAL(HttpError::InvalidResponse,transport.request(request(),out,sizeof(out),true,true).error);; TEST_ASSERT_EQUAL(HttpError::AckUnverified,transport.request(request(),out,sizeof(out),true,true).error);; TEST_ASSERT_EQUAL(HttpError::Unauthorized,transport.request(request(),out,sizeof(out),true,true).error);; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:96",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-054",
+          "Title": "test_http_classification_and_retry_after_limits",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:210; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_http_classification_and_retry_after_limits assertions at test/test_native_network/test_main.cpp:210.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::Forbidden,classifyStatus(403));; TEST_ASSERT_EQUAL(HttpError::Conflict,classifyStatus(409));; TEST_ASSERT_EQUAL(HttpError::PayloadTooLarge,classifyStatus(413));; TEST_ASSERT_EQUAL(HttpError::ServerError,classifyStatus(503));; ... (8 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:97",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-055",
+          "Title": "test_event_timestamp_snapshot_does_not_rewrite_history",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_network/test_main.cpp:228; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_event_timestamp_snapshot_does_not_rewrite_history assertions at test/test_native_network/test_main.cpp:228.",
+          "Expected Result": "TEST_ASSERT_TRUE(ids.begin(\"SD-1\"));; TEST_ASSERT_EQUAL(DispatchResult::Accepted,first.result);; TEST_ASSERT_FALSE(queue.copy.time_valid);; TEST_ASSERT_EQUAL_STRING(\"\",queue.copy.timestamp_utc);; ... (9 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:98",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-056",
+          "Title": "test_armed_door_open_full_alarm",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:17; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_armed_door_open_full_alarm assertions at test/test_native_policy/test_main.cpp:17.",
+          "Expected Result": "TEST_ASSERT_TRUE(a.create_event);; TEST_ASSERT_TRUE(a.capture_image);; TEST_ASSERT_TRUE(a.start_buzzer);; TEST_ASSERT_EQUAL_UINT32(30, a.buzzer_duration_sec);; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:105",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-057",
+          "Title": "test_armed_buzzer_disabled",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:27; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_armed_buzzer_disabled assertions at test/test_native_policy/test_main.cpp:27.",
+          "Expected Result": "TEST_ASSERT_FALSE(a.start_buzzer);; TEST_ASSERT_TRUE(a.capture_image);; TEST_ASSERT_TRUE(a.create_event);; TEST_ASSERT_TRUE(a.request_notify);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:106",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-058",
+          "Title": "test_armed_notification_disabled",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:36; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_armed_notification_disabled assertions at test/test_native_policy/test_main.cpp:36.",
+          "Expected Result": "TEST_ASSERT_FALSE(a.request_notify);; TEST_ASSERT_TRUE(a.create_event);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:107",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-059",
+          "Title": "test_disarmed_never_buzzes_or_notifies",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:43; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_disarmed_never_buzzes_or_notifies assertions at test/test_native_policy/test_main.cpp:43.",
+          "Expected Result": "TEST_ASSERT_FALSE(a.start_buzzer);; TEST_ASSERT_FALSE(a.request_notify);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:108",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-060",
+          "Title": "test_disarmed_capture_is_configurable",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:50; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_disarmed_capture_is_configurable assertions at test/test_native_policy/test_main.cpp:50.",
+          "Expected Result": "TEST_ASSERT_FALSE(a.capture_image);; TEST_ASSERT_TRUE(a.create_event);; TEST_ASSERT_FALSE(a.create_event);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:109",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-061",
+          "Title": "test_boot_open_default_reports_only",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:65; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_boot_open_default_reports_only assertions at test/test_native_policy/test_main.cpp:65.",
+          "Expected Result": "TEST_ASSERT_FALSE(a.create_event);; TEST_ASSERT_FALSE(a.capture_image);; TEST_ASSERT_FALSE(a.start_buzzer);; TEST_ASSERT_FALSE(a.request_notify);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:110",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-062",
+          "Title": "test_boot_open_when_enabled_respects_mode",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:74; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_boot_open_when_enabled_respects_mode assertions at test/test_native_policy/test_main.cpp:74.",
+          "Expected Result": "TEST_ASSERT_TRUE(armed.start_buzzer);; TEST_ASSERT_TRUE(armed.request_notify);; TEST_ASSERT_FALSE(disarmed.start_buzzer);; TEST_ASSERT_FALSE(disarmed.request_notify);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:111",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-063",
+          "Title": "test_disarm_stops_buzzer",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:89; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_disarm_stops_buzzer assertions at test/test_native_policy/test_main.cpp:89.",
+          "Expected Result": "TEST_ASSERT_TRUE(mustStopBuzzerOnModeChange(ArmMode::Disarmed));; TEST_ASSERT_FALSE(mustStopBuzzerOnModeChange(ArmMode::Armed));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:112",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-064",
+          "Title": "test_buzzer_duration_bounds",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:95; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_buzzer_duration_bounds assertions at test/test_native_policy/test_main.cpp:95.",
+          "Expected Result": "TEST_ASSERT_FALSE(isValidBuzzerDuration(0));; TEST_ASSERT_TRUE(isValidBuzzerDuration(1));; TEST_ASSERT_TRUE(isValidBuzzerDuration(60));; TEST_ASSERT_FALSE(isValidBuzzerDuration(61));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:113",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-065",
+          "Title": "test_invalid_duration_in_snapshot_falls_back_to_default",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:103; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_invalid_duration_in_snapshot_falls_back_to_default assertions at test/test_native_policy/test_main.cpp:103.",
+          "Expected Result": "TEST_ASSERT_EQUAL_UINT32(30, a.buzzer_duration_sec);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:114",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-066",
+          "Title": "test_test_capture_not_an_alarm",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_policy/test_main.cpp:109; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_test_capture_not_an_alarm assertions at test/test_native_policy/test_main.cpp:109.",
+          "Expected Result": "TEST_ASSERT_FALSE(a.start_buzzer);; TEST_ASSERT_FALSE(a.request_notify);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:115",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-067",
+          "Title": "test_command_schema_and_type_are_strict",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:128; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_command_schema_and_type_are_strict assertions at test/test_native_remote_control/test_main.cpp:128.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CommandType::TestBuzzer,command.type);; TEST_ASSERT_TRUE(CommandManager::parse(capture,command));; TEST_ASSERT_EQUAL(CommandType::TestCapture,command.type);; TEST_ASSERT_FALSE(CommandManager::parse(shell,command));; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:122",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-068",
+          "Title": "test_fractional_utc_and_payload_boundaries",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:147; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_fractional_utc_and_payload_boundaries assertions at test/test_native_remote_control/test_main.cpp:147.",
+          "Expected Result": "TEST_ASSERT_TRUE(CommandManager::parse(fractional,command));; TEST_ASSERT_EQUAL(CommandDecision::Accepted,; TEST_ASSERT_FALSE(CommandManager::parse(extraPayload,command));; TEST_ASSERT_FALSE(CommandManager::parse(invalidDate,command));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:123",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-069",
+          "Title": "test_expiry_wrong_device_and_untrusted_clock",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:169; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_expiry_wrong_device_and_untrusted_clock assertions at test/test_native_remote_control/test_main.cpp:169.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CommandDecision::WrongDevice,; TEST_ASSERT_EQUAL(CommandDecision::ClockInvalid,; TEST_ASSERT_EQUAL(CommandDecision::Expired,; TEST_ASSERT_EQUAL(CommandDecision::Expired,; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:124",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-070",
+          "Title": "test_durable_marker_precedes_execution_and_duplicate",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:183; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_durable_marker_precedes_execution_and_duplicate assertions at test/test_native_remote_control/test_main.cpp:183.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CommandDecision::Accepted,; TEST_ASSERT_EQUAL(1,ledger.writes);; TEST_ASSERT_EQUAL(CommandStage::InProgress,ledger.entries[0].stage);; TEST_ASSERT_EQUAL(CommandDecision::Duplicate,; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:125",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-071",
+          "Title": "test_reboot_in_progress_never_reexecutes",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:199; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_reboot_in_progress_never_reexecutes assertions at test/test_native_remote_control/test_main.cpp:199.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CommandDecision::Accepted,; TEST_ASSERT_EQUAL(CommandDecision::Duplicate,; TEST_ASSERT_TRUE(afterReboot.recover(recovered));; TEST_ASSERT_EQUAL(CommandStage::Unverified,recovered.stage);; ... (8 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:126",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-072",
+          "Title": "test_ledger_failure_blocks_side_effect",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:216; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_ledger_failure_blocks_side_effect assertions at test/test_native_remote_control/test_main.cpp:216.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CommandDecision::LedgerError,; TEST_ASSERT_EQUAL(0,ledger.writes);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:127",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-073",
+          "Title": "test_full_ledger_blocks_new_id_without_eviction",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:224; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_full_ledger_blocks_new_id_without_eviction assertions at test/test_native_remote_control/test_main.cpp:224.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CommandDecision::Accepted,; TEST_ASSERT_EQUAL(CommandDecision::Accepted,; TEST_ASSERT_EQUAL(CommandDecision::LedgerFull,; TEST_ASSERT_EQUAL(2,ledger.count);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:128",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-074",
+          "Title": "test_finish_then_ack_persists_result",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:240; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_finish_then_ack_persists_result assertions at test/test_native_remote_control/test_main.cpp:240.",
+          "Expected Result": "TEST_ASSERT_EQUAL(CommandDecision::Accepted,; TEST_ASSERT_TRUE(manager.finish(entry,CommandOutcome::Failed,\"GPIO12_UNVERIFIED\"));; TEST_ASSERT_EQUAL(CommandStage::Finished,ledger.entries[0].stage);; TEST_ASSERT_TRUE(manager.markAcked(entry));; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:129",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-075",
+          "Title": "test_heartbeat_never_invents_hardware_health",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:251; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_heartbeat_never_invents_hardware_health assertions at test/test_native_remote_control/test_main.cpp:251.",
+          "Expected Result": "TEST_ASSERT_TRUE(RemoteControlClient::encodeHeartbeat(snapshot,out,sizeof(out)));; TEST_ASSERT_FALSE(deserializeJson(doc,out));; TEST_ASSERT_EQUAL_STRING(\"OPEN\",doc[\"door_status\"].as<const char*>());; TEST_ASSERT_TRUE(doc[\"pending_count\"].isNull());; ... (9 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:130",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-076",
+          "Title": "test_ack_requires_matching_command_and_status",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:272; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_ack_requires_matching_command_and_status assertions at test/test_native_remote_control/test_main.cpp:272.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::None,client.sendAck(endpoint(),entry,true,true).error);; TEST_ASSERT_EQUAL_STRING(\"/api/commands/CMD-1/ack\",http.path.c_str());; TEST_ASSERT_EQUAL(HttpError::AckUnverified,",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:131",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-077",
+          "Title": "test_rejected_ack_carries_error_code",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:287; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_rejected_ack_carries_error_code assertions at test/test_native_remote_control/test_main.cpp:287.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::None,client.sendAck(endpoint(),entry,true,true).error);; TEST_ASSERT_NOT_NULL(strstr(http.body.c_str(),\"\\\"status\\\":\\\"REJECTED\\\"\"));; TEST_ASSERT_NOT_NULL(strstr(http.body.c_str(),\"MALFORMED_COMMAND\"));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:132",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-078",
+          "Title": "test_config_fetch_and_heartbeat_ack",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:300; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_config_fetch_and_heartbeat_ack assertions at test/test_native_remote_control/test_main.cpp:300.",
+          "Expected Result": "TEST_ASSERT_EQUAL(HttpError::AckUnverified,; TEST_ASSERT_EQUAL_STRING(\"/api/devices/SD001/config\",http.path.c_str());; TEST_ASSERT_EQUAL(HttpError::None,; TEST_ASSERT_EQUAL(HttpError::Unauthorized,",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:133",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-079",
+          "Title": "test_remote_capture_is_separate_from_intrusion",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:325; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_remote_capture_is_separate_from_intrusion assertions at test/test_native_remote_control/test_main.cpp:325.",
+          "Expected Result": "TEST_ASSERT_TRUE(ids.begin(\"SD001\"));; TEST_ASSERT_FALSE(events.prepareTestCapture(config,DoorState::Closed,1000,{},output));; TEST_ASSERT_TRUE(events.prepareTestCapture(config,DoorState::Closed,1000,{},output));; TEST_ASSERT_EQUAL(EventType::TestCapture,output.type);; ... (8 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:134",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-080",
+          "Title": "test_deadline_rechecked_at_buzzer_and_capture_boundaries",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:84; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_deadline_rechecked_at_buzzer_and_capture_boundaries assertions at test/test_native_remote_control/test_main.cpp:84.",
+          "Expected Result": "TEST_ASSERT_EQUAL(ExecutionDecision::Allowed,; TEST_ASSERT_EQUAL(1, buzzerStarts);; TEST_ASSERT_EQUAL(ExecutionDecision::Expired,; TEST_ASSERT_EQUAL(ExecutionDecision::Expired,; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:135",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-081",
+          "Title": "test_deadline_rejects_untrusted_rollback_and_policy_without_side_effect",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:99; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_deadline_rejects_untrusted_rollback_and_policy_without_side_effect assertions at test/test_native_remote_control/test_main.cpp:99.",
+          "Expected Result": "TEST_ASSERT_EQUAL(ExecutionDecision::ClockInvalid,; TEST_ASSERT_EQUAL(ExecutionDecision::ClockInvalid,; TEST_ASSERT_EQUAL(ExecutionDecision::PolicyBlocked,; TEST_ASSERT_EQUAL(0, sideEffects);; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:136",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-082",
+          "Title": "test_deadline_monotonic_rollover_and_identity",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_remote_control/test_main.cpp:112; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_deadline_monotonic_rollover_and_identity assertions at test/test_native_remote_control/test_main.cpp:112.",
+          "Expected Result": "TEST_ASSERT_EQUAL(ExecutionDecision::Allowed,; TEST_ASSERT_EQUAL(ExecutionDecision::Expired,; TEST_ASSERT_EQUAL(1, sideEffects);; TEST_ASSERT_EQUAL(ExecutionDecision::WrongDevice,; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:137",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-083",
+          "Title": "test_boot_open_is_status_only",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sensor/test_main.cpp:8; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_boot_open_is_status_only assertions at test/test_native_sensor/test_main.cpp:8.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(static_cast<int>(DoorState::Open), static_cast<int>(sensor.state()));; TEST_ASSERT_EQUAL_INT(static_cast<int>(DoorTransition::None), static_cast<int>(sensor.sample(true, 100)));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:144",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-084",
+          "Title": "test_open_once_then_rearm_after_stable_close",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sensor/test_main.cpp:15; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_open_once_then_rearm_after_stable_close assertions at test/test_native_sensor/test_main.cpp:15.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(0, static_cast<int>(s.sample(true, 10)));; TEST_ASSERT_EQUAL_INT(0, static_cast<int>(s.sample(true, 59)));; TEST_ASSERT_EQUAL_INT(static_cast<int>(DoorTransition::Opened), static_cast<int>(s.sample(true, 60)));; TEST_ASSERT_EQUAL_INT(0, static_cast<int>(s.sample(true, 60000)));; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:145",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-085",
+          "Title": "test_bounce_and_49ms_are_rejected",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sensor/test_main.cpp:28; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_bounce_and_49ms_are_rejected assertions at test/test_native_sensor/test_main.cpp:28.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(0, static_cast<int>(s.sample(true, 50)));; TEST_ASSERT_EQUAL_INT(0, static_cast<int>(s.sample(true, 55)));; TEST_ASSERT_EQUAL_INT(0, static_cast<int>(s.sample(true, 104)));; TEST_ASSERT_EQUAL_INT(static_cast<int>(DoorTransition::Opened), static_cast<int>(s.sample(true, 105)));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:146",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-086",
+          "Title": "test_both_edges_and_inverse_polarity",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sensor/test_main.cpp:39; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_both_edges_and_inverse_polarity assertions at test/test_native_sensor/test_main.cpp:39.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(static_cast<int>(DoorTransition::Opened), static_cast<int>(s.sample(false, 51)));; TEST_ASSERT_EQUAL_INT(static_cast<int>(DoorTransition::Closed), static_cast<int>(s.sample(true, 102)));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:147",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-087",
+          "Title": "test_millis_rollover",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sensor/test_main.cpp:48; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_millis_rollover assertions at test/test_native_sensor/test_main.cpp:48.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(0, static_cast<int>(s.sample(true, 0x00000021U)));; TEST_ASSERT_EQUAL_INT(static_cast<int>(DoorTransition::Opened), static_cast<int>(s.sample(true, 0x00000022U)));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:148",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-088",
+          "Title": "test_save_ready_and_read_both_files",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:70; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_save_ready_and_read_both_files assertions at test/test_native_storage/test_main.cpp:70.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Ok), asInt(store.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));; TEST_ASSERT_TRUE(fs.exists(\"/pending/SD-1.ready\"));; TEST_ASSERT_FALSE(fs.exists(\"/pending/SD-1.ready.tmp\"));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Ok), asInt(store.inspect(\"SD-1\")));; ... (9 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:155",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-089",
+          "Title": "test_capture_error_is_metadata_only",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:86; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_capture_error_is_metadata_only assertions at test/test_native_storage/test_main.cpp:86.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Ok), asInt(store.save(\"SD-2\", errorMeta, ImageStatus::Error, nullptr, 0)));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Ok), asInt(store.inspect(\"SD-2\")));; TEST_ASSERT_FALSE(fs.exists(\"/pending/SD-2.jpg\"));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:156",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-090",
+          "Title": "test_reject_duplicate_and_path_traversal",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:94; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_reject_duplicate_and_path_traversal assertions at test/test_native_storage/test_main.cpp:94.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(asInt(PendingResult::InvalidId), asInt(store.save(\"../SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::InvalidId), asInt(store.save(\"SD/1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Duplicate), asInt(store.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));; TEST_ASSERT_EQUAL_INT(3, fs.files.size());",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:157",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-091",
+          "Title": "test_bad_metadata_and_jpeg_rejected_before_write",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:104; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_bad_metadata_and_jpeg_rejected_before_write assertions at test/test_native_storage/test_main.cpp:104.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(asInt(PendingResult::InvalidMetadata), asInt(store.save(\"SD-1\", \"{}\", ImageStatus::Ok, jpeg, sizeof(jpeg))));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::InvalidMetadata), asInt(store.save(\"SD-1\", errorMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::InvalidImage), asInt(store.save(\"SD-1\", okMeta, ImageStatus::Ok, bad, sizeof(bad))));; TEST_ASSERT_EQUAL_INT(0, fs.files.size());",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:158",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-092",
+          "Title": "test_card_full_never_writes_ready",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:114; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_card_full_never_writes_ready assertions at test/test_native_storage/test_main.cpp:114.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(asInt(PendingResult::NoSpace), asInt(store.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));; TEST_ASSERT_FALSE(fs.exists(\"/pending/SD-1.ready\"));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Incomplete), asInt(store.inspect(\"SD-1\")));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:159",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-093",
+          "Title": "test_partial_write_and_rename_failure_remain_incomplete",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:123; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_partial_write_and_rename_failure_remain_incomplete assertions at test/test_native_storage/test_main.cpp:123.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(asInt(PendingResult::WriteFailed), asInt(store.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));; TEST_ASSERT_FALSE(fs.exists(\"/pending/SD-1.ready\"));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Incomplete), asInt(store.inspect(\"SD-1\")));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::RenameFailed), asInt(second.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:160",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-094",
+          "Title": "test_corrupt_file_or_missing_image_is_not_ready",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:138; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_corrupt_file_or_missing_image_is_not_ready assertions at test/test_native_storage/test_main.cpp:138.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Corrupt), asInt(store.inspect(\"SD-1\")));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Corrupt), asInt(store.inspect(\"SD-1\")));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:161",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-095",
+          "Title": "test_missing_card_and_unfinished_crash_state",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:149; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_missing_card_and_unfinished_crash_state assertions at test/test_native_storage/test_main.cpp:149.",
+          "Expected Result": "TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Unavailable), asInt(store.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Incomplete), asInt(store.inspect(\"SD-1\")));; TEST_ASSERT_EQUAL_INT(asInt(PendingResult::Duplicate), asInt(store.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg))));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:162",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-096",
+          "Title": "test_ack_marker_survives_reboot_without_removing_pending",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:160; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_ack_marker_survives_reboot_without_removing_pending assertions at test/test_native_storage/test_main.cpp:160.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, first.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg)));; TEST_ASSERT_EQUAL(PendingResult::Ok, first.acknowledge(\"SD-1\", StorageProvider::Firebase));; TEST_ASSERT_TRUE(afterReboot.acknowledged(\"SD-1\"));; TEST_ASSERT_EQUAL(PendingResult::Ok, afterReboot.inspect(\"SD-1\"));; ... (7 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:163",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-097",
+          "Title": "test_partial_ack_write_never_claims_synced",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:173; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_partial_ack_write_never_claims_synced assertions at test/test_native_storage/test_main.cpp:173.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, store.save(\"SD-2\", errorMeta, ImageStatus::Error, nullptr, 0));; TEST_ASSERT_EQUAL(PendingResult::WriteFailed,; TEST_ASSERT_FALSE(store.acknowledged(\"SD-2\"));; TEST_ASSERT_EQUAL(PendingResult::Ok, store.inspect(\"SD-2\"));; ... (8 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:164",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-098",
+          "Title": "test_corrupt_ack_recovery_preserves_event_and_conflict",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:189; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_corrupt_ack_recovery_preserves_event_and_conflict assertions at test/test_native_storage/test_main.cpp:189.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, store.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg)));; TEST_ASSERT_FALSE(store.acknowledged(\"SD-1\"));; TEST_ASSERT_EQUAL(PendingResult::Ok, store.acknowledge(\"SD-1\", StorageProvider::Firebase));; TEST_ASSERT_TRUE(store.acknowledged(\"SD-1\"));; ... (11 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:165",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-099",
+          "Title": "test_ack_rename_and_read_failure_retry_without_false_ack",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:209; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_ack_rename_and_read_failure_retry_without_false_ack assertions at test/test_native_storage/test_main.cpp:209.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, store.save(\"SD-2\", errorMeta, ImageStatus::Error, nullptr, 0));; TEST_ASSERT_EQUAL(PendingResult::RenameFailed, store.acknowledge(\"SD-2\", StorageProvider::Supabase));; TEST_ASSERT_FALSE(store.acknowledged(\"SD-2\"));; TEST_ASSERT_TRUE(fs.exists(\"/pending/SD-2.ack.tmp\"));; ... (7 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:166",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-100",
+          "Title": "test_ack_readback_failure_does_not_claim_local_ack",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:222; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_ack_readback_failure_does_not_claim_local_ack assertions at test/test_native_storage/test_main.cpp:222.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, store.save(\"SD-2\", errorMeta, ImageStatus::Error, nullptr, 0));; TEST_ASSERT_EQUAL(PendingResult::ReadFailed, store.acknowledge(\"SD-2\", StorageProvider::Supabase));; TEST_ASSERT_FALSE(store.acknowledged(\"SD-2\"));; TEST_ASSERT_TRUE(fs.exists(\"/pending/SD-2.ack.tmp\"));; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:167",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-101",
+          "Title": "test_corrupt_ack_quarantine_rename_failure_is_non_destructive",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:236; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_corrupt_ack_quarantine_rename_failure_is_non_destructive assertions at test/test_native_storage/test_main.cpp:236.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, store.save(\"SD-2\", errorMeta, ImageStatus::Error, nullptr, 0));; TEST_ASSERT_EQUAL(PendingResult::RenameFailed, store.acknowledge(\"SD-2\", StorageProvider::Supabase));; TEST_ASSERT_FALSE(store.acknowledged(\"SD-2\"));; TEST_ASSERT_TRUE(fs.exists(\"/pending/SD-2.ack\"));; ... (7 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:168",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-102",
+          "Title": "test_ack_final_readback_failure_is_durable_after_reboot",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:250; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_ack_final_readback_failure_is_durable_after_reboot assertions at test/test_native_storage/test_main.cpp:250.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, store.save(\"SD-2\", errorMeta, ImageStatus::Error, nullptr, 0));; TEST_ASSERT_EQUAL(PendingResult::ReadFailed, store.acknowledge(\"SD-2\", StorageProvider::Supabase));; TEST_ASSERT_TRUE(afterReboot.acknowledged(\"SD-2\"));; TEST_ASSERT_EQUAL(PendingResult::Ok, afterReboot.acknowledge(\"SD-2\", StorageProvider::Supabase));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:169",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-103",
+          "Title": "test_ack_full_card_does_not_touch_event",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:261; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_ack_full_card_does_not_touch_event assertions at test/test_native_storage/test_main.cpp:261.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, store.save(\"SD-2\", errorMeta, ImageStatus::Error, nullptr, 0));; TEST_ASSERT_EQUAL(PendingResult::NoSpace, store.acknowledge(\"SD-2\", StorageProvider::Supabase));; TEST_ASSERT_FALSE(store.acknowledged(\"SD-2\"));; TEST_ASSERT_EQUAL(PendingResult::Ok, store.inspect(\"SD-2\"));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:170",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-104",
+          "Title": "test_terminal_block_marker_survives_reboot",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_storage/test_main.cpp:271; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_terminal_block_marker_survives_reboot assertions at test/test_native_storage/test_main.cpp:271.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, first.save(\"SD-1\", okMeta, ImageStatus::Ok, jpeg, sizeof(jpeg)));; TEST_ASSERT_EQUAL(PendingResult::Ok, first.block(\"SD-1\"));; TEST_ASSERT_TRUE(afterReboot.blocked(\"SD-1\"));; TEST_ASSERT_FALSE(afterReboot.acknowledged(\"SD-1\"));; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:171",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-105",
+          "Title": "test_firebase_success_stops_chain",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:137; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_firebase_success_stops_chain assertions at test/test_native_sync/test_main.cpp:137.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Synced,r.disposition);; TEST_ASSERT_EQUAL(SyncStatus::Synced,e.sync_status);; TEST_ASSERT_EQUAL(StorageProvider::Firebase,e.storage_provider);; TEST_ASSERT_EQUAL(1,f.calls); TEST_ASSERT_EQUAL(0,s.calls); TEST_ASSERT_EQUAL(0,repo.saves);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:178",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-106",
+          "Title": "test_fallback_supabase_same_id",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:147; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_fallback_supabase_same_id assertions at test/test_native_sync/test_main.cpp:147.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Synced,r.disposition);; TEST_ASSERT_EQUAL(StorageProvider::Supabase,r.committed_provider);; TEST_ASSERT_EQUAL_STRING(f.ids[0].c_str(),s.ids[0].c_str());; TEST_ASSERT_EQUAL(0,repo.saves);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:179",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-107",
+          "Title": "test_cloud_errors_save_ready_and_replay_ack",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:157; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_cloud_errors_save_ready_and_replay_ack assertions at test/test_native_sync/test_main.cpp:157.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Pending,first.disposition);; TEST_ASSERT_EQUAL(SyncStatus::Pending,e.sync_status);; TEST_ASSERT_TRUE(e.prior_cloud_unverified);; TEST_ASSERT_TRUE(repo.fs.exists((std::string(\"/pending/\")+id+\".ready\").c_str()));; ... (10 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:180",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-108",
+          "Title": "test_offline_pending_and_unprovisioned_degraded",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:175; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_offline_pending_and_unprovisioned_degraded assertions at test/test_native_sync/test_main.cpp:175.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Pending,r.disposition);; TEST_ASSERT_FALSE(repo.fs.exists((std::string(\"/pending/\")+id+\".jpg\").c_str()));; TEST_ASSERT_EQUAL(0,f.calls); TEST_ASSERT_EQUAL(0,s.calls);; TEST_ASSERT_EQUAL(SyncDisposition::Unprovisioned,no.disposition);; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:181",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-109",
+          "Title": "test_terminal_400_stops_failover",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:187; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_terminal_400_stops_failover assertions at test/test_native_sync/test_main.cpp:187.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Failed,r.disposition);; TEST_ASSERT_EQUAL(0,s.calls); TEST_ASSERT_EQUAL(0,repo.saves);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:182",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-110",
+          "Title": "test_auth_failure_fails_over_without_hot_retry",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:195; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_auth_failure_fails_over_without_hot_retry assertions at test/test_native_sync/test_main.cpp:195.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Synced,r.disposition);; TEST_ASSERT_EQUAL(1,f.calls); TEST_ASSERT_EQUAL(1,s.calls);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:183",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-111",
+          "Title": "test_partial_image_and_sd_failure_not_safe",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:204; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_partial_image_and_sd_failure_not_safe assertions at test/test_native_sync/test_main.cpp:204.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Failed,r.disposition);; TEST_ASSERT_TRUE(r.partial_cloud_commit);; TEST_ASSERT_TRUE(e.prior_cloud_partial);; TEST_ASSERT_EQUAL(PendingResult::NoSpace,r.pending);; ... (5 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:184",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-112",
+          "Title": "test_lost_ack_then_retry_same_id",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:218; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_lost_ack_then_retry_same_id assertions at test/test_native_sync/test_main.cpp:218.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Pending,mgr.deliver(e,&image,settings()).disposition);; TEST_ASSERT_EQUAL(SyncDisposition::Synced,r.disposition);; TEST_ASSERT_EQUAL_STRING(f.ids[0].c_str(),f.ids[1].c_str());; TEST_ASSERT_TRUE(repo.pending.acknowledged(id));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:185",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-113",
+          "Title": "test_local_ack_failure_keeps_pending",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:230; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_local_ack_failure_keeps_pending assertions at test/test_native_sync/test_main.cpp:230.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok,repo.save(e,&image,\"SD001\"));; TEST_ASSERT_EQUAL(SyncDisposition::LocalAckFailed,r.disposition);; TEST_ASSERT_FALSE(repo.pending.acknowledged(id));; TEST_ASSERT_EQUAL(PendingResult::Ok,repo.pending.inspect(id));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:186",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-114",
+          "Title": "test_corrupt_pending_does_not_call_cloud",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:241; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_corrupt_pending_does_not_call_cloud assertions at test/test_native_sync/test_main.cpp:241.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok,repo.save(e,&image,\"SD001\"));; TEST_ASSERT_EQUAL(SyncDisposition::ReplayInvalid,r.disposition);; TEST_ASSERT_EQUAL(0,f.calls); TEST_ASSERT_EQUAL(0,s.calls);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:187",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-115",
+          "Title": "test_retry_after_rollover_and_one_per_cycle",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:250; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_retry_after_rollover_and_one_per_cycle assertions at test/test_native_sync/test_main.cpp:250.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok,repo.save(e,&image,\"SD001\"));; TEST_ASSERT_EQUAL(SyncDisposition::Unverified,first.disposition);; TEST_ASSERT_EQUAL_UINT32(12000,mgr.replayDelayMs());; TEST_ASSERT_EQUAL(SyncDisposition::ReplayNotDue,; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:188",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-116",
+          "Title": "test_pending_codec_rejects_oversize_and_bad_timestamp",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:266; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_pending_codec_rejects_oversize_and_bad_timestamp assertions at test/test_native_sync/test_main.cpp:266.",
+          "Expected Result": "TEST_ASSERT_TRUE(PendingCodec::encode(e,\"SD001\",out,sizeof(out),n));; TEST_ASSERT_TRUE(PendingCodec::decode(out,id,decoded));; TEST_ASSERT_FALSE(decoded.time_valid); TEST_ASSERT_EQUAL_STRING(id,decoded.event_id);; TEST_ASSERT_FALSE(decoded.prior_cloud_partial);; ... (6 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:189",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-117",
+          "Title": "test_terminal_replay_is_blocked_without_deleting_ready",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:278; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_terminal_replay_is_blocked_without_deleting_ready assertions at test/test_native_sync/test_main.cpp:278.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok,repo.save(e,&image,\"SD001\"));; TEST_ASSERT_EQUAL(SyncDisposition::Failed,r.disposition);; TEST_ASSERT_EQUAL(PendingResult::Ok,r.pending);; TEST_ASSERT_TRUE(repo.pending.blocked(id));; ... (8 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:190",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-118",
+          "Title": "test_metadata_400_after_image_does_not_fail_over",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:293; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_metadata_400_after_image_does_not_fail_over assertions at test/test_native_sync/test_main.cpp:293.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Failed,r.disposition);; TEST_ASSERT_TRUE(r.partial_cloud_commit);; TEST_ASSERT_EQUAL(0,s.calls); TEST_ASSERT_EQUAL(0,repo.saves);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:191",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-119",
+          "Title": "test_invalid_cloud_configuration_is_degraded_not_fake_failure",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:306; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_invalid_cloud_configuration_is_degraded_not_fake_failure assertions at test/test_native_sync/test_main.cpp:306.",
+          "Expected Result": "TEST_ASSERT_EQUAL(SyncDisposition::Unprovisioned,r.disposition);; TEST_ASSERT_EQUAL(0,f.calls); TEST_ASSERT_EQUAL(0,s.calls);; TEST_ASSERT_EQUAL(0,repo.saves);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:192",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-120",
+          "Title": "test_corrupt_pending_before_valid_record_does_not_starve_replay",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:317; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_corrupt_pending_before_valid_record_does_not_starve_replay assertions at test/test_native_sync/test_main.cpp:317.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, repo.save(first, &firstImage, \"SD001\"));; TEST_ASSERT_EQUAL(PendingResult::Ok, repo.save(second, &secondImage, \"SD001\"));; TEST_ASSERT_EQUAL(SyncDisposition::ReplayInvalid, mgr.replayOne(1000, 0, settings()).disposition);; TEST_ASSERT_EQUAL(0, f.calls);; ... (9 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:193",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-121",
+          "Title": "test_90_alternating_cloud_outcomes_keep_failover_order",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:339; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_90_alternating_cloud_outcomes_keep_failover_order assertions at test/test_native_sync/test_main.cpp:339.",
+          "Expected Result": "TEST_ASSERT_EQUAL(fBefore + 1, f.calls);; TEST_ASSERT_EQUAL(sBefore + (i % 3 != 0), s.calls);; TEST_ASSERT_EQUAL(saveBefore + (i % 3 == 2), repo.saves);; TEST_ASSERT_EQUAL(i % 3 == 2 ? SyncDisposition::Pending : SyncDisposition::Synced,; ... (7 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:194",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "NATIVE_ALL-122",
+          "Title": "test_partial_local_ack_marker_recovers_after_valid_cloud_retry",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; test/test_native_sync/test_main.cpp:364; host test dependencies installed.",
+          "Steps": "Run: C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native; inspect test_partial_local_ack_marker_recovers_after_valid_cloud_retry assertions at test/test_native_sync/test_main.cpp:364.",
+          "Expected Result": "TEST_ASSERT_EQUAL(PendingResult::Ok, repo.save(current, &image, \"SD001\"));; TEST_ASSERT_EQUAL(SyncDisposition::LocalAckFailed, first.disposition);; TEST_ASSERT_EQUAL(PendingResult::WriteFailed, first.pending);; TEST_ASSERT_FALSE(repo.pending.acknowledged(id));; ... (13 assertions, xem source)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/native_all.log:195",
+          "Status": "PASS"
+        }
+      ],
+      "log": "artifacts/handover/prompt14/native_all.log",
+      "exit": 0
+    },
+    "Mock Server": {
+      "expected": 27,
+      "found": 27,
+      "rows": [
+        {
+          "TC-ID": "MOCK_SERVER-001",
+          "Title": "test_all_24_scenarios_load_and_apply",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:99; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_all_24_scenarios_load_and_apply assertions at tools/mock_cloud/tests/test_mock_cloud.py:99.",
+          "Expected Result": "self.assertEqual(24, len(files)); self.assertIn(\"firmware_expectation\", sc)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:1",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-002",
+          "Title": "test_config_heartbeat_roundtrip",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:116; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_config_heartbeat_roundtrip assertions at tools/mock_cloud/tests/test_mock_cloud.py:116.",
+          "Expected Result": "self.assertEqual((200, 1), (st, cfg[\"config_version\"])); self.assertEqual(200, st); self.assertIn(\"received_at\", body); self.assertEqual(400, self.fb.json(\"POST\", \"/api/devices/SD001/heartbeat\", {\"door_status\": \"CLOSED\"})[0])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:2",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-003",
+          "Title": "test_error_metadata_only_event",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:139; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_error_metadata_only_event assertions at tools/mock_cloud/tests/test_mock_cloud.py:139.",
+          "Expected Result": "self.assertEqual(200, st); self.assertFalse(body[\"image_committed\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:3",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-004",
+          "Title": "test_event_requires_image_before_ok_metadata",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:125; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_event_requires_image_before_ok_metadata assertions at tools/mock_cloud/tests/test_mock_cloud.py:125.",
+          "Expected Result": "self.assertEqual((409, \"image_missing\"), (st, body[\"error\"]))",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:4",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-005",
+          "Title": "test_event_validation",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:129; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_event_validation assertions at tools/mock_cloud/tests/test_mock_cloud.py:129.",
+          "Expected Result": "self.assertEqual(400, st); self.assertEqual(200, self.fb.put_meta(ok_unsynced_time)[0]); self.assertEqual(400, self.fb.put_image(eid=\"OTHER-123\")[0])  # sai tiền tố device; self.assertEqual(400, self.fb.put_image(data=b\"not a jpeg\")[0])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:5",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-006",
+          "Title": "test_listens_on_localhost_only",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:107; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_listens_on_localhost_only assertions at tools/mock_cloud/tests/test_mock_cloud.py:107.",
+          "Expected Result": "self.assertEqual(\"127.0.0.1\", srv.server_address[0])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:6",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-007",
+          "Title": "test_missing_and_wrong_token",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:111; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_missing_and_wrong_token assertions at tools/mock_cloud/tests/test_mock_cloud.py:111.",
+          "Expected Result": "self.assertEqual(401, self.fb.json(\"GET\", \"/api/devices/SD001/config\", token=None)[0]); self.assertEqual(401, self.fb.json(\"GET\", \"/api/devices/SD001/config\", token=\"bogus\")[0]); self.assertEqual(403, self.fb.json(\"GET\", \"/api/devices/SD002/config\")[0])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:7",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-008",
+          "Title": "test_S23_pinned_test_ca_accepted",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:349; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S23_pinned_test_ca_accepted assertions at tools/mock_cloud/tests/test_mock_cloud.py:349.",
+          "Expected Result": "self.assertEqual(200, st)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:8",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-009",
+          "Title": "test_S23_untrusted_cert_rejected_by_verifying_client",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:344; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S23_untrusted_cert_rejected_by_verifying_client assertions at tools/mock_cloud/tests/test_mock_cloud.py:344.",
+          "Expected Result": "with self.assertRaises(ssl.SSLCertVerificationError):",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:9",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-010",
+          "Title": "test_S01_firebase_ok",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:152; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S01_firebase_ok assertions at tools/mock_cloud/tests/test_mock_cloud.py:152.",
+          "Expected Result": "self.assertEqual((200, 200), (s1, s2)); self.assertTrue(b2[\"committed\"] and b2[\"image_committed\"] and b2[\"event_id\"] == EID); self.assertEqual(0, self.sb.state()[\"request_count\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:10",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-011",
+          "Title": "test_S02_firebase_fail_supabase_ok_independent",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:159; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S02_firebase_fail_supabase_ok_independent assertions at tools/mock_cloud/tests/test_mock_cloud.py:159.",
+          "Expected Result": "self.assertEqual(503, self.fb.put_image()[0]); self.assertEqual((200, 200), (s1, s2)); self.assertEqual(EID, b2[\"event_id\"]); self.assertEqual({}, self.fb.state()[\"events\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:11",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-012",
+          "Title": "test_S03_both_fail",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:167; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S03_both_fail assertions at tools/mock_cloud/tests/test_mock_cloud.py:167.",
+          "Expected Result": "self.assertEqual(503, self.fb.put_image()[0]); self.assertEqual(503, self.sb.put_image()[0]); self.assertEqual(code, st)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:12",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-013",
+          "Title": "test_S04_to_S12_forced_http_codes",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:181; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S04_to_S12_forced_http_codes assertions at tools/mock_cloud/tests/test_mock_cloud.py:181.",
+          "Expected Result": "Xem điều kiện và assertion của method trong source",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:13",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-014",
+          "Title": "test_S09_real_size_limit",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:188; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S09_real_size_limit assertions at tools/mock_cloud/tests/test_mock_cloud.py:188.",
+          "Expected Result": "self.assertEqual(413, self.fb.put_image(data=big)[0])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:14",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-015",
+          "Title": "test_S10_429_retry_after_then_recovers",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:193; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S10_429_retry_after_then_recovers assertions at tools/mock_cloud/tests/test_mock_cloud.py:193.",
+          "Expected Result": "self.assertEqual(429, st); self.assertEqual(\"5\", h.get(\"Retry-After\")); self.assertEqual(429, self.fb.put_image()[0]); self.assertEqual(200, self.fb.put_image()[0])  # remaining=2 hết → khôi phục",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:15",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-016",
+          "Title": "test_S13_connect_stall_times_out",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:201; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S13_connect_stall_times_out assertions at tools/mock_cloud/tests/test_mock_cloud.py:201.",
+          "Expected Result": "with self.assertRaises((socket.timeout, TimeoutError)):",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:16",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-017",
+          "Title": "test_S14_response_timeout",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:207; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S14_response_timeout assertions at tools/mock_cloud/tests/test_mock_cloud.py:207.",
+          "Expected Result": "with self.assertRaises((socket.timeout, TimeoutError)):",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:17",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-018",
+          "Title": "test_S15_invalid_json_body",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:213; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S15_invalid_json_body assertions at tools/mock_cloud/tests/test_mock_cloud.py:213.",
+          "Expected Result": "self.assertEqual(200, st); with self.assertRaises(json.JSONDecodeError):",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:18",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-019",
+          "Title": "test_S16_image_ok_metadata_fail",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:220; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S16_image_ok_metadata_fail assertions at tools/mock_cloud/tests/test_mock_cloud.py:220.",
+          "Expected Result": "self.assertEqual(200, self.fb.put_image()[0]); self.assertEqual(500, self.fb.put_meta()[0]); self.assertIn(EID, st[\"images\"]); self.assertNotIn(EID, st[\"events\"])  # chưa đủ để coi là SYNCED",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:19",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-020",
+          "Title": "test_S17_lost_ack_then_idempotent_retry",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:228; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S17_lost_ack_then_idempotent_retry assertions at tools/mock_cloud/tests/test_mock_cloud.py:228.",
+          "Expected Result": "with self.assertRaises((http.client.RemoteDisconnected, ConnectionError, http.client.BadStatusLine)):; self.assertIn(EID, self.fb.state()[\"events\"])   # Cloud đã lưu dù client không nhận ACK; self.assertEqual(200, st); self.assertFalse(body[\"created\"]); ... (5 assertions, xem source)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:20",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-021",
+          "Title": "test_S18_duplicate_event_upsert",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:239; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S18_duplicate_event_upsert assertions at tools/mock_cloud/tests/test_mock_cloud.py:239.",
+          "Expected Result": "self.assertTrue(self.fb.put_meta()[1][\"created\"]); self.assertFalse(body[\"created\"]); self.assertTrue(img[\"duplicate\"]); self.assertEqual(409, self.fb.put_image(data=other)[0])   # cùng ID, khác ảnh → xung đột; ... (5 assertions, xem source)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:21",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-022",
+          "Title": "test_S19_duplicate_command",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:254; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S19_duplicate_command assertions at tools/mock_cloud/tests/test_mock_cloud.py:254.",
+          "Expected Result": "self.assertEqual(2, len(cmds)); self.assertEqual(cmds[0][\"command_id\"], cmds[1][\"command_id\"]); self.assertFalse(self.fb.json(\"POST\", f\"/api/commands/{cmd['command_id']}/ack\", ack)[1][\"duplicate\"]); self.assertTrue(self.fb.json(\"POST\", f\"/api/commands/{cmd['command_id']}/ack\", ack)[1][\"duplicate\"]); ... (6 assertions, xem source)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:22",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-023",
+          "Title": "test_S20_expired_command",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:267; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S20_expired_command assertions at tools/mock_cloud/tests/test_mock_cloud.py:267.",
+          "Expected Result": "self.assertLess(body[\"commands\"][0][\"expires_at\"], body[\"server_time\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:23",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-024",
+          "Title": "test_S21_invalid_config",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:273; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S21_invalid_config assertions at tools/mock_cloud/tests/test_mock_cloud.py:273.",
+          "Expected Result": "self.assertEqual(\"yes\", cfg[\"armed\"]); self.assertLess(cfg[\"buzzer_duration\"], 1)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:24",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-025",
+          "Title": "test_S22_token_expired",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:279; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S22_token_expired assertions at tools/mock_cloud/tests/test_mock_cloud.py:279.",
+          "Expected Result": "self.assertEqual((401, \"token_expired\"), (st, body[\"error\"])); self.assertEqual((401, \"token_expired\"), (st, body[\"error\"]))",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:25",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-026",
+          "Title": "test_S24_recovery_after_failures",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:287; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_S24_recovery_after_failures assertions at tools/mock_cloud/tests/test_mock_cloud.py:287.",
+          "Expected Result": "self.assertEqual([503, 503, 503, 200], codes); self.assertIsNone(self.fb.state()[\"fault\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:26",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "MOCK_SERVER-027",
+          "Title": "test_unknown_fault_rejected",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/mock_cloud/tests/test_mock_cloud.py:293; host test dependencies installed.",
+          "Steps": "Run: python -I -m unittest discover -s tools/mock_cloud/tests -v; inspect test_unknown_fault_rejected assertions at tools/mock_cloud/tests/test_mock_cloud.py:293.",
+          "Expected Result": "self.assertEqual(400, st)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/mock_server.log:27",
+          "Status": "PASS"
+        }
+      ],
+      "log": "artifacts/handover/prompt14/mock_server.log",
+      "exit": 0
+    },
+    "Cloud Adapter": {
+      "expected": 10,
+      "found": 10,
+      "rows": [
+        {
+          "TC-ID": "CLOUD_ADAPTER-001",
+          "Title": "test_duplicate_idempotent",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:147; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_duplicate_idempotent assertions at tools/cloud_adapter_integration/test_adapter_mock.py:147.",
+          "Expected Result": "self.assertEqual([r[0] for r in rows], [0, 0]); self.assertEqual(self.state()[\"events\"][EVENT_ID][\"put_count\"], 2)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:1",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "CLOUD_ADAPTER-002",
+          "Title": "test_firebase_full_commit",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:75; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_firebase_full_commit assertions at tools/cloud_adapter_integration/test_adapter_mock.py:75.",
+          "Expected Result": "self.assertEqual((row[0], row[6], row[7]), (0, 1, 1)); self.assertIn(EVENT_ID, state[\"images\"]); self.assertIn(EVENT_ID, state[\"events\"]); self.assertEqual(state[\"events\"][EVENT_ID][\"metadata\"][\"timestamp\"], None); ... (5 assertions, xem source)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:2",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "CLOUD_ADAPTER-003",
+          "Title": "test_http_401_and_429",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:114; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_http_401_and_429 assertions at tools/cloud_adapter_integration/test_adapter_mock.py:114.",
+          "Expected Result": "self.assertEqual((row[0], row[3]), (2, 401)); self.assertFalse(self.state()[\"images\"]); self.assertEqual((row[0], row[3]), (2, 429)); self.assertGreater(row[5], 0)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:3",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "CLOUD_ADAPTER-004",
+          "Title": "test_http_403_409_413_500_503",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:131; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_http_403_409_413_500_503 assertions at tools/cloud_adapter_integration/test_adapter_mock.py:131.",
+          "Expected Result": "self.assertEqual((row[0], row[3], row[6]), (2, status, 0))",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:4",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "CLOUD_ADAPTER-005",
+          "Title": "test_image_committed_metadata_failed",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:91; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_image_committed_metadata_failed assertions at tools/cloud_adapter_integration/test_adapter_mock.py:91.",
+          "Expected Result": "self.assertEqual((row[0], row[6], row[7]), (1, 1, 0)); self.assertIn(EVENT_ID, self.state()[\"images\"]); self.assertNotIn(EVENT_ID, self.state()[\"events\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:5",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "CLOUD_ADAPTER-006",
+          "Title": "test_invalid_json_ack_never_commits",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:125; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_invalid_json_ack_never_commits assertions at tools/cloud_adapter_integration/test_adapter_mock.py:125.",
+          "Expected Result": "self.assertNotEqual(row[0], 0); self.assertEqual(row[6], 0)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:6",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "CLOUD_ADAPTER-007",
+          "Title": "test_lost_ack_retry_same_id",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:98; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_lost_ack_retry_same_id assertions at tools/cloud_adapter_integration/test_adapter_mock.py:98.",
+          "Expected Result": "self.assertEqual([r[0] for r in rows], [1, 0]); self.assertEqual(list(state[\"events\"]), [EVENT_ID]); self.assertEqual(state[\"images\"][EVENT_ID][\"put_count\"], 2); self.assertEqual(state[\"events\"][EVENT_ID][\"put_count\"], 2)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:7",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "CLOUD_ADAPTER-008",
+          "Title": "test_lost_image_ack_retry_same_id",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:138; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_lost_image_ack_retry_same_id assertions at tools/cloud_adapter_integration/test_adapter_mock.py:138.",
+          "Expected Result": "self.assertEqual([r[0] for r in rows], [2, 0]); self.assertEqual(list(state[\"images\"]), [EVENT_ID]); self.assertEqual(state[\"images\"][EVENT_ID][\"put_count\"], 2); self.assertEqual(state[\"events\"][EVENT_ID][\"put_count\"], 1)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:8",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "CLOUD_ADAPTER-009",
+          "Title": "test_metadata_only_camera_error",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:107; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_metadata_only_camera_error assertions at tools/cloud_adapter_integration/test_adapter_mock.py:107.",
+          "Expected Result": "self.assertEqual((row[0], row[6], row[7]), (0, 0, 1)); self.assertFalse(state[\"images\"]); self.assertEqual(state[\"events\"][EVENT_ID][\"metadata\"][\"image_status\"], \"ERROR\")",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:9",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "CLOUD_ADAPTER-010",
+          "Title": "test_supabase_independent_commit",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/cloud_adapter_integration/test_adapter_mock.py:84; host test dependencies installed.",
+          "Steps": "Run: python -I tools/cloud_adapter_integration/test_adapter_mock.py; inspect test_supabase_independent_commit assertions at tools/cloud_adapter_integration/test_adapter_mock.py:84.",
+          "Expected Result": "self.assertEqual((row[0], row[6], row[7]), (0, 1, 1)); self.assertIn(EVENT_ID, self.state(\"supabase\")[\"events\"]); self.assertEqual(self.state()[\"request_count\"], 0)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/cloud_adapter.log:10",
+          "Status": "PASS"
+        }
+      ],
+      "log": "artifacts/handover/prompt14/cloud_adapter.log",
+      "exit": 0
+    },
+    "SyncManager": {
+      "expected": 8,
+      "found": 8,
+      "rows": [
+        {
+          "TC-ID": "SYNC_INTEGRATION-001",
+          "Title": "test_both_clouds_fail_pending_ready",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/sync_integration/test_sync_mock.py:86; host test dependencies installed.",
+          "Steps": "Run: python -I tools/sync_integration/test_sync_mock.py; inspect test_both_clouds_fail_pending_ready assertions at tools/sync_integration/test_sync_mock.py:86.",
+          "Expected Result": "self.assertEqual((row[0], row[6], row[7]), (1, 1, 0)); self.assertFalse(self.state(\"firebase\")[\"events\"]); self.assertFalse(self.state(\"supabase\")[\"events\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/sync_integration.log:1",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "SYNC_INTEGRATION-002",
+          "Title": "test_firebase_503_supabase_success",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/sync_integration/test_sync_mock.py:80; host test dependencies installed.",
+          "Steps": "Run: python -I tools/sync_integration/test_sync_mock.py; inspect test_firebase_503_supabase_success assertions at tools/sync_integration/test_sync_mock.py:80.",
+          "Expected Result": "self.assertEqual((rows[0][0], rows[0][2], rows[0][3:5]), (0, 2, [1, 1])); self.assertIn(EVENT_ID, self.state(\"supabase\")[\"events\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/sync_integration.log:2",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "SYNC_INTEGRATION-003",
+          "Title": "test_firebase_success_stops_chain",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/sync_integration/test_sync_mock.py:74; host test dependencies installed.",
+          "Steps": "Run: python -I tools/sync_integration/test_sync_mock.py; inspect test_firebase_success_stops_chain assertions at tools/sync_integration/test_sync_mock.py:74.",
+          "Expected Result": "self.assertEqual((rows[0][0], rows[0][2], rows[0][3:5]), (0, 1, [1, 0])); self.assertIn(EVENT_ID, self.state(\"firebase\")[\"events\"]); self.assertEqual(self.state(\"supabase\")[\"request_count\"], 0)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/sync_integration.log:3",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "SYNC_INTEGRATION-004",
+          "Title": "test_invalid_json_ack_falls_back",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/sync_integration/test_sync_mock.py:117; host test dependencies installed.",
+          "Steps": "Run: python -I tools/sync_integration/test_sync_mock.py; inspect test_invalid_json_ack_falls_back assertions at tools/sync_integration/test_sync_mock.py:117.",
+          "Expected Result": "self.assertEqual((row[0], row[2], row[3:5]), (0, 2, [1, 1])); self.assertIn(EVENT_ID, self.state(\"supabase\")[\"events\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/sync_integration.log:4",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "SYNC_INTEGRATION-005",
+          "Title": "test_lost_firebase_ack_can_exist_on_both_providers",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/sync_integration/test_sync_mock.py:123; host test dependencies installed.",
+          "Steps": "Run: python -I tools/sync_integration/test_sync_mock.py; inspect test_lost_firebase_ack_can_exist_on_both_providers assertions at tools/sync_integration/test_sync_mock.py:123.",
+          "Expected Result": "self.assertEqual((row[0], row[2], row[3:5]), (0, 2, [1, 1])); self.assertIn(EVENT_ID, self.state(\"firebase\")[\"events\"]); self.assertIn(EVENT_ID, self.state(\"supabase\")[\"events\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/sync_integration.log:5",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "SYNC_INTEGRATION-006",
+          "Title": "test_offline_skips_cloud_and_saves_pending",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/sync_integration/test_sync_mock.py:94; host test dependencies installed.",
+          "Steps": "Run: python -I tools/sync_integration/test_sync_mock.py; inspect test_offline_skips_cloud_and_saves_pending assertions at tools/sync_integration/test_sync_mock.py:94.",
+          "Expected Result": "self.assertEqual((row[0], row[3:5], row[6]), (1, [0, 0], 1)); self.assertEqual(self.state(\"firebase\")[\"request_count\"], 0); self.assertEqual(self.state(\"supabase\")[\"request_count\"], 0)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/sync_integration.log:6",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "SYNC_INTEGRATION-007",
+          "Title": "test_partial_firebase_then_supabase",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/sync_integration/test_sync_mock.py:100; host test dependencies installed.",
+          "Steps": "Run: python -I tools/sync_integration/test_sync_mock.py; inspect test_partial_firebase_then_supabase assertions at tools/sync_integration/test_sync_mock.py:100.",
+          "Expected Result": "self.assertEqual((row[0], row[2], row[8]), (0, 2, 1)); self.assertIn(EVENT_ID, self.state(\"firebase\")[\"images\"]); self.assertNotIn(EVENT_ID, self.state(\"firebase\")[\"events\"]); self.assertIn(EVENT_ID, self.state(\"supabase\")[\"events\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/sync_integration.log:7",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "SYNC_INTEGRATION-008",
+          "Title": "test_pending_replay_after_transient_fault",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/sync_integration/test_sync_mock.py:108; host test dependencies installed.",
+          "Steps": "Run: python -I tools/sync_integration/test_sync_mock.py; inspect test_pending_replay_after_transient_fault assertions at tools/sync_integration/test_sync_mock.py:108.",
+          "Expected Result": "self.assertEqual([r[0] for r in rows], [1, 0]); self.assertEqual((rows[1][6], rows[1][7]), (1, 1)); self.assertIn(EVENT_ID, self.state(\"firebase\")[\"events\"]); self.assertEqual(self.state(\"supabase\")[\"request_count\"], 1)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/sync_integration.log:8",
+          "Status": "PASS"
+        }
+      ],
+      "log": "artifacts/handover/prompt14/sync_integration.log",
+      "exit": 0
+    },
+    "Remote Control": {
+      "expected": 9,
+      "found": 9,
+      "rows": [
+        {
+          "TC-ID": "REMOTE_INTEGRATION-001",
+          "Title": "test_command_executes_once_then_acks",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/remote_control_integration/test_remote_mock.py:109; host test dependencies installed.",
+          "Steps": "Run: python -I tools/remote_control_integration/test_remote_mock.py; inspect test_command_executes_once_then_acks assertions at tools/remote_control_integration/test_remote_mock.py:109.",
+          "Expected Result": "self.assertEqual([25, 1, 0, 1], row); self.assertEqual(\"EXECUTED\", self.state()[\"acks\"][\"CMD-1\"][\"status\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/remote_integration.log:1",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "REMOTE_INTEGRATION-002",
+          "Title": "test_duplicate_command_in_one_poll_executes_once",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/remote_control_integration/test_remote_mock.py:115; host test dependencies installed.",
+          "Steps": "Run: python -I tools/remote_control_integration/test_remote_mock.py; inspect test_duplicate_command_in_one_poll_executes_once assertions at tools/remote_control_integration/test_remote_mock.py:115.",
+          "Expected Result": "self.assertEqual([25, 1, 1, 1], row)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/remote_integration.log:2",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "REMOTE_INTEGRATION-003",
+          "Title": "test_heartbeat_http_429_is_not_ack",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/remote_control_integration/test_remote_mock.py:102; host test dependencies installed.",
+          "Steps": "Run: python -I tools/remote_control_integration/test_remote_mock.py; inspect test_heartbeat_http_429_is_not_ack assertions at tools/remote_control_integration/test_remote_mock.py:102.",
+          "Expected Result": "self.assertEqual(429, row[1]); self.assertNotEqual(0, row[0]); self.assertEqual(0, self.state()[\"heartbeat_count\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/remote_integration.log:3",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "REMOTE_INTEGRATION-004",
+          "Title": "test_heartbeat_reports_applied_snapshot",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/remote_control_integration/test_remote_mock.py:94; host test dependencies installed.",
+          "Steps": "Run: python -I tools/remote_control_integration/test_remote_mock.py; inspect test_heartbeat_reports_applied_snapshot assertions at tools/remote_control_integration/test_remote_mock.py:94.",
+          "Expected Result": "self.assertEqual([0, 200], self.run_client(\"heartbeat\")); self.assertEqual(7, heartbeat[\"config_version_applied\"]); self.assertEqual(2, heartbeat[\"pending_count\"]); self.assertEqual(\"OPEN\", heartbeat[\"door_status\"]); ... (5 assertions, xem source)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/remote_integration.log:4",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "REMOTE_INTEGRATION-005",
+          "Title": "test_lost_ack_retries_without_reexecution",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/remote_control_integration/test_remote_mock.py:121; host test dependencies installed.",
+          "Steps": "Run: python -I tools/remote_control_integration/test_remote_mock.py; inspect test_lost_ack_retries_without_reexecution assertions at tools/remote_control_integration/test_remote_mock.py:121.",
+          "Expected Result": "self.assertEqual([25, 1, 0, 1], row); self.assertEqual(\"EXECUTED\", self.state()[\"acks\"][\"CMD-1\"][\"status\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/remote_integration.log:5",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "REMOTE_INTEGRATION-006",
+          "Title": "test_offline_config_makes_no_request",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/remote_control_integration/test_remote_mock.py:89; host test dependencies installed.",
+          "Steps": "Run: python -I tools/remote_control_integration/test_remote_mock.py; inspect test_offline_config_makes_no_request assertions at tools/remote_control_integration/test_remote_mock.py:89.",
+          "Expected Result": "self.assertEqual(0, row[2]); self.assertEqual(0, self.state()[\"request_count\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/remote_integration.log:6",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "REMOTE_INTEGRATION-007",
+          "Title": "test_remote_config_applies_only_after_valid_payload",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/remote_control_integration/test_remote_mock.py:83; host test dependencies installed.",
+          "Steps": "Run: python -I tools/remote_control_integration/test_remote_mock.py; inspect test_remote_config_applies_only_after_valid_payload assertions at tools/remote_control_integration/test_remote_mock.py:83.",
+          "Expected Result": "self.assertEqual([25, 0, 1, 1], self.run_client(\"config\")); self.assertEqual([25, 2, 0, 0], row)",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/remote_integration.log:7",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "REMOTE_INTEGRATION-008",
+          "Title": "test_unauthorized_command_is_not_executed",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/remote_control_integration/test_remote_mock.py:128; host test dependencies installed.",
+          "Steps": "Run: python -I tools/remote_control_integration/test_remote_mock.py; inspect test_unauthorized_command_is_not_executed assertions at tools/remote_control_integration/test_remote_mock.py:128.",
+          "Expected Result": "self.assertEqual(0, row[1]); self.assertFalse(self.state()[\"acks\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/remote_integration.log:8",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "REMOTE_INTEGRATION-009",
+          "Title": "test_unsupported_type_is_rejected_without_execution",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; tools/remote_control_integration/test_remote_mock.py:135; host test dependencies installed.",
+          "Steps": "Run: python -I tools/remote_control_integration/test_remote_mock.py; inspect test_unsupported_type_is_rejected_without_execution assertions at tools/remote_control_integration/test_remote_mock.py:135.",
+          "Expected Result": "self.assertEqual([25, 0, 0, 1], row); self.assertEqual(\"REJECTED\", self.state()[\"acks\"][\"CMD-1\"][\"status\"])",
+          "Actual": "ok; exit=0; artifacts/handover/prompt14/remote_integration.log:9",
+          "Status": "PASS"
+        }
+      ],
+      "log": "artifacts/handover/prompt14/remote_integration.log",
+      "exit": 0
+    },
+    "Independent QC": {
+      "expected": 19,
+      "found": 19,
+      "rows": [
+        {
+          "TC-ID": "QC_FAULTS-001",
+          "Title": "save pending",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:61; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect save pending assertions at qc/prompt12/qc_faults.cpp:61.",
+          "Expected Result": "check(\"save pending\",s.save(\"SD-1\",meta,ImageStatus::Ok,jpg,sizeof jpg)==PendingResult::Ok); const auto payload=fs.files; fs.files[\"/pending/SD-1.ack\"]={0x53,0x59}; for(unsigned i=0;i<cfg::PENDING_ACK_QUARANTINE_SLOTS;++i)",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:1",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-002",
+          "Title": "quarantine 16 full fails closed",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:66; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect quarantine 16 full fails closed assertions at qc/prompt12/qc_faults.cpp:66.",
+          "Expected Result": "check(\"quarantine 16 full fails closed\",s.acknowledge(\"SD-1\",StorageProvider::Firebase)==PendingResult::NoSpace); check(\"corrupt ack remains untrusted\",!s.acknowledged(\"SD-1\")); check(\"JPEG JSON ready unchanged after exhaustion\", fs.files[\"/pending/SD-1.jpg\"]==payload.at(\"/pending/SD-1.jpg\") &&",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:2",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-003",
+          "Title": "corrupt ack remains untrusted",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:67; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect corrupt ack remains untrusted assertions at qc/prompt12/qc_faults.cpp:67.",
+          "Expected Result": "check(\"corrupt ack remains untrusted\",!s.acknowledged(\"SD-1\")); check(\"JPEG JSON ready unchanged after exhaustion\", fs.files[\"/pending/SD-1.jpg\"]==payload.at(\"/pending/SD-1.jpg\") && fs.files[\"/pending/SD-1.json\"]==payload.at(\"/pending/SD-1.json\") &&",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:3",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-004",
+          "Title": "JPEG JSON ready unchanged after exhaustion",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:68; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect JPEG JSON ready unchanged after exhaustion assertions at qc/prompt12/qc_faults.cpp:68.",
+          "Expected Result": "check(\"JPEG JSON ready unchanged after exhaustion\", fs.files[\"/pending/SD-1.jpg\"]==payload.at(\"/pending/SD-1.jpg\") && fs.files[\"/pending/SD-1.json\"]==payload.at(\"/pending/SD-1.json\") && fs.files[\"/pending/SD-1.ready\"]==payload.at(\"/pending/SD-1.ready\"));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:4",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-005",
+          "Title": "post-rename readback reports failure",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:78; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect post-rename readback reports failure assertions at qc/prompt12/qc_faults.cpp:78.",
+          "Expected Result": "check(\"post-rename readback reports failure\",s.acknowledge(\"SD-1\",StorageProvider::Firebase)==PendingResult::ReadFailed); fs.failRead=-1; PendingStore reboot(fs); check(\"post-rename marker valid after reboot\",reboot.acknowledged(\"SD-1\")); check(\"post-rename retry idempotent\",reboot.acknowledge(\"SD-1\",StorageProvider::Firebase)==PendingResult::Ok);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:5",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-006",
+          "Title": "post-rename marker valid after reboot",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:80; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect post-rename marker valid after reboot assertions at qc/prompt12/qc_faults.cpp:80.",
+          "Expected Result": "check(\"post-rename marker valid after reboot\",reboot.acknowledged(\"SD-1\")); check(\"post-rename retry idempotent\",reboot.acknowledge(\"SD-1\",StorageProvider::Firebase)==PendingResult::Ok); check(\"post-rename provider conflict\",reboot.acknowledge(\"SD-1\",StorageProvider::Supabase)==PendingResult::Corrupt); check(\"post-rename payload unchanged\",",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:6",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-007",
+          "Title": "post-rename retry idempotent",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:81; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect post-rename retry idempotent assertions at qc/prompt12/qc_faults.cpp:81.",
+          "Expected Result": "check(\"post-rename retry idempotent\",reboot.acknowledge(\"SD-1\",StorageProvider::Firebase)==PendingResult::Ok); check(\"post-rename provider conflict\",reboot.acknowledge(\"SD-1\",StorageProvider::Supabase)==PendingResult::Corrupt); check(\"post-rename payload unchanged\", fs.files[\"/pending/SD-1.jpg\"]==payload.at(\"/pending/SD-1.jpg\") &&",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:7",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-008",
+          "Title": "post-rename provider conflict",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:82; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect post-rename provider conflict assertions at qc/prompt12/qc_faults.cpp:82.",
+          "Expected Result": "check(\"post-rename provider conflict\",reboot.acknowledge(\"SD-1\",StorageProvider::Supabase)==PendingResult::Corrupt); check(\"post-rename payload unchanged\", fs.files[\"/pending/SD-1.jpg\"]==payload.at(\"/pending/SD-1.jpg\") && fs.files[\"/pending/SD-1.json\"]==payload.at(\"/pending/SD-1.json\") &&",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:8",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-009",
+          "Title": "post-rename payload unchanged",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:83; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect post-rename payload unchanged assertions at qc/prompt12/qc_faults.cpp:83.",
+          "Expected Result": "check(\"post-rename payload unchanged\", fs.files[\"/pending/SD-1.jpg\"]==payload.at(\"/pending/SD-1.jpg\") && fs.files[\"/pending/SD-1.json\"]==payload.at(\"/pending/SD-1.json\") && fs.files[\"/pending/SD-1.ready\"]==payload.at(\"/pending/SD-1.ready\"));",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:9",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-010",
+          "Title": "parse command",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:91; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect parse command assertions at qc/prompt12/qc_faults.cpp:91.",
+          "Expected Result": "check(\"parse command\",CommandManager::parse(json,c)); CommandEntry e{}; check(\"accept before expiry\",cm.accept(c,\"SD-1\",\"2026-12-05T00:00:00Z\",e)==CommandDecision::Accepted); CommandDeadline d{};",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:10",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-011",
+          "Title": "accept before expiry",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:93; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect accept before expiry assertions at qc/prompt12/qc_faults.cpp:93.",
+          "Expected Result": "check(\"accept before expiry\",cm.accept(c,\"SD-1\",\"2026-12-05T00:00:00Z\",e)==CommandDecision::Accepted); CommandDeadline d{}; check(\"make deadline\",CommandManager::makeDeadline(c,\"2026-12-05T00:00:00Z\",UINT32_MAX-500,d)); check(\"before monotonic boundary\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-500+d.valid_for_ms-1,true)==ExecutionDecision::Allowed);",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:11",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-012",
+          "Title": "make deadline",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:95; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect make deadline assertions at qc/prompt12/qc_faults.cpp:95.",
+          "Expected Result": "check(\"make deadline\",CommandManager::makeDeadline(c,\"2026-12-05T00:00:00Z\",UINT32_MAX-500,d)); check(\"before monotonic boundary\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-500+d.valid_for_ms-1,true)==ExecutionDecision::Allowed); check(\"at monotonic boundary\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-500+d.valid_for_ms,true)==ExecutionDecision::Expired); check(\"UTC exact deadline\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:02Z\",UINT32_MAX-499,true",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:12",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-013",
+          "Title": "before monotonic boundary",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:96; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect before monotonic boundary assertions at qc/prompt12/qc_faults.cpp:96.",
+          "Expected Result": "check(\"before monotonic boundary\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-500+d.valid_for_ms-1,true)==ExecutionDecision::Allowed); check(\"at monotonic boundary\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-500+d.valid_for_ms,true)==ExecutionDecision::Expired); check(\"UTC exact deadline\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:02Z\",UINT32_MAX-499,true)==ExecutionDecision::Expired); check(\"UTC rollback\",CommandManager::checkExecution(d,\"QC-1\",\"SD",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:13",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-014",
+          "Title": "at monotonic boundary",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:97; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect at monotonic boundary assertions at qc/prompt12/qc_faults.cpp:97.",
+          "Expected Result": "check(\"at monotonic boundary\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-500+d.valid_for_ms,true)==ExecutionDecision::Expired); check(\"UTC exact deadline\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:02Z\",UINT32_MAX-499,true)==ExecutionDecision::Expired); check(\"UTC rollback\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-04T23:59:59Z\",UINT32_MAX-499,true)==ExecutionDecision::ClockInvalid); check(\"wrong device\",CommandManager::checkExecution(d,\"QC-1\",\"OTHER\",\"2026-12-05T00:00:00",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:14",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-015",
+          "Title": "UTC exact deadline",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:98; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect UTC exact deadline assertions at qc/prompt12/qc_faults.cpp:98.",
+          "Expected Result": "check(\"UTC exact deadline\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:02Z\",UINT32_MAX-499,true)==ExecutionDecision::Expired); check(\"UTC rollback\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-04T23:59:59Z\",UINT32_MAX-499,true)==ExecutionDecision::ClockInvalid); check(\"wrong device\",CommandManager::checkExecution(d,\"QC-1\",\"OTHER\",\"2026-12-05T00:00:00Z\",UINT32_MAX-499,true)==ExecutionDecision::WrongDevice); check(\"policy blocked\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-499,",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:15",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-016",
+          "Title": "UTC rollback",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:99; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect UTC rollback assertions at qc/prompt12/qc_faults.cpp:99.",
+          "Expected Result": "check(\"UTC rollback\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-04T23:59:59Z\",UINT32_MAX-499,true)==ExecutionDecision::ClockInvalid); check(\"wrong device\",CommandManager::checkExecution(d,\"QC-1\",\"OTHER\",\"2026-12-05T00:00:00Z\",UINT32_MAX-499,true)==ExecutionDecision::WrongDevice); check(\"policy blocked\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-499,false)==ExecutionDecision::PolicyBlocked); check(\"duplicate not reaccepted\",cm.accept(c,\"SD-1\",\"2026-12-05T00:00:00Z\",e)==CommandDecision::Duplicate",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:16",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-017",
+          "Title": "wrong device",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:100; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect wrong device assertions at qc/prompt12/qc_faults.cpp:100.",
+          "Expected Result": "check(\"wrong device\",CommandManager::checkExecution(d,\"QC-1\",\"OTHER\",\"2026-12-05T00:00:00Z\",UINT32_MAX-499,true)==ExecutionDecision::WrongDevice); check(\"policy blocked\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-499,false)==ExecutionDecision::PolicyBlocked); check(\"duplicate not reaccepted\",cm.accept(c,\"SD-1\",\"2026-12-05T00:00:00Z\",e)==CommandDecision::Duplicate); }",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:17",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-018",
+          "Title": "policy blocked",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:101; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect policy blocked assertions at qc/prompt12/qc_faults.cpp:101.",
+          "Expected Result": "check(\"policy blocked\",CommandManager::checkExecution(d,\"QC-1\",\"SD-1\",\"2026-12-05T00:00:00Z\",UINT32_MAX-499,false)==ExecutionDecision::PolicyBlocked); check(\"duplicate not reaccepted\",cm.accept(c,\"SD-1\",\"2026-12-05T00:00:00Z\",e)==CommandDecision::Duplicate); } std::cout << \"TOTAL \" << (19-failed) << \"/19\\n\";",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:18",
+          "Status": "PASS"
+        },
+        {
+          "TC-ID": "QC_FAULTS-019",
+          "Title": "duplicate not reaccepted",
+          "Precondition": "Source snapshot HEAD c2e9b35300b3; qc/prompt12/qc_faults.cpp:102; host test dependencies installed.",
+          "Steps": "Run: qc_faults.exe; inspect duplicate not reaccepted assertions at qc/prompt12/qc_faults.cpp:102.",
+          "Expected Result": "check(\"duplicate not reaccepted\",cm.accept(c,\"SD-1\",\"2026-12-05T00:00:00Z\",e)==CommandDecision::Duplicate); } std::cout << \"TOTAL \" << (19-failed) << \"/19\\n\"; return failed ? 1 : 0;",
+          "Actual": "PASS; exit=0; artifacts/handover/prompt14/qc_faults.log:19",
+          "Status": "PASS"
+        }
+      ],
+      "log": "artifacts/handover/prompt14/qc_faults.log",
+      "exit": 0
+    }
+  },
+  "acceptance": [
+    {
+      "TC-ID": "TC_ENV_001",
+      "Title": "Build và nạp firmware",
+      "Precondition": "VS Code, PlatformIO; board ESP32-CAM AI-Thinker kết nối USB-UART.",
+      "Steps": "1. Chạy pio run.\n2. Chạy pio run -t upload.\n3. Reset board và mở Serial Monitor 115200.",
+      "Expected Result": "Build và upload thành công; board chạy bình thường, log khởi tạo hiển thị, không reset liên tục.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SEN_001",
+      "Title": "Đọc trạng thái cửa ban đầu",
+      "Precondition": "MC-38 nối GPIO13/GND; đã xác minh mức logic.",
+      "Steps": "1. Khởi động khi cửa đóng, đọc log.\n2. Tắt/bật nguồn khi cửa mở, đọc log.",
+      "Expected Result": "Trạng thái CLOSED/OPEN khớp thực tế ở mỗi lần khởi động; không nhầm cạnh mở mới.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SEN_002",
+      "Title": "Phát hiện mở và đóng cửa",
+      "Precondition": "Board đã khởi động; cửa đóng ổn định.",
+      "Steps": "1. Mở cửa, chờ ổn định.\n2. Đóng cửa, chờ ổn định.\n3. Đối chiếu log.",
+      "Expected Result": "Có đúng một DOOR_OPEN cho lần mở; trạng thái chuyển OPEN rồi CLOSED chính xác.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SEN_003",
+      "Title": "Giữ cửa mở lâu",
+      "Precondition": "Cửa đóng; camera và log hoạt động.",
+      "Steps": "1. Mở cửa.\n2. Giữ mở 60 giây.\n3. Kiểm tra số event mới.",
+      "Expected Result": "Chỉ một event mở cửa; không phát sinh ảnh/log lặp do giữ HIGH.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SEN_004",
+      "Title": "Chống nhiễu ngắn",
+      "Precondition": "Ngưỡng debounce cấu hình 50 ms; có công cụ mô phỏng tín hiệu an toàn 3,3V.",
+      "Steps": "1. Tạo xung mở 20 ms rồi trả trạng thái đóng.\n2. Lặp 10 lần.\n3. Kiểm tra log và còi.",
+      "Expected Result": "Không xác nhận DOOR_OPEN và không kích hoạt còi từ các xung ngắn hơn ngưỡng.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SEN_005",
+      "Title": "Kiểm tra ngưỡng debounce",
+      "Precondition": "Đã xác nhận ngưỡng 50 ms; có bộ tạo xung hoặc mô phỏng.",
+      "Steps": "1. Thử tín hiệu ổn định 49, 50 và 51 ms, trở về đóng giữa các lần.\n2. Lặp và ghi thời điểm xác nhận.",
+      "Expected Result": "49 ms bị lọc; từ 50 ms được xác nhận theo độ phân giải lấy mẫu thực tế; ghi sai lệch nếu có.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SEN_006",
+      "Title": "Mở cửa nhiều lần liên tiếp",
+      "Precondition": "Cửa đóng; các module sẵn sàng.",
+      "Steps": "1. Mở/đóng 10 lần, mỗi trạng thái ổn định trên ngưỡng.\n2. Đối chiếu event_id và số lần mở.",
+      "Expected Result": "10 sự kiện mở hợp lệ, ID riêng; trạng thái cuối đúng; không treo.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SEN_007",
+      "Title": "Cạnh mở khi đang upload",
+      "Precondition": "Cloud staging có thể trì hoãn phản hồi; thiết bị online.",
+      "Steps": "1. Mở cửa để bắt đầu upload.\n2. Đóng rồi mở lại trong thời gian upload.\n3. Kiểm tra log cảm biến và hàng đợi.",
+      "Expected Result": "Cạnh mở thứ hai vẫn được nhận; không bị chặn bởi HTTP; nếu quá tải phải ghi nhận lỗi rõ ràng.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_ALM_001",
+      "Title": "Armed và bật còi",
+      "Precondition": "armed=true, buzzer_enabled=true; cửa đóng; module còi tương thích 3,3V.",
+      "Steps": "1. Mở cửa.\n2. Quan sát còi, ảnh và metadata.",
+      "Expected Result": "Còi bật; tạo ảnh/log với armed=true và buzzer=true; cảnh báo theo cấu hình.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_ALM_002",
+      "Title": "Disarmed và mở cửa",
+      "Precondition": "armed=false; đã chốt chính sách vẫn chụp ảnh khi Disarmed.",
+      "Steps": "1. Mở cửa.\n2. Quan sát còi, log, ảnh và push.",
+      "Expected Result": "Không hú còi, không gửi cảnh báo an ninh; ảnh/log được ghi theo chính sách đã chốt.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_ALM_003",
+      "Title": "Armed nhưng tắt chức năng còi",
+      "Precondition": "armed=true, buzzer_enabled=false; cửa đóng.",
+      "Steps": "1. Mở cửa.\n2. Theo dõi còi và bản ghi sự kiện.",
+      "Expected Result": "Không hú; vẫn chụp ảnh và ghi event, cảnh báo theo notification_enabled.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_ALM_004",
+      "Title": "Còi tự tắt theo timer",
+      "Precondition": "armed=true; buzzer_duration=30 giây.",
+      "Steps": "1. Mở cửa.\n2. Đo thời gian còi bật.\n3. Mở/đóng cửa hoặc quan sát log trong lúc còi hoạt động.",
+      "Expected Result": "Còi tự tắt sau khoảng 30 giây theo dung sai đã chốt; xử lý thiết bị không bị chặn.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_ALM_005",
+      "Title": "Disarm khi đang hú",
+      "Precondition": "Còi đang bật do sự kiện mở cửa; mạng hoạt động.",
+      "Steps": "1. Gửi lệnh Disarm từ App hoặc API staging.\n2. Kiểm tra applied config và còi.",
+      "Expected Result": "Còi tắt ngay khi firmware áp dụng cấu hình; phản hồi trạng thái DISARMED.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_ALM_006",
+      "Title": "Khởi động không hú còi ngoài ý muốn",
+      "Precondition": "Còi và SD đã đấu nối theo pinout; cửa đóng.",
+      "Steps": "1. Khởi động lại 5 lần.\n2. Quan sát chân điều khiển và tiếng còi.",
+      "Expected Result": "Còi mặc định tắt; không hú do boot; board khởi động ổn định.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CAM_001",
+      "Title": "Chụp JPEG thành công",
+      "Precondition": "OV2640 gắn đúng; camera đã init; có đủ bộ nhớ.",
+      "Steps": "1. Mở cửa hoặc gửi lệnh test ảnh hợp lệ.\n2. Lấy ảnh từ nơi lưu.\n3. Mở ảnh bằng trình xem.",
+      "Expected Result": "JPEG mở được, dung lượng lớn hơn 0, hình ảnh phản ánh cảnh thực tế.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CAM_002",
+      "Title": "Camera khởi tạo hoặc chụp lỗi",
+      "Precondition": "Môi trường test có cơ chế giả lập lỗi camera hoặc tháo camera khi tắt nguồn.",
+      "Steps": "1. Khởi động hoặc kích hoạt lỗi capture.\n2. Mở cửa khi Armed.\n3. Kiểm tra log và còi.",
+      "Expected Result": "Ghi image_status=ERROR; không khai báo ảnh thành công; vẫn nhận sự kiện và điều khiển còi.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CAM_003",
+      "Title": "Chụp nhiều ảnh và giải phóng buffer",
+      "Precondition": "Camera hoạt động; có log heap/PSRAM.",
+      "Steps": "1. Chụp 50 lần cách nhau đủ thời gian xử lý.\n2. Theo dõi heap và lỗi camera.\n3. Kiểm tra các JPEG.",
+      "Expected Result": "Không treo, không rò rỉ bộ nhớ tăng liên tục; ảnh hợp lệ hoặc lỗi được ghi rõ.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SD_001",
+      "Title": "SD 1-bit hoạt động cùng GPIO",
+      "Precondition": "microSD hợp lệ; camera, MC-38, còi đã nối.",
+      "Steps": "1. Khởi tạo SD 1-bit.\n2. Ngắt Wi-Fi, mở cửa khi Armed.\n3. Đọc JPEG/JSON trên thẻ và kiểm tra còi.",
+      "Expected Result": "Ảnh và metadata đọc được; cảm biến/còi vẫn đúng, không xung đột GPIO12/13.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SD_002",
+      "Title": "Thẻ nhớ không có hoặc init thất bại",
+      "Precondition": "Cloud không khả dụng; tháo SD khi tắt nguồn.",
+      "Steps": "1. Khởi động không có thẻ.\n2. Mở cửa khi Armed.\n3. Kiểm tra log.",
+      "Expected Result": "Báo lỗi SD; vẫn phát hiện và hú còi; không đánh dấu lưu Pending thành công.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SD_003",
+      "Title": "Thẻ nhớ đầy hoặc ghi thất bại",
+      "Precondition": "SD test gần đầy; Cloud không khả dụng.",
+      "Steps": "1. Mở cửa để tạo ảnh vượt dung lượng còn lại.\n2. Kiểm tra log, dữ liệu Pending trước đó.\n3. Tiếp tục mở cửa.",
+      "Expected Result": "Báo lỗi ghi; không tạo dấu ready cho bản ghi chưa hoàn chỉnh; không xóa Pending cũ âm thầm; giám sát vẫn chạy.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SD_004",
+      "Title": "Phục hồi file Pending ghi dở",
+      "Precondition": "Có thẻ SD staging chứa JPG/JSON thiếu hoặc file tạm, chưa có dấu ready.",
+      "Steps": "1. Khởi động board.\n2. Kiểm tra danh sách Pending.\n3. Khôi phục mạng.",
+      "Expected Result": "Không gửi bản ghi chưa hoàn chỉnh như event hợp lệ; log lỗi hoặc phục hồi theo quy tắc đã chốt.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_NET_001",
+      "Title": "Kết nối Wi-Fi thành công",
+      "Precondition": "Wi-Fi 2,4 GHz và thông tin xác thực hợp lệ.",
+      "Steps": "1. Khởi động firmware.\n2. Kiểm tra log IP và trạng thái.\n3. Gọi API staging.",
+      "Expected Result": "Thiết bị kết nối, có IP; truy cập Cloud khi endpoint hoạt động.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_NET_002",
+      "Title": "Wi-Fi sai mật khẩu hoặc không có AP",
+      "Precondition": "Cấu hình Wi-Fi không hợp lệ; SD hoạt động.",
+      "Steps": "1. Khởi động.\n2. Mở cửa trong lúc chờ kết nối.\n3. Quan sát retry.",
+      "Expected Result": "Không treo hoặc chờ vô hạn; chức năng cục bộ tiếp tục, retry có giới hạn/backoff.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_NET_003",
+      "Title": "Mất Wi-Fi khi đang giám sát",
+      "Precondition": "Thiết bị đang online; SD hoạt động.",
+      "Steps": "1. Tắt AP test.\n2. Mở cửa khi Armed.\n3. Kiểm tra còi, ảnh và thư mục Pending.",
+      "Expected Result": "Chuyển offline; vẫn chụp và hú theo cấu hình; lưu ảnh/JSON trên SD, không báo đã gửi.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_NET_004",
+      "Title": "Tự kết nối lại Wi-Fi",
+      "Precondition": "Thiết bị offline do AP tắt; thông tin Wi-Fi vẫn đúng.",
+      "Steps": "1. Bật lại AP.\n2. Theo dõi Serial Monitor.\n3. Kiểm tra trạng thái online.",
+      "Expected Result": "Kết nối tự động không cần reset; bắt đầu đồng bộ Pending theo quy tắc.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CLOUD_001",
+      "Title": "Firebase lưu ảnh và metadata thành công",
+      "Precondition": "Firebase staging, token thiết bị hợp lệ; Supabase và SD sẵn sàng.",
+      "Steps": "1. Mở cửa.\n2. Kiểm tra ảnh Storage và log RTDB cùng ID.\n3. Kiểm tra log fallback.",
+      "Expected Result": "Cả ảnh và metadata được xác nhận; không gọi Supabase hoặc tạo Pending cho event đã thành công theo cloud-first.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CLOUD_002",
+      "Title": "Firebase lỗi tạm thời, Supabase thành công",
+      "Precondition": "Firebase staging giả lập 503/timeout; Supabase hoạt động.",
+      "Steps": "1. Mở cửa.\n2. Theo dõi thứ tự request.\n3. Kiểm tra ảnh và log Supabase.",
+      "Expected Result": "Thử Firebase trước, chuyển Supabase, dùng cùng event_id; không tạo Pending khi đã lưu đầy đủ.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CLOUD_003",
+      "Title": "Firebase upload ảnh OK nhưng metadata lỗi",
+      "Precondition": "Firebase staging cho upload nhưng từ chối ghi metadata; Supabase hoạt động.",
+      "Steps": "1. Mở cửa.\n2. Kiểm tra phản hồi hai bước.\n3. Đối chiếu ID và nơi lưu cuối.",
+      "Expected Result": "Không coi Firebase đã SYNCED chỉ vì ảnh upload thành công; fallback/retry cùng ID, App loại trùng nếu cần.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CLOUD_004",
+      "Title": "Cả Firebase và Supabase đều lỗi",
+      "Precondition": "Hai endpoint staging trả lỗi; Wi-Fi và SD hoạt động.",
+      "Steps": "1. Mở cửa.\n2. Kiểm tra thứ tự API và file SD.",
+      "Expected Result": "Firebase rồi Supabase thất bại; tạo Pending đủ JPEG, JSON và dấu ready; không báo SYNCED.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CLOUD_005",
+      "Title": "Xác thực bị từ chối",
+      "Precondition": "Token test hết hạn/sai quyền; endpoint trả 401/403.",
+      "Steps": "1. Mở cửa.\n2. Theo dõi log và retry.\n3. Kiểm tra dữ liệu dự phòng.",
+      "Expected Result": "Không retry vô hạn; ghi lỗi quyền; fallback hoặc lưu SD; không in token.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CLOUD_006",
+      "Title": "TLS không hợp lệ",
+      "Precondition": "Endpoint test có chứng chỉ không tin cậy; SD hoạt động.",
+      "Steps": "1. Gửi event tới endpoint test.\n2. Theo dõi lỗi TLS và luồng dự phòng.",
+      "Expected Result": "Không bỏ qua xác minh TLS; từ chối kết nối; dùng đường dự phòng hợp lệ.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SYNC_001",
+      "Title": "Đồng bộ Pending khi mạng trở lại",
+      "Precondition": "Có ít nhất 3 event Pending hợp lệ; Cloud đã sẵn sàng.",
+      "Steps": "1. Khôi phục mạng.\n2. Theo dõi lần lượt event_id.\n3. Kiểm tra Cloud và thư mục Pending.",
+      "Expected Result": "Mỗi event được lưu đầy đủ; chỉ xóa/chuyển Pending sau ACK thành công.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SYNC_002",
+      "Title": "Mất ACK sau khi Cloud đã lưu",
+      "Precondition": "API staging lưu event nhưng mô phỏng mất phản hồi.",
+      "Steps": "1. Gửi event.\n2. Cho firmware thử lại cùng ID.\n3. Kiểm tra database và lịch sử/FCM.",
+      "Expected Result": "Upsert không tạo bản ghi trùng trong cùng Cloud; App hợp nhất ID giữa hai Cloud; không phát lại FCM cho cùng event nếu backend hỗ trợ.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SYNC_003",
+      "Title": "Backoff khi Cloud tiếp tục lỗi",
+      "Precondition": "Pending hợp lệ; mạng có nhưng API trả 503/429.",
+      "Steps": "1. Bắt đầu retry.\n2. Ghi thời gian các lần thử.\n3. Mở cửa trong lúc chờ.",
+      "Expected Result": "Khoảng chờ tăng theo cấu hình đề xuất 5/10/20/40/60 giây (có thể jitter); giám sát cửa tiếp tục.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SYNC_004",
+      "Title": "Khôi phục hàng đợi sau reboot",
+      "Precondition": "Có Pending hoàn chỉnh trên SD; Cloud chưa khả dụng.",
+      "Steps": "1. Reset ESP32.\n2. Kiểm tra hàng đợi phục hồi.\n3. Bật Cloud và theo dõi đồng bộ.",
+      "Expected Result": "Pending giữ nguyên qua reboot; gửi lại đúng ID, không mất dữ liệu đã ghi hoàn tất.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_EVT_001",
+      "Title": "Event ID duy nhất sau reboot",
+      "Precondition": "Firmware có cơ chế UUID hoặc bộ đếm bền vững.",
+      "Steps": "1. Tạo 5 sự kiện.\n2. Reset board, tạo thêm 5.\n3. So sánh ID.",
+      "Expected Result": "10 ID khác nhau; metadata gắn đúng ảnh.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_EVT_002",
+      "Title": "Đồng bộ NTP và thời gian sự kiện",
+      "Precondition": "Wi-Fi/ NTP sẵn sàng; có đồng hồ tham chiếu.",
+      "Steps": "1. Chờ NTP đồng bộ.\n2. Mở cửa.\n3. So sánh timestamp và thời điểm thực tế.",
+      "Expected Result": "time_valid=true; thời gian UTC hợp lệ, App hiển thị đúng múi giờ; sai lệch được đo.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_EVT_003",
+      "Title": "Chưa đồng bộ NTP sau khởi động",
+      "Precondition": "Khởi động offline, chưa có thời gian hợp lệ.",
+      "Steps": "1. Mở cửa.\n2. Đọc metadata Pending.\n3. Khôi phục mạng và kiểm tra timestamp.",
+      "Expected Result": "timestamp=null, time_valid=false, có boot_id/uptime_ms; received_at nếu có là trường riêng, không giả thời gian xảy ra.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CFG_001",
+      "Title": "Đổi Arm/Disarm từ xa",
+      "Precondition": "App/API staging hoạt động; thiết bị online.",
+      "Steps": "1. Gửi cấu hình Armed phiên bản mới.\n2. Kiểm tra applied config/version.\n3. Gửi Disarmed và mở cửa.",
+      "Expected Result": "Thiết bị áp dụng đúng phiên bản, phản hồi trạng thái thực tế; còi theo chế độ mới.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CFG_002",
+      "Title": "Cấu hình không hợp lệ hoặc phiên bản cũ",
+      "Precondition": "Có cấu hình hợp lệ lưu trên board; API test.",
+      "Steps": "1. Gửi buzzer_duration âm, sai kiểu hoặc version cũ.\n2. Kiểm tra trạng thái đang áp dụng.",
+      "Expected Result": "Từ chối cấu hình sai/cũ, giữ cấu hình hợp lệ gần nhất; có log lỗi.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CFG_003",
+      "Title": "Khôi phục cấu hình khi offline sau reboot",
+      "Precondition": "Đã lưu cấu hình hợp lệ vào NVS; Wi-Fi tắt.",
+      "Steps": "1. Reset board.\n2. Mở cửa.\n3. Kiểm tra config và còi.",
+      "Expected Result": "Khôi phục cấu hình hợp lệ gần nhất; không tự đổi Armed/Disarmed do mất mạng.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CMD_001",
+      "Title": "Lệnh test còi và test ảnh hợp lệ",
+      "Precondition": "API staging; command_id mới, chưa hết hạn; thiết bị online.",
+      "Steps": "1. Gửi TEST_BUZZER và TEST_CAPTURE lần lượt.\n2. Kiểm tra còi, JPEG và ACK từng lệnh.",
+      "Expected Result": "Mỗi lệnh hợp lệ thực hiện một lần, ACK đúng kết quả; không nhầm event mở cửa.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_CMD_002",
+      "Title": "Lệnh trùng hoặc hết hạn",
+      "Precondition": "Đã chạy một command_id; có đồng hồ hợp lệ.",
+      "Steps": "1. Gửi lại cùng ID.\n2. Gửi lệnh mới đã hết hạn.\n3. Kiểm tra log và ACK.",
+      "Expected Result": "Không thực hiện lại lệnh trùng; lệnh hết hạn bị từ chối; không tạo ảnh/còi ngoài ý muốn.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_APP_001",
+      "Title": "Heartbeat và trạng thái thiết bị",
+      "Precondition": "API/App staging đã tích hợp; firmware online.",
+      "Steps": "1. Quan sát heartbeat và trạng thái cửa.\n2. Ngắt Wi-Fi, chờ ngưỡng offline đã thống nhất.\n3. Khôi phục Wi-Fi.",
+      "Expected Result": "Heartbeat có trạng thái, applied config và pending_count; App xác định offline/online theo lần liên lạc cuối.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_APP_002",
+      "Title": "Push cảnh báo đúng cấu hình",
+      "Precondition": "Firebase/FCM backend và App test hoạt động; Armed; bật thông báo.",
+      "Steps": "1. Mở cửa.\n2. Kiểm tra thông báo và ID sự kiện.\n3. Tắt notification_enabled rồi thử lại.",
+      "Expected Result": "Lần đầu nhận push liên kết đúng event; lần sau không push, ảnh/log vẫn ghi; không dùng khóa quản trị trên thiết bị.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_PWR_001",
+      "Title": "Ngắt adapter, UPS duy trì thiết bị",
+      "Precondition": "UPS, pin bảo vệ và nguồn đã được nhóm phần cứng xác nhận an toàn.",
+      "Steps": "1. Ngắt nguồn adapter (không tháo dây pin).\n2. Mở cửa khi đang dùng UPS.\n3. Cấp nguồn lại, kiểm tra log/reset.",
+      "Expected Result": "Nếu UPS đủ tải, thiết bị tiếp tục giám sát, không reset ngoài ý muốn; ghi thời gian thực tế và trạng thái mạng.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_PERF_001",
+      "Title": "Đo độ trễ phát hiện và cảnh báo",
+      "Precondition": "Có đồng hồ tham chiếu, Serial log, Cloud/App test; mạng ổn định.",
+      "Steps": "1. Mở cửa 20 lần hợp lệ.\n2. Ghi t0–t4 theo mục 13.2 tài liệu.\n3. Tính trung vị và lớn nhất.",
+      "Expected Result": "Có số liệu thực đo; phát hiện hướng tới ≤2 giây theo mục tiêu; báo cáo độ trễ chụp/upload/push riêng, không tự đánh giá PASS nếu SLA chưa chốt.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_PERF_002",
+      "Title": "Hàng đợi đầy khi nhiều sự kiện",
+      "Precondition": "Queue hữu hạn; Cloud staging chậm; SD hoạt động.",
+      "Steps": "1. Tạo nhiều cạnh mở hợp lệ đến khi queue đầy.\n2. Theo dõi còi, log, heap và Pending.\n3. Cho mạng bình thường trở lại.",
+      "Expected Result": "Không treo; ưu tiên cảnh báo tại chỗ; thử lưu SD và ghi bộ đếm lỗi nếu không lưu được; xử lý backlog có giới hạn.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    },
+    {
+      "TC-ID": "TC_SEC_001",
+      "Title": "Bảo vệ bí mật và dữ liệu ảnh",
+      "Precondition": "Có mã nguồn firmware, repository test và bucket private staging.",
+      "Steps": "1. Kiểm tra .gitignore và source.\n2. Kiểm tra Serial log khi lỗi auth.\n3. Thử truy cập ảnh bằng tài khoản test không có quyền.",
+      "Expected Result": "Không commit/in mật khẩu, token hay service_role/service account; ảnh bị từ chối với tài khoản không có quyền.",
+      "Actual": null,
+      "Status": "NOT RUN"
+    }
+  ],
+  "traceability": [
+    [
+      "FR01 đọc cửa",
+      "`DoorSensor`, `DoorSensorCore`, `main.cpp` GPIO13/ISR/FSM",
+      "SEN_001/002",
+      "B/N: `native_all.log`; source",
+      "Mức MC-38, trạng thái boot và SD D3 trên board; HW đúng OPEN/CLOSED."
+    ],
+    [
+      "FR02 chống nhiễu",
+      "`DoorSensorCore`, `EventPipeline`, `EventRuntime`",
+      "SEN_002–007",
+      "B/N: debounce/hold/reopen/queue",
+      "49/50/51 ms và cạnh lúc upload trên GPIO/FreeRTOS; HW đúng một event/lần mở."
+    ],
+    [
+      "FR03 chụp ảnh",
+      "`Camera`, `CameraFrame`, `CaptureWorker`, `EventRuntime`",
+      "CAM_001–003",
+      "B/N: validation/ownership",
+      "50 ảnh thật, PSRAM và camera failure; HW JPEG đúng hoặc metadata ERROR."
+    ],
+    [
+      "FR04 còi",
+      "`Buzzer`, `BuzzerTimer`, `AlarmPolicy`, `main.cpp`",
+      "ALM_001–006",
+      "B/N: policy/timer; GPIO12 khóa",
+      "GPIO12 strap/driver/active level, thời gian/dung sai và Disarmed; HW chỉ hú khi được phép."
+    ],
+    [
+      "FR05 Wi-Fi",
+      "`WiFiManager`, `NetworkPolicy`, `NetworkRuntime`",
+      "NET_001–004",
+      "B/N: fake reconnect/backoff",
+      "Thiếu Wi-Fi credential/AP; HW reconnect không chặn cảm biến."
+    ],
+    [
+      "FR06 Arm/Disarm",
+      "`ConfigManager`, `NvsConfigStore`, `NetworkRuntime`, `main.cpp`",
+      "CFG_001/003, ALM_002/005",
+      "B/N/M: config/remote draft",
+      "Cloud ID/provisioning, NVS/board/App; applied đúng và không tự đổi khi offline. P-004 OPEN."
+    ],
+    [
+      "FR07 Firebase",
+      "`FirebaseService`, `CloudAdapter`, `HttpsTransport`",
+      "CLOUD_001/003/005/006",
+      "B/N/M: adapter mock/ACK",
+      "Không caller `configureCloud`, ingress/token/CA/staging; ảnh+metadata ACK thật cùng ID."
+    ],
+    [
+      "FR08 Supabase",
+      "`SupabaseService`, `SyncManager`",
+      "CLOUD_002–004",
+      "B/N/M: failover mock",
+      "Ingress thứ hai độc lập, Cloud thật; chỉ fallback sau Firebase fail, cùng event ID."
+    ],
+    [
+      "FR09 microSD",
+      "`SDStorage`, `PendingStore`, `SDPendingRepository`",
+      "SD_001–004, NET_003, CLOUD_004",
+      "B/N/M: fake FS, QC 19 case",
+      "SD_MMC 1-bit/full/partial write/reset thật; JPEG/JSON/ready bền."
+    ],
+    [
+      "FR10 đồng bộ",
+      "`SyncManager`, `PendingStore`",
+      "SYNC_001–004, NET_004",
+      "B/N/M: replay/backoff/ACK, QC 19",
+      "Cloud/SD thật, dedup/FCM, FAT power loss; không xóa Pending trước ACK. P09-DEF-01 chỉ PASS NATIVE."
+    ],
+    [
+      "FR11 nhật ký",
+      "`EventPipeline`, `EventRuntime`, `TimeService`",
+      "EVT_001–003, CAM_002, SEN_006",
+      "B/N: ID/time fake",
+      "NVS/NTP/ảnh/log board và App timezone; event ID bền, timestamp null khi invalid."
+    ],
+    [
+      "FR12 test từ xa",
+      "`RemoteControl`, `NvsCommandLedger`, `NetworkRuntime`, `main.cpp`, `EventRuntime`",
+      "CMD_001/002",
+      "B/N/M: parse/ledger/deadline, QC 19",
+      "GPIO12/camera/FreeRTOS/NVS/Cloud quyền; một side effect và ACK thật. P09-DEF-02 PASS NATIVE, O-007 OPEN."
+    ],
+    [
+      "FR13 cấu hình",
+      "`ConfigManager`, `AlarmPolicy`, `RemoteControl`",
+      "CFG_001/002, ALM_003/004, APP_002",
+      "B/N/M: version/range/intent",
+      "Authority hai Cloud/App/FCM và hardware; last-known-good/applied đúng."
+    ],
+    [
+      "FR14 heartbeat",
+      "`RemoteControlClient`, `NetworkRuntime`",
+      "APP_001",
+      "B/N/M: payload/ACK mock; phủ mỏng 1 TC",
+      "Backend `last_seen` và App offline/online theo ngưỡng đã chốt; CLOUD/APP."
+    ],
+    [
+      "FR15 khôi phục",
+      "`NvsConfigStore`, `NvsCommandLedger`, `PendingStore`, `SDStorage`",
+      "CFG_003, SYNC_004, SD_004",
+      "B/N: fake reboot/ACK",
+      "Power loss/SD/NVS thật, retention; không mất Pending đã hoàn tất."
+    ],
+    [
+      "NFR01 phản hồi ≤2 s mục tiêu",
+      "Source control loop, NATIVE FSM",
+      "TC_PERF_001: 20 lần t0–t4 thật, median/max; chưa đo."
+    ],
+    [
+      "NFR02 không chặn sensor",
+      "ISR chỉ tăng counter; queue send zero-wait, camera/network worker",
+      "TC_SEN_007/ALM_004/NET_002: FreeRTOS timing, `portMAX_DELAY`/DNS/TLS stall chưa đo."
+    ],
+    [
+      "NFR03 tài nguyên hữu hạn",
+      "Queue 8, remote 1, finite response 4096; BUILD RAM tĩnh",
+      "TC_PERF_002: heap/stack/PSRAM/high-water/leak và stress board chưa đo."
+    ],
+    [
+      "NFR04 chịu lỗi mạng",
+      "NATIVE/MOCK offline→Pending",
+      "TC_NET_003/CLOUD_004: AP/Cloud/SD thật chưa thử."
+    ],
+    [
+      "NFR05 log event/status/lỗi",
+      "Source fields, Serial printf",
+      "TC_EVT_001–003: log và thời gian board/Cloud chưa đối chiếu."
+    ],
+    [
+      "NFR06 TLS/quyền tối thiểu/ảnh private",
+      "Source CA/time/host guard, mock 401/403/TLS",
+      "TC_CLOUD_005/006/SEC_001: TLS ESP32, ACL/bucket/token rotation chưa kiểm."
+    ],
+    [
+      "NFR07 không cam kết tuyệt đối",
+      "Tài liệu nêu power-loss window",
+      "TC_PWR_001: UPS/nguồn và mất dữ liệu thực chưa đo."
+    ],
+    [
+      "NFR08 t0–t4 median/max",
+      "Checklist có định nghĩa",
+      "TC_PERF_001 chưa chạy 20 lần; không có số đo."
+    ],
+    [
+      "NFR09 không lộ secret/ảnh",
+      "`secrets.h` vắng, ignored; grep không có `setInsecure()` trong production",
+      "TC_SEC_001: Serial thật, bucket/App permission và quét secret đầy đủ chưa chứng minh."
+    ]
+  ],
+  "defects": [
+    [
+      "P09-DEF-01",
+      "Pending ACK Recovery",
+      "Medium",
+      "P2",
+      "RESOLVED",
+      "BUILD/NATIVE/MOCK; SD/FAT thật chưa xác minh"
+    ],
+    [
+      "P09-DEF-02",
+      "Expired Command Execution",
+      "Medium",
+      "P2",
+      "RESOLVED",
+      "BUILD/NATIVE/MOCK; GPIO/camera/FreeRTOS thật chưa xác minh"
+    ],
+    [
+      "QC-DOC-01",
+      "Outdated Workspace Path",
+      "Low",
+      "P3",
+      "OPEN một phần",
+      "CLAUDE.md còn D:; AGENTS.md và D-015 xác nhận C:"
+    ]
+  ]
+}

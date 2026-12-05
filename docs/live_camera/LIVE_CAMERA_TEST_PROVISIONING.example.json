@@ -1,0 +1,14 @@
+{
+  "profile": "esp32cam_live_test",
+  "provider_symbol": "snapdoor_live_test_provision",
+  "enabled": false,
+  "certificate_pem": "UNSET",
+  "private_key_pem": "UNSET",
+  "issuer_public_key_p256": "UNSET",
+  "issuer": "UNSET",
+  "device_id": "MATCH_TRUSTED_DEVICE_ID",
+  "boot_id": "MATCH_CURRENT_BOOT_ID",
+  "authenticated_revocation_cache": "UNSET",
+  "control_https_port": 443,
+  "stream_https_port": 8443
+}

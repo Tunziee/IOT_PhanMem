@@ -1,0 +1,11 @@
+{
+  "id": "S05",
+  "title": "HTTP 401",
+  "firebase": {
+    "fault": "http_401"
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_005",
+  "firmware_expectation": "Lỗi xác thực: không retry vô hạn, fallback/lưu SD, không in token",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

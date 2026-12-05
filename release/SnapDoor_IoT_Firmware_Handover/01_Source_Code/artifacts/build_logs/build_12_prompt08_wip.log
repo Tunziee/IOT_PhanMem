@@ -1,0 +1,159 @@
+Processing esp32cam (platform: platformio/espressif32 @ 7.1.3; board: esp32cam; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32cam.html
+PLATFORM: Espressif 32 (7.1.3) > AI Thinker ESP32-CAM
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 4.20017.260907+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ArduinoJson @ 7.4.3
+|-- WiFi @ 2.0.0
+|-- Preferences @ 2.0.0
+|-- WiFiClientSecure @ 2.0.0
+|-- SD_MMC @ 2.0.0
+Building in release mode
+Compiling .pio\build\esp32cam\src\cloud\CloudAdapter.cpp.o
+Compiling .pio\build\esp32cam\src\cloud\FirebaseService.cpp.o
+Compiling .pio\build\esp32cam\src\cloud\SupabaseService.cpp.o
+Compiling .pio\build\esp32cam\src\hardware\Buzzer.cpp.o
+Compiling .pio\build\esp32cam\src\hardware\BuzzerTimer.cpp.o
+Compiling .pio\build\esp32cam\src\hardware\Camera.cpp.o
+Compiling .pio\build\esp32cam\src\hardware\CameraFrame.cpp.o
+Compiling .pio\build\esp32cam\src\hardware\DoorSensor.cpp.o
+Compiling .pio\build\esp32cam\src\hardware\DoorSensorCore.cpp.o
+Compiling .pio\build\esp32cam\src\main.cpp.o
+Compiling .pio\build\esp32cam\src\network\HttpsTransport.cpp.o
+Compiling .pio\build\esp32cam\src\network\NetworkPolicy.cpp.o
+Compiling .pio\build\esp32cam\src\network\NetworkRuntime.cpp.o
+Compiling .pio\build\esp32cam\src\network\TimeService.cpp.o
+Compiling .pio\build\esp32cam\src\network\TlsWire.cpp.o
+Compiling .pio\build\esp32cam\src\network\WiFiManager.cpp.o
+Compiling .pio\build\esp32cam\src\services\AlarmPolicy.cpp.o
+Compiling .pio\build\esp32cam\src\services\CaptureWorker.cpp.o
+Compiling .pio\build\esp32cam\src\services\ConfigManager.cpp.o
+Compiling .pio\build\esp32cam\src\services\EventPipeline.cpp.o
+Compiling .pio\build\esp32cam\src\services\EventRuntime.cpp.o
+Compiling .pio\build\esp32cam\src\services\NvsCommandLedger.cpp.o
+Compiling .pio\build\esp32cam\src\services\NvsConfigStore.cpp.o
+Compiling .pio\build\esp32cam\src\services\RemoteControl.cpp.o
+Compiling .pio\build\esp32cam\src\services\SyncManager.cpp.o
+Compiling .pio\build\esp32cam\src\storage\PendingCodec.cpp.o
+Compiling .pio\build\esp32cam\src\storage\PendingStore.cpp.o
+Compiling .pio\build\esp32cam\src\storage\SDPendingRepository.cpp.o
+Compiling .pio\build\esp32cam\src\storage\SDStorage.cpp.o
+Building .pio\build\esp32cam\bootloader.bin
+Generating partitions .pio\build\esp32cam\partitions.bin
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Compiling .pio\build\esp32cam\lib494\WiFi\WiFi.cpp.o
+Compiling .pio\build\esp32cam\lib494\WiFi\WiFiAP.cpp.o
+Compiling .pio\build\esp32cam\lib494\WiFi\WiFiClient.cpp.o
+src/services/RemoteControl.cpp: In static member function 'static bool snapdoor::CommandManager::parse(const char*, snapdoor::RemoteCommand&)':
+src/services/RemoteControl.cpp:90:34: warning: 'bool ArduinoJson::V743PB22::JsonObjectConst::containsKey(TChar*) const [with TChar = const char]' is deprecated: use obj["key"].is<T>() instead [-Wdeprecated-declarations]
+     if (obj.containsKey("payload")) {
+                                  ^
+In file included from .pio/libdeps/esp32cam/ArduinoJson/src/ArduinoJson/Object/JsonObject.hpp:7,
+                 from .pio/libdeps/esp32cam/ArduinoJson/src/ArduinoJson.hpp:39,
+                 from .pio/libdeps/esp32cam/ArduinoJson/src/ArduinoJson.h:9,
+                 from src/services/RemoteControl.cpp:2:
+.pio/libdeps/esp32cam/ArduinoJson/src/ArduinoJson/Object/JsonObjectConst.hpp:85:8: note: declared here
+   bool containsKey(TChar* key) const {
+        ^~~~~~~~~~~
+Compiling .pio\build\esp32cam\lib494\WiFi\WiFiGeneric.cpp.o
+Compiling .pio\build\esp32cam\lib494\WiFi\WiFiMulti.cpp.o
+Compiling .pio\build\esp32cam\lib494\WiFi\WiFiSTA.cpp.o
+Compiling .pio\build\esp32cam\lib494\WiFi\WiFiScan.cpp.o
+Compiling .pio\build\esp32cam\lib494\WiFi\WiFiServer.cpp.o
+Compiling .pio\build\esp32cam\lib494\WiFi\WiFiUdp.cpp.o
+Compiling .pio\build\esp32cam\libc5b\Preferences\Preferences.cpp.o
+Compiling .pio\build\esp32cam\libf6c\WiFiClientSecure\WiFiClientSecure.cpp.o
+Compiling .pio\build\esp32cam\libf6c\WiFiClientSecure\esp_crt_bundle.c.o
+Compiling .pio\build\esp32cam\libf6c\WiFiClientSecure\ssl_client.cpp.o
+Compiling .pio\build\esp32cam\lib3ee\FS\FS.cpp.o
+Archiving .pio\build\esp32cam\lib494\libWiFi.a
+Compiling .pio\build\esp32cam\lib3ee\FS\vfs_api.cpp.o
+Indexing .pio\build\esp32cam\lib494\libWiFi.a
+Compiling .pio\build\esp32cam\lib770\SD_MMC\SD_MMC.cpp.o
+Archiving .pio\build\esp32cam\libc5b\libPreferences.a
+Indexing .pio\build\esp32cam\libc5b\libPreferences.a
+Compiling .pio\build\esp32cam\FrameworkArduino\Esp.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\FirmwareMSC.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\FunctionalInterrupt.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\HWCDC.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\HardwareSerial.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\IPAddress.cpp.o
+Archiving .pio\build\esp32cam\libf6c\libWiFiClientSecure.a
+Indexing .pio\build\esp32cam\libf6c\libWiFiClientSecure.a
+Compiling .pio\build\esp32cam\FrameworkArduino\IPv6Address.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\MD5Builder.cpp.o
+Archiving .pio\build\esp32cam\lib3ee\libFS.a
+Indexing .pio\build\esp32cam\lib3ee\libFS.a
+Compiling .pio\build\esp32cam\FrameworkArduino\Print.cpp.o
+Archiving .pio\build\esp32cam\lib770\libSD_MMC.a
+Indexing .pio\build\esp32cam\lib770\libSD_MMC.a
+Compiling .pio\build\esp32cam\FrameworkArduino\Stream.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\StreamString.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\Tone.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\USB.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\USBCDC.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\USBMSC.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\WMath.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\WString.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\base64.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\cbuf.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-adc.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-bt.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-cpu.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-dac.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-gpio.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-i2c-slave.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-i2c.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-ledc.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-matrix.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-misc.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-psram.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-rgb-led.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-rmt.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-sigmadelta.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-spi.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-time.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-timer.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-tinyusb.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-touch.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-uart.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\firmware_msc_fat.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\libb64\cdecode.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\libb64\cencode.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\main.cpp.o
+Compiling .pio\build\esp32cam\FrameworkArduino\stdlib_noniso.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\wiring_pulse.c.o
+Compiling .pio\build\esp32cam\FrameworkArduino\wiring_shift.c.o
+Archiving .pio\build\esp32cam\libFrameworkArduino.a
+Indexing .pio\build\esp32cam\libFrameworkArduino.a
+Linking .pio\build\esp32cam\firmware.elf
+Retrieving maximum program size .pio\build\esp32cam\firmware.elf
+Checking size .pio\build\esp32cam\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  16.7% (used 54872 bytes from 327680 bytes)
+Flash: [====      ]  35.9% (used 1129993 bytes from 3145728 bytes)
+Building .pio\build\esp32cam\firmware.bin
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 27 ELF sections
+Successfully created esp32 image.
+========================= [SUCCESS] Took 40.95 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+esp32cam       SUCCESS   00:00:40.951
+========================= 1 succeeded in 00:00:40.951 =========================

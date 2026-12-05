@@ -1,0 +1,14 @@
+{
+  "event_id": "SD001-00000000-0000-4000-8000-000000000001",
+  "device_id": "SD001",
+  "event_type": "DOOR_OPEN",
+  "door_status": "OPEN",
+  "timestamp": "2026-12-01T00:00:00Z",
+  "time_valid": true,
+  "boot_id": 1,
+  "uptime_ms": 123456,
+  "armed": true,
+  "buzzer": true,
+  "image_status": "OK",
+  "image_path": "events/SD001-00000000-0000-4000-8000-000000000001.jpg"
+}

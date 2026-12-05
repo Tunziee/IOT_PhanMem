@@ -1,0 +1,1780 @@
+diff --git a/README.md b/README.md
+index ed52e5a..7c7902f 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ Hệ thống tự động chụp ảnh giám sát cửa và cảnh báo an ninh: cảm biến từ MC-38 → ESP32-CAM (OV2640) chụp ảnh, điều khiển còi → lưu Firebase (chính) → Supabase (dự phòng) → microSD (ngoại tuyến).
+ 
+-> **Trạng thái: PRE-00 (chuẩn bị môi trường).** Chỉ có chương trình tối thiểu kiểm tra build. Chưa có module nghiệp vụ, chưa nạp board, chưa kết nối Cloud. Xem `docs/IMPLEMENTATION_STATUS.md` và `docs/reports/PREPARATION_REPORT.md`.
++> **Trạng thái Prompt 13:** source và tài liệu bàn giao tại [`docs/handover/SOFTWARE_HANDOVER_README.md`](docs/handover/SOFTWARE_HANDOVER_README.md). Hai defect P09 đã RESOLVED ở mức BUILD/NATIVE/MOCK; QC-DOC-01 còn OPEN một phần. Build/Native/Mock không chứng minh board, Cloud hoặc App thật. GPIO12 vẫn khóa; chưa có Cloud provisioning production; 49 TC nghiệm thu NOT RUN. Xem `docs/IMPLEMENTATION_STATUS.md` và báo cáo Prompt 13.
+ 
+ ## Công nghệ
+ | Mục | Giá trị |
+@@ -15,21 +15,33 @@ Hệ thống tự động chụp ảnh giám sát cửa và cảnh báo an ninh:
+ 
+ ## Cấu trúc
+ ```
+-include/   config.h (tham số PROVISIONAL), models.h (khung kiểu), secrets.example.h
+-src/       main.cpp + hardware/ network/ cloud/ storage/ services/ (chưa triển khai)
+-test/      kiểm thử (chưa có)
+-scripts/   extract_reference.py — trích tài liệu gốc → text + TEST_CASES.md
++include/   config.h (tham số PROVISIONAL), models.h, secrets.example.h
++src/       main.cpp + hardware/ network/ cloud/ storage/ services/ (đã triển khai mã)
++test/      test_native_*/ — kiểm thử logic thuần trên máy tính
++scripts/   extract_reference.py, gen_traceability.py, gen_prompt09_evidence.py, compat_probe/
++tools/     mock_cloud/ và *_integration/ — Mock localhost, không phải Cloud thật
+ docs/      reference/ (bản sao tài liệu gốc), requirements/, testing/, reports/, các file đặc tả
+ artifacts/ firmware/, build_logs/, test_logs/
+ ```
+ 
+ ## Build và test
+-`pio` đã nằm trong PATH user (mở terminal mới sau khi cài). Kiểm thử native cần GCC host (WinLibs GCC 16.2.0, đã cài).
++`pio` có thể nằm trong PATH user; nếu terminal cũ chưa nhận, dùng `& "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe"`. Kiểm thử native cần WinLibs POSIX UCRT GCC 16.2.0 và thư mục `mingw64\bin` của đúng bộ đó trong PATH **chỉ cho phiên Terminal** (D-010); không chép DLL vào dự án.
+ ```powershell
+ pio run -e esp32cam
++pio run -e esp32cam_hw_test
+ ```
+ ```powershell
+ pio test -e native
++pio test -e native -f test_native_sync
++pio test -e native -f test_native_remote_control
++```
++```powershell
++python -I -m unittest discover -s tools/mock_cloud/tests -v
++python -I tools/cloud_adapter_integration/test_adapter_mock.py
++python -I tools/sync_integration/test_sync_mock.py
++python -I tools/remote_control_integration/test_remote_mock.py
++python -I scripts/gen_traceability.py
++python -I scripts/gen_prompt09_evidence.py
+ ```
+ Hoặc nút Build (✓) trên thanh PlatformIO trong VS Code. Nếu `pio` chưa nhận: dùng `& "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe"`.
+ 
+@@ -37,10 +49,10 @@ Hoặc nút Build (✓) trên thanh PlatformIO trong VS Code. Nếu `pio` chưa
+ ```powershell
+ Copy-Item include\secrets.example.h include\secrets.h
+ ```
+-Điền giá trị thật vào `include/secrets.h` (đã nằm trong `.gitignore`). Không commit, không in ra Serial. Không bao giờ đặt service account / service_role / FCM admin key vào firmware.
++File được `.gitignore` chặn. Firmware hiện chỉ đọc `SECRET_WIFI_SSID` và `SECRET_WIFI_PASSWORD`; các macro Cloud trong mẫu **chưa nối vào production**. `configureCloud()` chưa có caller vì thiếu host/CA/token/Cloud device ID và API đã duyệt. Không coi việc điền file mẫu là provisioning Cloud. Không commit, không in secret ra Serial, không đặt service account / service_role / FCM admin key vào firmware.
+ 
+-## Nạp và Serial Monitor (chưa thực hiện ở PRE-00)
+-Chỉ nạp khi đã xác nhận cổng COM, board và đấu nối an toàn (GPIO12 strapping — xem `docs/RISK_REGISTER.md`).
++## Điều kiện nạp và Serial Monitor (chưa thực hiện)
++Chỉ nạp khi nhóm phần cứng đã xác nhận cổng COM, nguồn, camera/PSRAM/SD, GPIO12 strapping/active level và GPIO13 với SD D3 (xem `docs/PINOUT.md`, `docs/HARDWARE_VERIFICATION_CHECKLIST.md`). Build profile chẩn đoán không tự nạp board; GPIO12 vẫn khóa khi `BUZZER_LEVEL_VERIFIED=false`.
+ ```powershell
+ & "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" device list
+ ```
+@@ -52,7 +64,11 @@ Chỉ nạp khi đã xác nhận cổng COM, board và đấu nối an toàn (GP
+ ```
+ Không thấy COM: kiểm tra driver USB-UART (CH340/CP210x), cáp Micro-USB có truyền dữ liệu, đế ESP32-CAM-MB. Upload lỗi: đóng Serial Monitor, kiểm tra GPIO0/BOOT và reset theo đế nạp.
+ 
++Cloud-first còn cửa sổ mất dữ liệu trước Cloud ACK hoặc `.ready` trên SD; ACK marker chỉ được kiểm thử với fake filesystem. Ledger command 16 slot không tự evict. O-007/D-018/D-019 và quyền Cloud/App vẫn cần nhóm chốt; không kết luận firmware production ready từ build/Native/Mock.
++
+ ## Tài liệu
+ - Yêu cầu: `docs/requirements/REQUIREMENTS.md`, mâu thuẫn nguồn: `docs/requirements/SOURCE_CONFLICTS.md`
+ - Test case: `docs/testing/TEST_CASES.md`; truy xuất: `docs/REQUIREMENTS_TRACEABILITY.md`
+ - `docs/PINOUT.md`, `docs/API_CONTRACT.md`, `docs/DECISIONS.md`, `docs/RISK_REGISTER.md`, `docs/IMPLEMENTATION_STATUS.md`
++- `docs/HARDWARE_VERIFICATION_CHECKLIST.md`, `docs/CLOUD_INTEGRATION_REQUEST.md`, `docs/requirements/SCOPE_PENDING_APPROVAL.md`
++- `docs/architecture/ARCHITECTURE.md`, `docs/testing/TRACEABILITY_APPENDICES.md`, `docs/testing/PROMPT09_49_TC_EVIDENCE.md`, `docs/testing/PROMPT09_HW_E2E_CHECKLIST.md`, `docs/reports/PROMPT11_BUG_FIX_REPORT.md`
+diff --git a/artifacts/build_logs/compat_probe.log b/artifacts/build_logs/compat_probe.log
+index d38ffa2..7794475 100644
+--- a/artifacts/build_logs/compat_probe.log
++++ b/artifacts/build_logs/compat_probe.log
+@@ -1,9 +1,6 @@
+-﻿# cmd: pio run -d scripts/compat_probe (compile+link probe, not firmware) | 2026-12-01T02:18:27.5342554+07:00
++﻿# cmd: pio run -d scripts/compat_probe | 2026-12-02T22:32:31.6492415+07:00
+ Processing esp32cam (platform: platformio/espressif32 @ 7.1.3; board: esp32cam; framework: arduino)
+ --------------------------------------------------------------------------------
+-Library Manager: Installing bblanchon/ArduinoJson @ 7.4.3
+-Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+-Library Manager: ArduinoJson@7.4.3 has been installed!
+ Verbose mode can be enabled via `-v, --verbose` option
+ CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32cam.html
+ PLATFORM: Espressif 32 (7.1.3) > AI Thinker ESP32-CAM
+@@ -27,99 +24,16 @@ Dependency Graph
+ |-- WiFiClientSecure @ 2.0.0
+ Building in release mode
+ Compiling .pio\build\esp32cam\src\probe.cpp.o
+-Building .pio\build\esp32cam\bootloader.bin
+-Generating partitions .pio\build\esp32cam\partitions.bin
+-Compiling .pio\build\esp32cam\lib507\FS\FS.cpp.o
+-Compiling .pio\build\esp32cam\lib507\FS\vfs_api.cpp.o
+-esptool.py v4.11.0
+-Creating esp32 image...
+-Merged 1 ELF section
+-Successfully created esp32 image.
+-Compiling .pio\build\esp32cam\lib5e5\WiFi\WiFi.cpp.o
+-Compiling .pio\build\esp32cam\lib5e5\WiFi\WiFiAP.cpp.o
+-Compiling .pio\build\esp32cam\lib5e5\WiFi\WiFiClient.cpp.o
+-Compiling .pio\build\esp32cam\lib5e5\WiFi\WiFiGeneric.cpp.o
+-Compiling .pio\build\esp32cam\lib5e5\WiFi\WiFiMulti.cpp.o
+-Compiling .pio\build\esp32cam\lib5e5\WiFi\WiFiSTA.cpp.o
+-Compiling .pio\build\esp32cam\lib5e5\WiFi\WiFiScan.cpp.o
+-Compiling .pio\build\esp32cam\lib5e5\WiFi\WiFiServer.cpp.o
+-Compiling .pio\build\esp32cam\lib5e5\WiFi\WiFiUdp.cpp.o
+-Compiling .pio\build\esp32cam\lib4e5\WiFiClientSecure\WiFiClientSecure.cpp.o
+-Compiling .pio\build\esp32cam\lib4e5\WiFiClientSecure\esp_crt_bundle.c.o
+-Compiling .pio\build\esp32cam\lib4e5\WiFiClientSecure\ssl_client.cpp.o
+-Compiling .pio\build\esp32cam\libdde\HTTPClient\HTTPClient.cpp.o
+-Compiling .pio\build\esp32cam\lib7d9\Preferences\Preferences.cpp.o
+-Compiling .pio\build\esp32cam\libc20\SD_MMC\SD_MMC.cpp.o
+-Archiving .pio\build\esp32cam\lib507\libFS.a
+-Indexing .pio\build\esp32cam\lib507\libFS.a
+-Compiling .pio\build\esp32cam\FrameworkArduino\Esp.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\FirmwareMSC.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\FunctionalInterrupt.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\HWCDC.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\HardwareSerial.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\IPAddress.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\IPv6Address.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\MD5Builder.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\Print.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\Stream.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\StreamString.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\Tone.cpp.o
+-Archiving .pio\build\esp32cam\lib5e5\libWiFi.a
+-Indexing .pio\build\esp32cam\lib5e5\libWiFi.a
+-Compiling .pio\build\esp32cam\FrameworkArduino\USB.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\USBCDC.cpp.o
+-Archiving .pio\build\esp32cam\lib4e5\libWiFiClientSecure.a
+-Indexing .pio\build\esp32cam\lib4e5\libWiFiClientSecure.a
+-Compiling .pio\build\esp32cam\FrameworkArduino\USBMSC.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\WMath.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\WString.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\base64.cpp.o
+-Archiving .pio\build\esp32cam\lib7d9\libPreferences.a
+-Indexing .pio\build\esp32cam\lib7d9\libPreferences.a
+-Archiving .pio\build\esp32cam\libdde\libHTTPClient.a
+-Compiling .pio\build\esp32cam\FrameworkArduino\cbuf.cpp.o
+-Indexing .pio\build\esp32cam\libdde\libHTTPClient.a
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-adc.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-bt.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-cpu.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-dac.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-gpio.c.o
+-Archiving .pio\build\esp32cam\libc20\libSD_MMC.a
+-Indexing .pio\build\esp32cam\libc20\libSD_MMC.a
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-i2c-slave.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-i2c.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-ledc.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-matrix.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-misc.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-psram.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-rgb-led.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-rmt.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-sigmadelta.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-spi.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-time.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-timer.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-tinyusb.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-touch.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\esp32-hal-uart.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\firmware_msc_fat.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\libb64\cdecode.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\libb64\cencode.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\main.cpp.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\stdlib_noniso.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\wiring_pulse.c.o
+-Compiling .pio\build\esp32cam\FrameworkArduino\wiring_shift.c.o
+-Archiving .pio\build\esp32cam\libFrameworkArduino.a
+-Indexing .pio\build\esp32cam\libFrameworkArduino.a
+ Linking .pio\build\esp32cam\firmware.elf
+ Retrieving maximum program size .pio\build\esp32cam\firmware.elf
+ Checking size .pio\build\esp32cam\firmware.elf
+ Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+ RAM:   [=         ]   9.9% (used 32548 bytes from 327680 bytes)
+-Flash: [==        ]  23.3% (used 733485 bytes from 3145728 bytes)
++Flash: [==        ]  23.3% (used 733601 bytes from 3145728 bytes)
+ Building .pio\build\esp32cam\firmware.bin
+ esptool.py v4.11.0
+ Creating esp32 image...
+ Merged 2 ELF sections
+ Successfully created esp32 image.
+-========================= [SUCCESS] Took 25.36 seconds =========================
++========================= [SUCCESS] Took 23.18 seconds =========================
+ # exit code: 0
+diff --git a/docs/API_CONTRACT.md b/docs/API_CONTRACT.md
+index f935a96..9389829 100644
+--- a/docs/API_CONTRACT.md
++++ b/docs/API_CONTRACT.md
+@@ -19,7 +19,7 @@ Giao thức: HTTPS REST qua Wi-Fi 2.4 GHz. Xác thực TLS bằng trust anchor d
+ | `PUT /api/events/{event_id}/image` | `Content-Type: image/jpeg` | `object_path` hoặc lỗi |
+ | `PUT /api/events/{event_id}` | JSON metadata | Upsert theo `event_id`; trả xác nhận |
+ | `GET /api/devices/{id}/commands` | — | Lệnh chưa thực hiện: `command_id`, `type`, `expires_at` |
+-| `POST /api/commands/{id}/ack` | `EXECUTED` / `FAILED` + mã lỗi | 2xx |
++| `POST /api/commands/{id}/ack` | `EXECUTED` / `FAILED` / `REJECTED` + mã lỗi | HTTP 200 và body khớp ID/status (draft) |
+ 
+ ## 3. Quy ước HTTP (docx 9.3)
+ | Kết quả | Xử lý |
+@@ -44,5 +44,57 @@ Giao thức: HTTPS REST qua Wi-Fi 2.4 GHz. Xác thực TLS bằng trust anchor d
+ - Chưa đồng bộ NTP: `timestamp=null`, `time_valid=false`, kèm `boot_id`, `uptime_ms`. `received_at` của backend là trường riêng.
+ - Thời gian lưu UTC; App hiển thị theo múi giờ.
+ 
+-## 5. Cần nhóm Cloud & App cung cấp / chốt
+-URL staging/production; cơ chế token thiết bị; Root CA; schema thật; giới hạn kích thước ảnh; authority cấu hình khi có hai Cloud; chống FCM trùng; App đọc hợp nhất hai nguồn theo `event_id`; ngưỡng offline của heartbeat; thời hạn lệnh. Xem `docs/requirements/REQUIREMENTS.md` mục 9.
++## 5. Chi tiết đề xuất bổ sung ở PRE-01 (PROVISIONAL — Mock Cloud đang dùng đúng các quy ước này)
++
++**Xác thực:** `Authorization: Bearer <device_token>`. 401 `missing_token` / `invalid_token` / `token_expired`; 403 khi token thuộc thiết bị khác.
++
++**Phản hồi xác nhận (ACK) — firmware chỉ coi là thành công khi đủ trường và đúng `event_id`:**
++```json
++// PUT /api/events/{event_id}/image  → 200
++{ "event_id": "SD001-<uuid>", "object_path": "events/SD001-<uuid>.jpg", "committed": true, "duplicate": false, "provider": "firebase" }
++// PUT /api/events/{event_id}        → 200
++{ "event_id": "SD001-<uuid>", "committed": true, "image_committed": true, "created": true, "provider": "firebase" }
++```
++- `event_id` có tiền tố `<device_id>-`. Upsert idempotent: gửi lại cùng nội dung → 200 (`duplicate`/`created=false`); cùng ID khác ảnh → 409.
++- Metadata `image_status=OK` chỉ nhận khi ảnh đã lưu (nếu không → 409 `image_missing`); `image_status=ERROR` chỉ metadata.
++- `time_valid=false` ⇒ `timestamp=null`; `time_valid=true` ⇒ `timestamp` UTC.
++- 429 kèm `Retry-After` (giây). Kích thước ảnh tối đa: chờ Cloud (mock 512 KB) → 413.
++
++**Heartbeat (POST):** bắt buộc `door_status`, `armed_applied`, `pending_count`; đề xuất thêm `config_version_applied`, `config_stale` (bool), `health` {camera, sd, wifi}, `boot_id`, `uptime_ms`. Phản hồi: `received_at`.
++
++**Commands (GET):** `{"commands": [{command_id, device_id, type, issued_at, expires_at}], "server_time": "..."}`. `server_time` chỉ được kiểm là UTC hợp lệ trong response draft; **không thay thế trusted NTP của thiết bị** khi xác thực hoặc thực thi command. Khi NTP chưa đáng tin cậy, firmware từ chối lệnh và không tạo side effect. Nhóm Cloud/App cần xác nhận trường này, chính sách đồng hồ và mã lỗi.
++
++**ACK lệnh (POST):** `{"status": "EXECUTED"|"FAILED"|"REJECTED", "error_code": "..."}`. ACK lặp cùng trạng thái → 200 `duplicate: true`; khác trạng thái → 409.
++
++**Nguồn cấu hình (P-014):** Firebase là nguồn chính; Supabase không ghi đè. Không truy cập được nguồn chính → dùng cấu hình hợp lệ gần nhất trong NVS, báo `config_stale=true` qua heartbeat; `config_version` tăng đơn điệu, từ chối version cũ.
++
++## 6. Cần nhóm Cloud & App cung cấp / chốt
++Danh sách chi tiết: `docs/CLOUD_INTEGRATION_REQUEST.md`.
++
++## 7. Adapter firmware Prompt 06 — quy ước PROVISIONAL
++
++`FirebaseService` và `SupabaseService` gọi ingress REST theo bảng mục 2 qua `HttpsTransport`; không gọi trực tiếp Firebase/Supabase SDK. Cả hai dùng cùng schema nháp nhưng được khởi tạo với host, CA, token và `device_id` riêng từ provisioning tin cậy. Chưa có các giá trị production nên firmware chưa phát request Cloud. `event_id` phải có tiền tố `<device_id>-`; ID cục bộ MAC-derived (D-016) không tự được coi là Cloud ID.
++
++Metadata JSON hiện phát ra các trường: `event_id`, `device_id`, `boot_id`, `event_type`, `door_status`, `time_valid`, `timestamp`, `uptime_ms`, `observed_ms`, `confirmed_ms`, `armed`, `buzzer`, `buzzer_requested`, `capture_requested`, `notify_requested`, `buzzer_enabled`, `buzzer_duration_sec`, `notification_enabled`, `config_version`, `image_status`, `image_path`, `storage_provider`, `sync_status`. `storage_provider` trong request là đích gửi; `sync_status=NEW` không phải ACK. `timestamp=null` khi `time_valid=false`; không thay giờ event bằng giờ upload. Các trường bổ sung ngoài ví dụ mục 4 là **PROVISIONAL**, cần nhóm Cloud/App xác nhận hoặc điều chỉnh.
++
++Với `image_status=OK`, adapter gửi JPEG trước, chỉ gửi metadata sau khi image ACK đúng `event_id`, `provider`, `committed=true`, `object_path=events/<event_id>.jpg`. Metadata ACK phải đúng `event_id`, `provider`, `committed=true`, `image_committed=true`. Với `image_status=ERROR`, gửi metadata-only và yêu cầu `image_committed=false`; đây là quy ước mock, chưa xác nhận backend thật. HTTP 2xx, 204 không body, 409 và `duplicate` đơn lẻ đều không đủ để kết luận đã đồng bộ. Ảnh ACK thành công nhưng metadata không được xác minh là `PartialImage`; retry giữ nguyên `event_id`.
++
++Kiểm thử localhost dùng `tools/cloud_adapter_integration/` với socket plaintext test-only, không nằm trong firmware ESP32. Bằng chứng MOCK không xác nhận TLS hay độ bền lưu trữ Cloud thật.
++
++## 8. SyncManager/Pending Prompt 07 — PROVISIONAL
++
++Sự kiện mới có Cloud provisioning hợp lệ: Firebase trước; chỉ khi chưa có ACK đầy đủ và lỗi không thuộc payload/schema xác định mới thử Supabase cùng `event_id`, JPEG và timestamp. Lớp Cloud commit đầy đủ thì dừng. Mất Wi-Fi hoặc hai Cloud chưa commit → lưu `Pending` bằng `.jpg.tmp/.json.tmp`→final→`.ready`; chỉ báo PENDING sau `.ready` hợp lệ. Cấu hình Cloud thiếu/sai hoặc ID không khớp → suy giảm, không chụp và không tạo lỗi Cloud giả để ép SD. `time_valid=false` không gửi HTTPS; bản Pending giữ timestamp null.
++
++Pending JSON dùng các trường metadata mục 7, nhưng `storage_provider=sdcard`, `sync_status=PENDING`, `image_path=/pending/<event_id>.jpg` khi có ảnh và thêm hai cờ chẩn đoán `prior_cloud_partial`, `prior_cloud_unverified` (PROVISIONAL, **chỉ lưu cục bộ**). Replay parse lại event, không dùng lại JSON local để PUT lên Cloud; Cloud Adapter tạo metadata mới đúng provider. Không tạo event_id/timestamp mới.
++
++Sau Cloud ACK đủ cả ảnh (nếu yêu cầu) và metadata, firmware ghi `/pending/<id>.ack.tmp` chứa `SYNCED1F` hoặc `SYNCED1S`, đọc kiểm tra, rename thành `.ack` và đọc lại. Marker `.ack` hỏng hoặc `.ack.tmp` cũ được giữ dưới `.bad0`…`.bad15` trước khi ghi marker mới **chỉ sau ACK Cloud mới hợp lệ**; hết slot hoặc rename/read/write lỗi thì fail-closed. Marker hợp lệ cho provider khác là xung đột, không bị ghi đè. File `.ready`, JPEG, JSON vẫn được giữ; không xóa/move khi cleanup chưa duyệt. Lỗi schema/payload xác định trên replay ghi `.blocked` với `BLOCK1`, giữ Pending cho điều tra. Không coi marker dở/hỏng là ACK. Cơ chế này mới kiểm bằng fake filesystem; FAT rename và mất điện SD thật chưa được xác minh. Giới hạn 16 slot chẩn đoán và chính sách D-018 vẫn PROVISIONAL. Không bật Durable Outbox.
++
++## 9. Remote Control Prompt 08 — PROVISIONAL
++
++Firmware chỉ lấy desired config và commands từ Firebase ingress theo P-014. GET /api/devices/{id}/config phải trả đúng JSON 6 trường hiện có; network task chuyển body tối đa 255 byte sang control loop. ConfigManager kiểm device_id, kiểu, version, range và ghi NVS trước khi công bố applied version. Khi poll lỗi, giữ last-known-good và heartbeat đặt config_stale=true. Supabase không ghi đè desired config. Chưa có provisioning production nên firmware hiện không phát các request này.
++
++GET /api/devices/{id}/commands phải có commands[] và server_time UTC hợp lệ. Mỗi lệnh chỉ nhận command_id, device_id, type (TEST_BUZZER hoặc TEST_CAPTURE), issued_at, expires_at; payload nếu có phải là object rỗng theo draft. Lệnh phải có NTP thiết bị hợp lệ, ID/thiết bị khớp, chưa hết hạn và thời hạn tối đa 60 giây. `CommandDeadline` đi qua control và remote capture queue; UTC và giới hạn monotonic được kiểm trước enqueue, khi dequeue và ngay trước side effect. UTC invalid/rollback, expiry hoặc policy/identity không còn phù hợp → không bật còi/chụp ảnh; kết quả REJECTED với mã `EXPIRED`, `CLOCK_INVALID`, `WRONG_DEVICE`, `POLICY_BLOCKED` hoặc `INVALID_COMMAND` theo đường lỗi. Các mã mới là **PROVISIONAL** và phải được nhóm Cloud/App xác nhận với API production. Camera đã vào driver trước deadline không bị hủy cưỡng bức; outcome của trường hợp hoàn tất sau deadline/Disarm vẫn O-007 OPEN. Reboot với ledger IN_PROGRESS trả FAILED/UNVERIFIED_REBOOT, không tự chạy lại side effect. Ledger 16 ID không tự evict; đầy thì từ chối lệnh mới.
++
++Khi control loop/capture worker trả kết quả, network task gửi POST /api/commands/{id}/ack với status=EXECUTED|FAILED|REJECTED và error_code nếu có. Chỉ xem ACK thành công khi HTTP 200 và body khớp command_id + status; mất ACK sẽ gửi lại cùng kết quả, không thực thi lần hai. TEST_BUZZER tạm chỉ khi ARMED và GPIO12 đã xác minh, 1 giây. TEST_CAPTURE tạo event TEST_CAPTURE, không tạo intrusion/FCM; chỉ khi ARMED và ID Cloud khớp. Chính sách DISARMED/permission chi tiết là O-007 OPEN.
++
++Heartbeat 30 giây gửi applied snapshot từ control loop: device_id, boot_id, uptime_ms, door_status, armed_applied, config_version_applied, config_stale, pending_count, time_valid, timestamp và health. camera=null nếu chưa xác minh; pending_count=null và health.sd=false nếu scan SD không hoàn tất. Chỉ xem request được backend xác nhận khi HTTP 200 kèm received_at UTC hợp lệ. Điều này không tự chứng minh Mobile App hiển thị Online; ngưỡng 90 giây do backend/App áp dụng. Mock localhost là bằng chứng MOCK, không phải API production đã duyệt.
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index b5c4405..71577fd 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -1,27 +1,115 @@
+ # DECISIONS — SnapDoor IoT
+ 
+-Trạng thái: `ACCEPTED` (đã áp dụng, có căn cứ), `PROVISIONAL` (đề xuất từ tài liệu, chờ nhóm chốt), `OPEN` (chưa quyết).
++Trạng thái (PRE-01 mục 3):
++- `ACCEPTED` — quyết định nội bộ về **công cụ/quy trình**, đã áp dụng và có bằng chứng; không thay đổi yêu cầu sản phẩm.
++- `PROVISIONAL` — đang dùng cho phát triển với giá trị tạm; **chưa** được nhóm phê duyệt.
++- `OPEN` — chưa có quyết định.
++- `VERIFIED` — đã kiểm chứng bằng bằng chứng phù hợp (chưa có mục nào ở mức phần cứng/Cloud).
++
++Không mục nào ở trạng thái `APPROVED` (chưa có phê duyệt chính thức của nhóm). Agent không tự chuyển PROVISIONAL/OPEN thành APPROVED.
++
++## 1. Quyết định công cụ / quy trình
+ 
+ | ID | Ngày | Quyết định | Trạng thái | Căn cứ / ghi chú |
+ |---|---|---|---|---|
+-| D-001 | 2026-12-01 | Thư mục gốc dự án = workspace hiện tại `D:\DoAn_IoT` (không tạo `D:\IoT\SnapDoor_IoT`) | ACCEPTED | VAI TRÒ mục 2 "ưu tiên workspace hiện tại"; tránh project trùng. Tài liệu gốc giữ nguyên ở gốc workspace; bản sao trong `docs/reference/`; bản gốc ở gốc bị loại khỏi git để không lưu trùng |
+-| D-002 | 2026-12-01 | Dùng PlatformIO Core trong penv `%USERPROFILE%\.platformio\penv\Scripts\pio.exe` (không cài thêm, không sửa PATH hệ thống) | ACCEPTED | `pio` không có trên PATH; penv đã cài cùng extension PlatformIO IDE 3.3.4 |
+-| D-003 | 2026-12-01 | Cố định `platformio/espressif32 @ 7.1.3` (Arduino-ESP32 2.0.17, toolchain 8.4.0+2021r2-patch5) và `bblanchon/ArduinoJson @ 7.4.3` | ACCEPTED | Build thật thành công: `artifacts/build_logs/build_01_unpinned.log`, `build_02_pinned.log`; probe tương thích `compat_probe.log` |
+-| D-004 | 2026-12-01 | Giữ `board_build.partitions = huge_app.csv` (app0 3 MB, không OTA) | ACCEPTED | docx 4.2; OTA ngoài phạm vi. Trade-off: không có phân vùng OTA thứ hai |
+-| D-005 | 2026-12-01 | `monitor_speed`/`upload_speed` = 115200 (ghi đè mặc định board 460800) | ACCEPTED | docx 4.2, VAI TRÒ mục 6 |
+-| D-006 | 2026-12-01 | Test case đặt tại `docs/testing/TEST_CASES.md`, sinh tự động từ Excel bằng `scripts/extract_reference.py` | ACCEPTED | Cấu trúc VAI TRÒ mục 4 có `docs/testing/`; docx 5.1 ghi `docs/TEST_CASES.md` — chọn một vị trí, tránh hai bản |
+-| D-007 | 2026-12-01 | Mâu thuẫn nguồn ghi tại `docs/requirements/SOURCE_CONFLICTS.md` | ACCEPTED | Prompt Pack, mục A.2 |
+-| D-008 | 2026-12-01 | Thứ tự ưu tiên nguồn khi mâu thuẫn: docx (thiết kế) > Excel (nghiệm thu) > Pics (phần cứng, do nhóm HW xác nhận) > pptx (**chỉ thông tin bổ sung**, không phải đặc tả). Prompt Pack là quy trình, không ghi đè yêu cầu | ACCEPTED | Người dùng xác nhận pptx chỉ để tham khảo; bổ sung cho Prompt Pack A.2 vốn chưa nói rõ vai trò pptx |
+-| D-009 | 2026-12-01 | Ghi kết quả test ở file riêng theo `docs/testing/TEST_RESULTS_TEMPLATE.md`: Status chỉ NOT RUN/PASS/FAIL/BLOCKED (theo data validation Excel); mức bằng chứng (BUILD/NATIVE/MOCK/HW/CLOUD/APP) ở cột riêng; PASS chỉ khi môi trường đúng Precondition | ACCEPTED | Excel G11:G59 chỉ cho 4 giá trị; Prompt Pack dùng nhãn BUILD_VERIFIED/MOCK PASS không có trong Excel |
+-| D-010 | 2026-12-01 | Kiểm thử native: WinLibs GCC 16.2.0 (POSIX, UCRT, winget scope user) + `platformio/native @ 1.2.1` + Unity; env `[env:native]` | ACCEPTED | Người dùng đồng ý cài (B1). `pio test -e native` 2/2 PASS: `artifacts/test_logs/native_sanity.log` |
+-| D-011 | 2026-12-01 | **Gate duyệt tham số:** mọi tham số PROVISIONAL/OPEN dùng trong code phải có dòng ở bảng này trước khi viết code; trước khi chuyển sang mốc kế tiếp, liệt kê tham số mới cho người dùng/nhóm duyệt. Không chạy liền nhiều mốc nếu còn tham số chưa duyệt ảnh hưởng mốc sau | ACCEPTED | Bù cho Prompt Pack chưa có tiêu chí duyệt tham số (A8) |
+-| P-001 | — | Debounce MC-38 = 50 ms | PROVISIONAL | docx 6.1; cần đo cảm biến thật |
+-| P-002 | — | Thời gian còi mặc định 30 s | PROVISIONAL | docx 7.2, mockup App; cần giới hạn min/max |
+-| P-003 | — | Backoff retry 5/10/20/40/60 s (tối đa 60 s) + jitter | PROVISIONAL | docx 11.3 |
+-| P-004 | — | Disarmed vẫn chụp ảnh/ghi log, không còi, không push | PROVISIONAL | docx 6.2 "Có (đề xuất)"; TC_ALM_002 yêu cầu chính sách đã chốt |
+-| P-005 | — | Giao tiếp HTTPS REST (không MQTT) | PROVISIONAL | docx 9.1, 14.2; slide 20 ghi MQTT (xem SOURCE_CONFLICTS C-01) |
+-| P-006 | — | Camera bắt đầu VGA JPEG | PROVISIONAL | docx 8.1 |
+-| O-001 | — | Chính sách BOOT_OPEN (cửa đang mở khi khởi động) | OPEN | docx 6.2 |
+-| O-002 | — | Giới hạn queue, timeout HTTP, chu kỳ heartbeat, ngưỡng offline, command expiry, buzzer min/max | OPEN | Chọn ở mốc 01+, ghi PROVISIONAL tại đây trước khi dùng |
+-| O-003 | — | Durable outbox (ghi SD trước Cloud) | OPEN — mặc định TẮT | docx 11.4; chưa duyệt, không được làm sai TC_CLOUD_001/002 |
+-| O-004 | — | Authority cấu hình khi có hai Cloud | OPEN | Cần nhóm Cloud & App |
++| D-001 | 2026-12-01 | Thư mục gốc dự án lúc đó = `D:\DoAn_IoT` | ACCEPTED tại 01/12; đã được thay thế bởi D-015 | Lưu lịch sử PRE-00/PRE-01; từ 03/12 dùng workspace C: theo xác nhận người dùng, không dùng D: để làm việc hiện tại |
++| D-002 | 2026-12-01 | PlatformIO Core trong penv; đã thêm vào PATH user | ACCEPTED | `env_check.log`; phụ lục A PREPARATION_REPORT |
++| D-003 | 2026-12-01 | Cố định `platformio/espressif32 @ 7.1.3` (Arduino-ESP32 2.0.17) và `bblanchon/ArduinoJson @ 7.4.3` | ACCEPTED | `build_01_unpinned.log`, `build_02_pinned.log`, `build_05_pre01.log` |
++| D-004 | 2026-12-01 | `huge_app.csv` (app0 3 MB, không OTA) | ACCEPTED | docx 4.2; OTA ngoài phạm vi |
++| D-005 | 2026-12-01 | `monitor_speed`/`upload_speed` = 115200 | ACCEPTED | docx 4.2 |
++| D-006 | 2026-12-01 | Test case tại `docs/testing/TEST_CASES.md`, sinh từ Excel bằng `scripts/extract_reference.py` | ACCEPTED | SOURCE_CONFLICTS D14 |
++| D-007 | 2026-12-01 | Mâu thuẫn nguồn ghi tại `docs/requirements/SOURCE_CONFLICTS.md` | ACCEPTED | Prompt Pack A.2 |
++| D-008 | 2026-12-01 | Thứ tự tham chiếu khi mâu thuẫn: docx (baseline phát triển tạm) > Excel > Pics > pptx | **PROVISIONAL** | Người dùng chỉ xác nhận "pptx là thông tin bổ sung". Thứ tự đầy đủ **chưa** được nhóm phê duyệt (PRE-01 mục 13) — hạ từ ACCEPTED xuống PROVISIONAL |
++| D-009 | 2026-12-01 | Kết quả test ở file riêng; Status chỉ NOT RUN/PASS/FAIL/BLOCKED; mức bằng chứng ở cột riêng | ACCEPTED (quy trình) | Data validation Excel G11:G59 |
++| D-010 | 2026-12-01 | Test native: WinLibs GCC 16.2.0 + `platformio/native @ 1.2.1` + Unity | ACCEPTED | `native_pre01.log` 16/16 |
++| D-011 | 2026-12-01 | Gate duyệt tham số: tham số PROVISIONAL/OPEN phải có dòng ở đây trước khi dùng; báo người dùng trước khi sang mốc mới | ACCEPTED (quy trình) | — |
++| D-012 | 2026-12-02 | Mock Cloud: Python 3.11 thư viện chuẩn, `tools/mock_cloud/`, chỉ 127.0.0.1, token tiền tố `MOCK-ONLY-` | ACCEPTED (công cụ test) | PRE-01 mục 9–10; Flask không cần vì phải điều khiển socket (mất ACK, treo). `mock_cloud_selftest.log` 27/27 |
++| D-013 | 2026-12-02 | Chính sách sự kiện tách thành `src/services/AlarmPolicy` (logic thuần, cấu hình qua `config.h`), độc lập EventManager | ACCEPTED (kiến trúc nội bộ) | PRE-01 mục 6; test `test_native_policy` 11/11 |
++| D-014 | 2026-12-02 | Firmware production không được chạy chế độ mock: `SNAPDOOR_ALLOW_INSECURE_MOCK` chỉ biên dịch được cùng `SNAPDOOR_TEST_PROFILE` | ACCEPTED (an toàn) | PRE-01 mục 9; `#error` trong `include/config.h` |
++| D-015 | 2026-12-03 | Workspace làm việc hiện tại: `C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT`; giữ nguyên đường dẫn D: trong báo cáo lịch sử | ACCEPTED (địa điểm làm việc) | Người dùng xác nhận trực tiếp khi tiếp nhận bằng Codex |
++| D-016 | 2026-12-03 | ID cục bộ mốc 02 lấy từ MAC đọc qua `ESP.getEfuseMac()` để ràng buộc cấu hình NVS; chưa dùng làm định danh Cloud chính thức | PROVISIONAL | Chờ nhóm Cloud & App thống nhất `device_id`/provisioning trước Prompt 08; không ghi eFuse |
++| D-017 | 2026-12-03 | Adapter Firebase/Supabase dùng ingress HTTPS REST độc lập theo `API_CONTRACT.md` nháp: `PUT` JPEG rồi metadata, ACK `event_id`/provider/commit/object_path; metadata gửi `sync_status=NEW`, `timestamp=null` khi chưa có giờ hợp lệ | PROVISIONAL (Mock-first) | Prompt 06; Native 9/9, Mock adapter 10/10. Chờ Cloud/App xác nhận endpoint, auth, schema, ACK, `device_id` và metadata-only; không coi mock là production |
++| D-018 | 2026-12-04 | Failover Prompt 07: Firebase→Supabase→SD khi lỗi tạm/ACK chưa rõ; 400/404/409/413 hoặc payload sai dừng gửi cùng payload; Pending đã có lỗi xác định được gắn `.blocked` không phá hủy. ACK Cloud đầy đủ mới ghi sidecar `.ack`, không xóa `.ready`/JPEG/JSON. Khi chưa provisioning, consumer suy giảm và không chụp/lưu giả. | PROVISIONAL (Mock-first) | Native 96/96, Sync Mock 8/8; chờ Cloud/App xác nhận chính sách failover, ACK/upsert, xử lý blocked/cleanup và board/SD thật |
++| D-019 | 2026-12-04 | Prompt 08: Firebase là nguồn desired config/commands/heartbeat; network task chỉ gửi yêu cầu qua queue, control loop áp dụng NVS và GPIO, capture worker xử lý TEST_CAPTURE bất đồng bộ. Lệnh test cần UTC NTP hợp lệ; ledger NVS ghi IN_PROGRESS trước side effect, kết quả trước ACK; reboot IN_PROGRESS thành UNVERIFIED/FAILED và không thực thi lại. | PROVISIONAL (Mock-first) | Native 109/109, Remote Mock 9/9; schema/ACK/quyền, Cloud ID và HW chưa được xác nhận |
++
++## 2. Baseline kỹ thuật (PRE-01 mục 4) — PROVISIONAL
++
++| ID | Nội dung | Trạng thái | Nguồn |
++|---|---|---|---|
++| B-01 | VS Code + PlatformIO; AI Thinker ESP32-CAM; Arduino + C/C++ | PROVISIONAL (đã dùng thực tế, build OK) | docx 4 |
++| B-02 | Module-based; event-driven; ngắt phần cứng + debounce phần mềm; FSM | PROVISIONAL | docx 5–6 |
++| B-03 | FreeRTOS producer–consumer; queue chứa mô tả sự kiện, không chứa framebuffer | PROVISIONAL | docx 8.3; PRE-01 mục 5 |
++| B-04 | HTTPS REST (P-005); Firebase chính → Supabase dự phòng → microSD | PROVISIONAL | docx 9, 11 |
++| B-05 | SD_MMC 1-bit | PROVISIONAL (chờ HW-05/06) | docx 3.2 |
++| B-06 | Wi-Fi duy trì khi khả dụng (P-012) | PROVISIONAL | SOURCE_CONFLICTS D7 |
++| B-07 | Bucket ảnh riêng tư (P-013); backend gửi FCM (P-015) | PROVISIONAL | docx 9.1, 9.3 |
++| B-08 | NVS lưu cấu hình; NTP UTC; `event_id` duy nhất + idempotency (upsert) | PROVISIONAL | docx 10 |
++
++## 3. Thông số (PRE-01 mục 5) — tất cả PROVISIONAL, tập trung trong `include/config.h`
++
++| ID | Thông số | Giá trị | Trạng thái | Căn cứ |
++|---|---|---|---|---|
++| P-001 | `DOOR_DEBOUNCE_MS` | 50 | PROVISIONAL | docx 6.1; cần đo |
++| P-002 | `BUZZER_DEFAULT_DURATION_SEC` | 30 | PROVISIONAL | docx 7.2 |
++| P-003 | `RETRY_INITIAL_DELAY_MS` / `RETRY_MAX_DELAY_MS` | 5000 / 60000 (nhân đôi → 5/10/20/40/60 s) + jitter | PROVISIONAL | docx 11.3; test native xác nhận chuỗi |
++| P-004 | DISARMED: chụp ảnh + ghi log, không còi, không push (`DISARMED_CAPTURE_ENABLED`, `DISARMED_LOG_ENABLED`) | true / true | PROVISIONAL — **chưa được chấp thuận**, chưa nối camera thật | docx 6.2; SOURCE_CONFLICTS D15 |
++| P-005 | Giao thức | HTTPS REST | PROVISIONAL | D1 |
++| P-006 | `CAMERA_DEFAULT_FRAME_SIZE` / `CAMERA_FORMAT` | VGA / JPEG | PROVISIONAL | docx 8.1; D9 |
++| P-007 | `BUZZER_MIN/MAX_DURATION_SEC` | 1 / 60 | PROVISIONAL | PRE-01 mục 5 |
++| P-008 | `EVENT_QUEUE_SIZE`; `MAX_JPEG_IN_FLIGHT` | 8; 1 | PROVISIONAL | PRE-01 mục 5 ("không queue nhiều framebuffer"); `MAX_JPEG_IN_FLIGHT` do agent đề xuất |
++| P-009 | `WIFI_CONNECT_TIMEOUT_MS`; `HTTP_CONNECT_TIMEOUT_MS`; `HTTP_RESPONSE_TIMEOUT_MS` | 10000; 5000; 10000 | PROVISIONAL | PRE-01 mục 5; `HTTPClient::setTimeout(uint16_t)` ≤ 65535 ms |
++| P-010 | `HEARTBEAT_INTERVAL_MS`; `OFFLINE_THRESHOLD_MS` | 30000; 90000 | PROVISIONAL | PRE-01 mục 5; SOURCE_CONFLICTS D20 |
++| P-011 | `CONFIG_POLL_INTERVAL_MS`; `COMMAND_POLL_INTERVAL_MS`; `COMMAND_EXPIRY_SEC` | 5000; 3000; 60 | PROVISIONAL | PRE-01 mục 5. Lưu ý: poll 3–5 s làm tăng lưu lượng/chi phí Cloud — cần nhóm Cloud đánh giá |
++| P-012 | Wi-Fi duy trì khi khả dụng | — | PROVISIONAL | D7 |
++| P-013 | Ảnh ở bucket riêng tư, trả `object_path` | — | PROVISIONAL | D3 |
++| P-014 | **Nguồn cấu hình chính = Firebase.** Supabase không ghi đè cấu hình Firebase. Không truy cập được nguồn chính → dùng cấu hình hợp lệ gần nhất trong NVS, ghi thời điểm cập nhật cuối, đánh dấu "có thể đã cũ"; không chấp nhận lệnh không rõ nguồn gốc | — | PROVISIONAL — chờ Cloud & App | PRE-01 mục 12 (thay O-004) |
++| P-015 | Backend gửi FCM; firmware chỉ ghi "notification intent" | — | PROVISIONAL | docx 9.1 |
++| P-016 | Mức logic: cửa mở = HIGH; còi active HIGH | giả định | PROVISIONAL — **chưa đo** (`*_VERIFIED = false`) | HW-02, HW-04 |
++| P-017 | `config_version` đơn điệu tăng; từ chối version cũ hơn/khác nội dung cùng version | — | PROVISIONAL | docx 10.3; PRE-01 mục 12 |
++| P-018 | Retrigger khi còi đang hú: khởi động lại timer từ sự kiện mới (`BUZZER_RETRIGGER_RESTARTS_TIMER`) | true | PROVISIONAL — chỉ để triển khai và test logic; chờ nhóm duyệt | Prompt 02 yêu cầu có hành vi xác định; không thay P-004/O-001 |
++| P-019 | Giới hạn capture cục bộ: thiếu PSRAM dùng QVGA/DRAM; JPEG quality 12; XCLK 20 MHz; tối đa 512 KiB/frame | QVGA / 12 / 20 MHz / 512 KiB | PROVISIONAL — giới hạn an toàn phát triển, chưa đo trên board; **không phải** giới hạn ảnh Cloud (O-002) | Prompt 03, docx 8.1; giữ VGA/JPEG khi có PSRAM |
++| P-020 | Giới hạn metadata JSON Pending trong RAM | 2048 byte | PROVISIONAL — giới hạn bộ nhớ cục bộ, chờ đo trên board | Prompt 03, để tránh parse/đọc vô hạn |
++| P-021 | `CAPTURE_TASK_STACK_BYTES`; `CAPTURE_TASK_PRIORITY` | 8192 byte; 1 | PROVISIONAL — build được, stack high-water/độ trễ runtime chưa đo | Prompt 04; cần đo trên ESP32-CAM thật |
++| P-022 | Giới hạn HTTPS transport: tổng 20 s, response body 4096 B, header 1024 B | 20000 ms / 4096 B / 1024 B | PROVISIONAL — giới hạn cục bộ, không phải Cloud contract; DNS/TLS/socket call còn phụ thuộc thư viện | Prompt 05; đo độ trễ và heap trên board |
++| P-023 | NTP UTC: `pool.ntp.org`, min epoch 2024-01-01, timeout 10 s, resync 6 h, holdover 24 h, rollback tolerance 2 s, drift tolerance 120 s | như mô tả | PROVISIONAL — chờ kiểm thử board/NTP và nguồn thời gian chuẩn | Prompt 05; không xác nhận thời gian trước NTP |
++| P-024 | Network task stack/priority/tick | 8192 B / 1 / 100 ms | PROVISIONAL — runtime high-water và starvation chưa đo | Prompt 05; network không chạy trong control loop |
++| P-025 | `PENDING_SCAN_INTERVAL_MS`, `NETWORK_HANDOFF_QUEUE_SIZE`, số Pending mỗi lượt replay | 5000 ms / 1 / 1 | PROVISIONAL — giới hạn tải phát triển, chưa đo latency/heap/SD scan trên board | Prompt 07; ưu tiên event mới, không giữ nhiều JPEG; cần đo hiệu năng |
++| P-026 | Replay JPEG chỉ cấp phát đúng kích thước trên PSRAM; local `.ack`/`.blocked` là sidecar không xóa dữ liệu | tối đa P-019 (512 KiB) / `SYNCED1F|S`, `BLOCK1` | PROVISIONAL — chính sách phục hồi/cleanup và khả năng PSRAM chưa được nhóm duyệt | Prompt 07; tránh JPEG thứ hai trong DRAM, cần thử mất điện/SD thật |
++| P-027 | Queue control request/result, remote capture; giới hạn lệnh mỗi poll và JSON lệnh | 2 / 2 / 1; 4; 512 B | PROVISIONAL — kích thước và latency chưa đo trên board | Prompt 08; zero-wait trong control loop, network không chờ capture đồng bộ |
++| P-028 | TEST_BUZZER chỉ khi ARMED, buzzer_enabled và GPIO12 đã xác minh; thời lượng test hữu hạn | 1 giây (BUZZER_MIN_DURATION_SEC) | PROVISIONAL — chính sách test khi DISARMED còn OPEN, GPIO12 vẫn khóa | Prompt 08; không tạo cảnh báo cửa |
++| P-029 | Ledger lệnh NVS, không tự evict ID hoặc chạy lại IN_PROGRESS | 16 slot, ghi/đọc lại trước side effect | PROVISIONAL — giới hạn dung lượng, flash wear và cleanup chưa được duyệt | Prompt 08; đầy thì block lệnh mới, cần đo reboot/power loss thật |
++| P-030 | Số slot quarantine marker ACK hỏng trên microSD | 16 slot `.bad0`…`.bad15` cho mỗi marker; hết slot fail-closed, không tự xóa | PROVISIONAL — chỉ là giới hạn an toàn phát triển, cần nhóm chốt retention/cleanup và thử SD thật | Prompt 11, P09-DEF-01; giữ `.ready`/JPEG/JSON và marker hỏng để chẩn đoán |
++| P-031 | Đường thử SD riêng của `esp32cam_hw_test` | Chỉ lệnh Serial rõ ràng mới tạo `/snapdoor_test/probe.bin` hoặc `/snapdoor_test/capture.jpg`; không ghi vào `/pending`, không overwrite file có sẵn | PROVISIONAL — kiểm chứng trên thẻ thật bởi nhóm phần cứng, không dùng ở production | Prompt 13; profile độc lập Cloud, ảnh thật chỉ khi người vận hành cho phép |
++
++## 4. Vấn đề chưa quyết (OPEN)
++
++| ID | Vấn đề | Trạng thái | Ghi chú |
++|---|---|---|---|
++| O-001 | BOOT_OPEN: có tạo sự kiện riêng không; có còi/chụp/push không | OPEN | Mặc định hiện tại: chỉ đọc & báo trạng thái ban đầu, **không** giả lập CLOSED→OPEN, không tạo DOOR_OPEN (`BOOT_OPEN_* = false`) |
++| O-002 | Các giới hạn còn lại chưa có giá trị: dung sai còi (D21), số Pending tối đa/lượt đồng bộ, giới hạn log trên SD, kích thước ảnh tối đa gửi Cloud | OPEN | Chọn ở mốc liên quan, ghi PROVISIONAL tại đây trước khi dùng |
++| O-003 | Durable Outbox (ghi SD trước upload) | OPEN — mặc định TẮT | docx 11.4; SOURCE_CONFLICTS D19; giao diện lưu trữ sẽ chừa chỗ nâng cấp |
++| O-005 | Phạm vi pptx chưa có trong FR01–FR15 | OPEN | `docs/requirements/SCOPE_PENDING_APPROVAL.md` |
++| O-006 | Hợp nhất lịch sử khi cùng `event_id` có ở cả Firebase và Supabase (mất ACK) | OPEN | Đề xuất: App hợp nhất theo `event_id`, ưu tiên bản Firebase; job đối soát định kỳ phía backend. Không cam kết exactly-once |
++| O-007 | TEST_BUZZER/TEST_CAPTURE khi DISARMED và chính sách quyền thực thi chi tiết | OPEN | Firmware tạm block cả hai khi DISARMED; không tự chốt P-004 hoặc quyền App/backend |
++
++## 5. Ghi chú Prompt 11 (05/12/2026)
++
++Sửa P09-DEF-01/P09-DEF-02 trong phạm vi người dùng cho phép không biến D-018/D-019/P-030/O-007 thành APPROVED. Cơ chế marker quarantine không xóa Pending; thời hạn command được kiểm trước điểm bắt đầu còi/camera bằng UTC tin cậy và monotonic. Chính sách kết quả khi camera đã vào driver, retention/quarantine cleanup, ledger 16 slot và API error_code cần nhóm HW/Cloud/App xác nhận. Bằng chứng P11 ở `docs/reports/PROMPT11_BUG_FIX_REPORT.md`.
++
++## 6. Prompt 15.1 — đề xuất Live Camera V1.1, chưa triển khai (05/12/2026)
++
++Các dòng dưới đây chỉ đăng ký tham số/vấn đề theo D-011. **Không dòng nào được APPROVED**, chưa đặt hằng Live vào firmware; thiết kế chi tiết và người chịu trách nhiệm ở `docs/live_camera/LIVE_CAMERA_REQUIREMENTS.md` và báo cáo `docs/reports/PROMPT15_1_LIVE_CAMERA_DESIGN.md`.
++
++| ID | Giá trị/vấn đề đề xuất | Trạng thái | Điều kiện chốt |
++|---|---|---|---|
++| L-01 | Một client/một phiên Live | PROVISIONAL | Cloud/App xác nhận use case và board đo tài nguyên |
++| L-02 | MJPEG HTTPS tối đa VGA/JPEG hiện tại; nhịp thử 1 frame/giây | PROVISIONAL | Proof HTTPS và đo FPS/CPU/latency trên board |
++| L-03 | Một slot copy JPEG PSRAM, tối đa 512 KiB như giới hạn event hiện tại | PROVISIONAL | Đo PSRAM/internal heap/fragmentation với camera, TLS, SD, Cloud đồng thời |
++| L-04 | Session thử tối đa 60 giây, proof quyền phải mới hơn expiry | PROVISIONAL | Product/Cloud/Security chốt TTL/revocation freshness |
++| L-05 | Tổng send deadline, frame acquisition budget và min heap/stack | OPEN | Đo pinned toolchain trên board; không tự đặt số |
++| LIVE-O01 | Quyền xem khi DISARMED | OPEN | Product/Privacy; mặc định từ chối/Stop; không tự chốt P-004/O-007 |
++| LIVE-O02 | Backend authority, capability/claim, device identity và Cloud mapping | OPEN | Cloud/App/Security duyệt hợp đồng DRAFT |
++| LIVE-O03 | Cấp/lưu/xoay cert/private key HTTPS thiết bị và App cert pin | BLOCKED | Quy trình provisioning và kiểm chứng HW/App; không lưu key trong source/release |
++| LIVE-O04 | Revocation freshness và chính sách khi mất Cloud nhưng LAN còn | OPEN | Cloud/Product/Security; stale proof thì đóng phiên |
++| LIVE-O05 | Giới hạn event latency khi driver/handoff đang chặn | OPEN | Đo trên board và duyệt ngân sách latency; Live không được giành camera |
++| LIVE-O06 | Live status trong heartbeat/schema và privacy log retention | OPEN | Cloud/App/Product; không sửa 6 endpoint V1.0 trước duyệt |
+diff --git a/docs/IMPLEMENTATION_STATUS.md b/docs/IMPLEMENTATION_STATUS.md
+index 6721131..f10c451 100644
+--- a/docs/IMPLEMENTATION_STATUS.md
++++ b/docs/IMPLEMENTATION_STATUS.md
+@@ -1,51 +1,158 @@
+ # IMPLEMENTATION STATUS — SnapDoor IoT
+ 
+-Cập nhật: 2026-12-01 | Mốc hiện tại: **PRE-00 (chuẩn bị môi trường) — dừng chờ người dùng kiểm tra trước Master Prompt 00.**
++Cập nhật: 2026-12-05 | Mốc hiện tại: **Prompt 12.1 hoàn thiện hồ sơ QC bằng Markdown; mẫu Bug_Report(5).xlsx chưa có nên Excel chính thức BLOCKED.** Hai defect P09 giữ RESOLVED trong phạm vi NATIVE/MOCK, QC-DOC-01 OPEN; 49 TC nghiệm thu NOT RUN, board/Cloud/App thật còn BLOCKED. Quyết định PROVISIONAL/OPEN giữ nguyên.
+ 
+-Nhãn: READY / BUILD_VERIFIED / MOCK/NATIVE PASS / HW/SERVICE PASS / FAIL / BLOCKED / NOT CHECKED / NOT RUN / NOT STARTED.
++Trạng thái: READY / PROVISIONAL / BLOCKED / OPEN / VERIFIED; mức bằng chứng BUILD / NATIVE / MOCK / HW / CLOUD / APP.
+ 
+ ## 1. Mốc
+ 
+ | Mốc | Nội dung | Trạng thái | Bằng chứng |
+ |---|---|---|---|
+-| PRE-00 | Môi trường, workspace, tài liệu, khung dự án, build tối thiểu | Hoàn tất phần không cần thiết bị; nạp board BLOCKED (chưa có COM) | `docs/reports/PREPARATION_REPORT.md` |
+-| 00 | Master prompt — audit, kế hoạch | NOT STARTED | — |
+-| 01 | Khởi tạo project, đặc tả triển khai | NOT STARTED (một phần khung đã có từ PRE-00) | — |
+-| 02 | MC-38, FSM, Buzzer, ConfigManager | NOT STARTED | — |
+-| 03 | Camera, microSD | NOT STARTED | — |
+-| 04 | EventManager, đa nhiệm | NOT STARTED | — |
+-| 05 | Wi-Fi, NTP, HTTPS | NOT STARTED | — |
+-| 06 | Firebase/Supabase adapter, API | NOT STARTED | — |
+-| 07 | Failover, Pending, phục hồi | NOT STARTED | — |
+-| 08 | Arm/Disarm, lệnh test, heartbeat | NOT STARTED | — |
+-| 09 | Kiểm thử toàn hệ thống | NOT STARTED | — |
+-| 10 | Audit độc lập, bàn giao | NOT STARTED | — |
++| PRE-00 | Môi trường, workspace, tài liệu, khung dự án, build tối thiểu | Hoàn tất (nạp board BLOCKED) | `docs/reports/PREPARATION_REPORT.md` |
++| PRE-01 | Xử lý tồn đọng, cấu hình tập trung, chính sách, Mock Cloud, checklist, yêu cầu Cloud | Hoàn tất phần READY/PROVISIONAL | `docs/reports/PRE01_RESOLUTION_REPORT.md` |
++| 00 | Audit + kế hoạch | Gate đạt (kế hoạch trong PRE01 report mục 8) | — |
++| 01 | Khởi tạo project, đặc tả | Gate đạt: build OK, cấu trúc, trace 15 FR/49 TC; TC_ENV_001 phần nạp BLOCKED | `build_05_pre01.log` |
++| 02 | MC-38, FSM, Buzzer, ConfigManager | BUILD + NATIVE VERIFIED; GPIO/NVS/driver thực BLOCKED | `docs/reports/PROMPT02_REPORT.md` |
++| 03 | Camera, microSD | BUILD + NATIVE VERIFIED cho module; hoạt động driver trên board BLOCKED (HW-05/06/10) | `docs/reports/PROMPT03_REPORT.md` |
++| 04 | EventManager, đa nhiệm | BUILD + NATIVE VERIFIED; Cloud handoff/HW scheduling BLOCKED; không có event bền vững khi chưa có consumer | `docs/reports/PROMPT04_REPORT.md` |
++| 05 | Wi-Fi, NTP, HTTPS | BUILD + NATIVE/MOCK VERIFIED phần logic; DNS/TLS/NTP trên board BLOCKED; chưa có Cloud consumer | `docs/reports/PROMPT05_REPORT.md` |
++| 06 | Firebase/Supabase adapter | BUILD + NATIVE/MOCK VERIFIED theo hợp đồng nháp; Cloud thật và handoff runtime BLOCKED | `docs/reports/PROMPT06_REPORT.md` |
++| 07 | Failover, Pending | BUILD + NATIVE/MOCK VERIFIED theo API draft; production upload/HW/Cloud BLOCKED | `docs/reports/PROMPT07_REPORT.md` |
++| 08 | Arm/Disarm từ xa, lệnh, heartbeat | BUILD + NATIVE/MOCK theo API draft; production Cloud/HW/App BLOCKED | `docs/reports/PROMPT08_REPORT.md` |
++| 09 | Developer Testing | BUILD/NATIVE/MOCK VERIFIED (112/112, 27/27, 10/10, 8/8, 9/9); nghiệm thu HW/Cloud/App BLOCKED, 49 TC NOT RUN | `docs/reports/PROMPT09_REPORT.md` |
++| 10 | Final audit, release readiness | Hoàn tất audit trong phạm vi BUILD/NATIVE/MOCK; production NOT READY | `docs/reports/PROMPT10_FINAL_AUDIT_REPORT.md` |
++| 11 | Bug fixing, tài liệu, regression | Hai defect RESOLVED ở mức BUILD/NATIVE/MOCK, chưa CLOSED; production NOT READY | `docs/reports/PROMPT11_BUG_FIX_REPORT.md` |
++| 12 | Independent QC Testing | BUILD/NATIVE/MOCK được QC chạy lại; 49 TC nghiệm thu NOT RUN, production BLOCKED | `docs/reports/PROMPT12_INDEPENDENT_QC_REPORT.md` |
++| 12.1 | Final QC Bug Report | Ba defect có hồ sơ Markdown; Excel theo mẫu BLOCKED vì `Bug_Report(5).xlsx` chưa được cung cấp | `docs/reports/PROMPT12_1_BUG_REPORT.md` |
+ 
+ ## 2. Module
+ 
+ | Module | Trạng thái |
+ |---|---|
+-| main.cpp | Chương trình tối thiểu kiểm tra build (không phải firmware nghiệp vụ) — BUILD_VERIFIED |
+-| config.h / models.h / secrets.example.h | Khung; chưa module nào dùng; compile qua probe — BUILD_VERIFIED (chỉ biên dịch) |
+-| DoorSensor, Camera, Buzzer, WiFiManager, FirebaseService, SupabaseService, SDStorage, EventManager, SyncManager, ConfigManager | NOT STARTED |
++| `src/main.cpp` | Control loop Prompt 05: sensor/timer/EventManager, snapshot UTC hợp lệ từ TimeService; network task riêng — BUILD; chưa chạy board |
++| `include/config.h` | Cấu hình phát triển tập trung (PRE-01 mục 5), `static_assert` ràng buộc, chặn chế độ mock ở production — BUILD + NATIVE (5/5) |
++| `include/models.h` | Kiểu chung + `ArmMode`, `ConfigSnapshot` — BUILD |
++| `src/services/AlarmPolicy` | Chính sách Armed/Disarmed/BOOT_OPEN tách riêng; **chưa nối phần cứng** — NATIVE 11/11 |
++| `tools/mock_cloud` | Mock Firebase/Supabase độc lập, 24 kịch bản — MOCK self-test 27/27 |
++| `src/hardware/DoorSensor` | GPIO13 INPUT_PULLUP + CHANGE ISR-safe counter + polling FSM hai cạnh; mức logic chưa đo — BUILD + NATIVE core |
++| `src/hardware/Buzzer` | Timer không chặn, stop khi Disarm/disabled; GPIO12 bị khóa khi active level/driver chưa xác nhận — BUILD + NATIVE timer |
++| `src/services/ConfigManager` | Validate JSON/version, NVS last-known-good và factory-safe; control loop nay nhận desired config qua queue từ network task, Cloud production chưa provision — BUILD + NATIVE/MOCK |
++| `src/hardware/Camera`, `CameraFrame` | Cấu hình OV2640, PSRAM/fallback, JPEG validation, ownership và giới hạn in-flight; chưa capture trên board — BUILD + NATIVE frame |
++| `src/storage/SDStorage`, `PendingStore`, `PendingCodec`, `SDPendingRepository` | SD_MMC 1-bit, `.tmp`→`.ready`, đọc/recover; ACK `.ack` và lỗi dữ liệu `.blocked` là sidecar không phá hủy; replay JPEG cấp phát đúng kích thước trong PSRAM; chưa thử thẻ thật — BUILD + NATIVE fake FS |
++| `src/services/EventPipeline`, `CaptureWorker`, `EventRuntime` | Event ID epoch NVS + counter, queue hữu hạn; handoff đồng bộ giữ frame tới khi network task xong, semaphore loại trừ replay JPEG; consumer bị gate khi chưa Cloud provisioning — BUILD + NATIVE logic, runtime HW chưa xác minh |
++| `src/network/WiFiManager`, `NetworkPolicy` | Station mode, trạng thái, reconnect/backoff/jitter/timeout, phân biệt có IP với Cloud — BUILD + NATIVE logic; AP thật chưa thử |
++| `src/network/TimeService` | NTP UTC, validity/holdover/rollback, snapshot timestamp event; trước sync vẫn null — BUILD + NATIVE logic; NTP board chưa thử |
++| `src/network/HttpsTransport`, `TlsWire`, `NetworkRuntime` | TLS CA/hostname; network task sở hữu transport, adapter, SyncManager, config/command polling, ACK, heartbeat; queue trao đổi với control/capture. Không có provisioning production nên không gửi request; board NOT VERIFIED |
++| `src/cloud/CloudAdapter`, `FirebaseService`, `SupabaseService` | Interface/kết quả có cấu trúc, serialize metadata, JPEG trước metadata, kiểm ACK đầy đủ, partial/idempotency theo `event_id`; Mock-first theo API draft. Chưa có endpoint/token/CA/device_id chính thức — BUILD + NATIVE 9 + MOCK integration 10 |
++| `src/services/SyncManager` | Firebase→Supabase→SD, phân loại lỗi, Pending/replay 1 record/lượt, backoff/jitter/Retry-After, dấu local ACK sau Cloud ACK; chưa runtime board/Cloud thật — BUILD + NATIVE 15 + MOCK integration 8 |
++| `src/services/RemoteControl`, `NvsCommandLedger` | Parse/expiry/duplicate, ledger 16 slot IN_PROGRESS→result→ACK, reboot UNVERIFIED; Firebase config/command/heartbeat client, Mock-first; GPIO/Cloud thật BLOCKED |
+ 
+-## 3. Build
++## 3. Build / test
+ 
+-| Lần | Lệnh | Kết quả | Log |
++| # | Lệnh | Kết quả | Log |
+ |---|---|---|---|
+-| 1 | `pio run -e esp32cam` (chưa cố định version) | SUCCESS, exit 0; RAM 6.6% (21536 B), Flash 8.9% (279133 B) | `artifacts/build_logs/build_01_unpinned.log` |
+-| 2 | `pio run -e esp32cam` (đã cố định version) | SUCCESS, exit 0; số liệu như lần 1 | `artifacts/build_logs/build_02_pinned.log` |
+-| probe | `pio run -d scripts/compat_probe` — biên dịch + link thư viện (không phải firmware) | SUCCESS, exit 0; Flash 23.3% | `artifacts/build_logs/compat_probe.log` |
+-| 3 | `pio run -e esp32cam` (hồi quy sau khi thêm `[env:native]`) | SUCCESS, exit 0; Flash 8.9% | `artifacts/build_logs/build_03_with_native_env.log` |
+-| test | `pio test -e native` (sanity toolchain host, không phải TC nghiệp vụ) | 2/2 PASSED, exit 0 | `artifacts/test_logs/native_sanity.log` |
+-| 4 | `pio run -e esp32cam` (sau khi thêm `test_ignore`) | SUCCESS, exit 0; Flash 8.9% | `artifacts/build_logs/build_04_test_ignore.log` |
++| 1–4 | `pio run -e esp32cam` (PRE-00) | SUCCESS | `artifacts/build_logs/build_01…04*.log` |
++| 5 | `pio run -e esp32cam` (PRE-01) | SUCCESS, exit 0; RAM 6.6%, Flash 8.9% | `artifacts/build_logs/build_05_pre01.log` |
++| probe | `pio run -d scripts/compat_probe` (thêm FRAMESIZE_VGA, fb_count=1, HTTP timeouts) | SUCCESS, exit 0; Flash 23.3% | `artifacts/build_logs/compat_probe.log` |
++| native | `pio test -e native` | 16/16 đạt (config 5, policy 11) | `artifacts/test_logs/native_pre01.log` |
++| mock | `python -I -m unittest discover -s tools/mock_cloud/tests -v` | 27/27 OK (gồm S23 TLS) | `artifacts/test_logs/mock_cloud_selftest.log` |
++| quality | SUP-SEC-01, quét secret, `.gitignore`, hardcode | đạt | `artifacts/test_logs/quality_pre01.log` |
++| 6 | `pio run -e esp32cam` (Prompt 02) | SUCCESS, exit 0; RAM 6.8%, Flash 9.7% | `artifacts/build_logs/build_06_prompt02.log` |
++| hw profile | `pio run -e esp32cam_hw_test` (chỉ build, không upload) | SUCCESS, exit 0; RAM 6.9%, Flash 9.9% | `artifacts/build_logs/build_06_hw_test_profile.log` |
++| native 02 | `pio test -e native` | 30/30 đạt (16 hồi quy + 14 mới) | `artifacts/test_logs/native_prompt02.log` |
++| 7 | `pio run -e esp32cam` (Prompt 03) | SUCCESS, exit 0; RAM 6.8%, Flash 10.2% | `artifacts/build_logs/build_07_prompt03.log` |
++| hw profile 03 | `pio run -e esp32cam_hw_test` (chỉ build, không upload) | SUCCESS, exit 0; RAM 6.9%, Flash 10.3% | `artifacts/build_logs/build_07_hw_test_profile.log` |
++| native 03 | `pio test -e native` | 42/42 đạt (30 hồi quy + 12 mới) | `artifacts/test_logs/native_prompt03.log` |
++| 8 | `pio run -e esp32cam` (Prompt 04) | SUCCESS; RAM 27.844 B, Flash 469.213 B | `artifacts/build_logs/build_08_prompt04.log` |
++| hw profile 04 | `pio run -e esp32cam_hw_test` (chỉ build) | SUCCESS; RAM 28.116 B, Flash 473.689 B | `artifacts/build_logs/build_08_hw_test_profile.log` |
++| native 04 | `pio test -e native` | 52/52 đạt (42 hồi quy + 10 mới) | `artifacts/test_logs/native_prompt04.log` |
++| 9 | `pio run -e esp32cam` (Prompt 05) | SUCCESS; RAM 53.200 B, Flash 1.083.645 B | `artifacts/build_logs/build_09_prompt05.log` |
++| hw profile 05 | `pio run -e esp32cam_hw_test` (chỉ build) | SUCCESS; RAM 53.472 B, Flash 1.088.305 B | `artifacts/build_logs/build_09_hw_test_profile.log` |
++| native 05 | `pio test -e native` | 66/66 đạt (52 hồi quy + 14 mới) | `artifacts/test_logs/native_prompt05.log` |
++| mock 05 | `python -I -m unittest discover -s tools/mock_cloud/tests -v` | 27/27 OK (hồi quy Mock, không phải ESP32 TLS) | `artifacts/test_logs/mock_cloud_prompt05.log` |
++| 10 | `pio run -e esp32cam` (Prompt 06) | SUCCESS; RAM 53.232 B, Flash 1.098.969 B, firmware.bin 1.105.552 B | `artifacts/build_logs/build_10_prompt06.log` |
++| hw profile 06 | `pio run -e esp32cam_hw_test` (chỉ build) | SUCCESS; RAM 53.504 B, Flash 1.100.701 B, firmware.bin 1.107.280 B | `artifacts/build_logs/build_10_hw_test_profile.log` |
++| native 06 | `pio test -e native` | 75/75 đạt (66 hồi quy + 9 adapter) | `artifacts/test_logs/native_prompt06.log` |
++| mock adapter 06 | `python -I tools/cloud_adapter_integration/test_adapter_mock.py` | 10/10 OK; Native adapter + HttpsTransport qua localhost Mock Cloud, plaintext chỉ trong test | `artifacts/test_logs/cloud_adapter_mock_prompt06.log` |
++| mock server 06 | `python -I -m unittest discover -s tools/mock_cloud/tests -v` | 27/27 OK (hồi quy server) | `artifacts/test_logs/mock_cloud_prompt06.log` |
++| 11 | `pio run -e esp32cam` (Prompt 07) | SUCCESS; RAM 53.424 B, Flash 1.111.517 B, firmware.bin 1.118.096 B | `artifacts/build_logs/build_11_prompt07.log` |
++| hw profile 07 | `pio run -e esp32cam_hw_test` (chỉ build) | SUCCESS; RAM 53.696 B, Flash 1.113.249 B, firmware.bin 1.119.824 B | `artifacts/build_logs/build_11_hw_test_profile.log` |
++| native 07 | `pio test -e native` | 96/96 đạt (75 hồi quy + 21 mới) | `artifacts/test_logs/native_prompt07.log` |
++| mock server 07 | `python -I -m unittest discover -s tools/mock_cloud/tests -v` | 27/27 OK | `artifacts/test_logs/mock_cloud_prompt07.log` |
++| mock adapter 07 | `python -I tools/cloud_adapter_integration/test_adapter_mock.py` | 10/10 OK | `artifacts/test_logs/cloud_adapter_mock_prompt07.log` |
++| mock sync 07 | `python -I tools/sync_integration/test_sync_mock.py` | 8/8 OK; SyncManager + adapters + PendingStore qua localhost Mock | `artifacts/test_logs/sync_mock_prompt07.log` |
++| 12 | `pio run -e esp32cam` (Prompt 08) | SUCCESS; RAM 54.880 B, Flash 1.131.177 B, firmware.bin 1.137.760 B | `artifacts/build_logs/build_12_prompt08.log` |
++| hw profile 08 | `pio run -e esp32cam_hw_test` (chỉ build) | SUCCESS; RAM 55.144 B, Flash 1.131.557 B, firmware.bin 1.138.128 B | `artifacts/build_logs/build_12_hw_test_profile.log` |
++| native 08 | `pio test -e native` | 109/109 đạt (96 hồi quy + 13 mới) | `artifacts/test_logs/native_prompt08.log` |
++| mock server 08 | `python -I -m unittest discover -s tools/mock_cloud/tests -v` | 27/27 OK | `artifacts/test_logs/mock_cloud_prompt08.log` |
++| mock adapter 08 | `python -I tools/cloud_adapter_integration/test_adapter_mock.py` | 10/10 OK | `artifacts/test_logs/cloud_adapter_mock_prompt08.log` |
++| mock sync 08 | `python -I tools/sync_integration/test_sync_mock.py` | 8/8 OK | `artifacts/test_logs/sync_mock_prompt08.log` |
++| mock remote 08 | `python -I tools/remote_control_integration/test_remote_mock.py` | 9/9 OK; config/commands/ACK/heartbeat qua localhost Mock | `artifacts/test_logs/remote_mock_prompt08.log` |
+ 
+-`firmware.bin` (bản tối thiểu): `.pio/build/esp32cam/firmware.bin`, 279504 B, SHA256 `32D87EBD…B519D`. **Chưa nạp lên board.**
++`firmware.bin` (Prompt 08) **chưa nạp lên board**. Config/command/heartbeat chỉ phát sau provisioning hợp lệ; hiện chưa có caller production cho `configureCloud()`. Local MAC-derived ID chưa phải Cloud ID, nên config/capture sẽ fail-closed nếu chưa có ánh xạ được duyệt. Số build không chứng minh heap/PSRAM/stack/TLS runtime.
+ 
+ ## 4. Test case
+-49/49 = NOT RUN (chưa có module nghiệp vụ, chưa có board/Cloud). Xem `docs/REQUIREMENTS_TRACEABILITY.md`.
++49/49 Status nghiệm thu = NOT RUN; không ghi PASS từ build/native/mock. Bằng chứng Prompt 08 mức NATIVE/MOCK cho TC_CFG_001–003, TC_CMD_001/002, TC_APP_001 và TC_ALM_005 một phần; chưa thỏa precondition HW/Cloud/App. Xem `docs/reports/PROMPT08_REPORT.md`.
+ 
+ ## 5. Blocker
+-- Không phát hiện cổng COM / board ESP32-CAM → không thể nạp, chạy Serial (TC_ENV_001 phần nạp = BLOCKED).
+-- Chưa có endpoint, token, Root CA của Cloud → test Cloud thật BLOCKED.
+-- Thiếu ảnh phân công nhiệm vụ nhóm (tài liệu đầu vào #8).
++- Board/COM: TC_ENV_001 phần nạp, toàn bộ HW-01…HW-14.
++- Cloud thật: `docs/CLOUD_INTEGRATION_REQUEST.md` (28 mục chưa có).
++- Quyết định nghiệp vụ: P-004 (Disarmed chụp ảnh), O-001 (BOOT_OPEN), SCOPE_PENDING_APPROVAL (SP-01…SP-11), D-008 thứ tự ưu tiên tài liệu.
++- Thiếu ảnh phân công nhóm. `Bug_Report(5).xlsx` chưa được cung cấp vào workspace.
++- Mức logic MC-38, active level/driver còi GPIO12, strap boot và NVS trên board chưa được kiểm chứng. `BUZZER_LEVEL_VERIFIED=false` nên firmware không điều khiển GPIO12.
++- Mốc 07 đã nối consumer/handoff/SyncManager vào network task, nhưng chưa có Cloud provisioning chính thức. `readyFor()` từ chối capture khi ID/endpoint không hợp lệ; không giả Cloud failure để ép SD, không bật Durable Outbox. Offline Pending chỉ hoạt động sau provisioning và khi có event hợp lệ.
++- Mốc 08 đã nối config/command/heartbeat qua queue nhưng chưa có provisioning production. ConfigManager đang ràng buộc local MAC-derived ID; Cloud ID, CA/token, quyền lệnh và desired/applied contract cần nhóm Cloud/App chốt. GPIO12 vẫn khóa; TEST_BUZZER không thể được xác nhận trên board. Ledger 16 slot không tự evict; đầy sẽ block lệnh mới. Chính sách lệnh khi DISARMED là O-007 OPEN.
++- Chưa có `include/secrets.h` tại thời điểm build; Wi-Fi ở trạng thái Unconfigured. Chưa có CA/host/token thật và chưa thử DNS/TLS/NTP trên board; Native fake wire và Mock Cloud server không phải bằng chứng TLS ESP32.
++- Camera, PSRAM, SD_MMC 1-bit, JPEG thật, mount/reboot và GPIO12/13 đồng thời chưa được thử trên board. `.tmp` và bản ghi chưa hoàn tất được giữ lại để chẩn đoán, không xóa tự động (R-33).
++
++## 6. Prompt 09 — Developer Testing (04/12/2026)
++
++- Production build và HW test profile build: SUCCESS, exit 0; RAM/Flash/bin lần lượt 54.880/1.131.177/1.137.760 B và 55.144/1.131.557/1.138.128 B. Chỉ build, không upload.
++- Native regression 112/112 (109 baseline + 3 fault/stress); Mock Server 27/27, Cloud Adapter 10/10, SyncManager 8/8, Remote Control 9/9, exit 0. Log mới tại `artifacts/build_logs/build_13_*.log` và `artifacts/test_logs/*prompt09.log`.
++- 49/49 TC có bản đối chiếu riêng `docs/testing/PROMPT09_49_TC_EVIDENCE.md`; 49/49 vẫn NOT RUN nghiệm thu. Checklist HW/E2E ở `docs/testing/PROMPT09_HW_E2E_CHECKLIST.md`.
++- Hai defect ghi trong `docs/testing/PROMPT09_DEFECTS.md`: marker `.ack` ghi dở làm local ACK không tự hồi phục (Native tái hiện); command có thể hết hạn trong queue trước side effect (đường mã). Chưa sửa mã sản phẩm; cần chốt chính sách khôi phục/expiry rồi kiểm thử board.
++- Gate Prompt 09: tài liệu/bằng chứng mức được phép đã hoàn tất; không chuyển Prompt 10 tự động. HW/Cloud/App vẫn BLOCKED.
++
++## 7. Prompt 10 — Final Audit & Release Readiness (04/12/2026)
++
++- Build `esp32cam` và `esp32cam_hw_test`: SUCCESS, chỉ build, không upload. Native regression 112/112; Mock Server 27/27, Cloud Adapter 10/10, Sync 8/8, Remote 9/9. Tất cả lệnh exit 0; log mới tại `artifacts/build_logs/build_14_*.log` và `artifacts/test_logs/*prompt10.log`.
++- Traceability generator đọc 49 TC/15 FR; evidence generator đọc 49 TC Excel và 49 dòng trace. 49/49 TC nghiệm thu vẫn NOT RUN. Không dùng kết quả thành phần để ghi PASS cho nghiệm thu.
++- P09-DEF-01 tái hiện bằng Native fault injection; P09-DEF-02 xác nhận qua đường mã, chưa tái hiện runtime với clock/board. Cả hai vẫn OPEN; backlog sửa và retest ở `docs/testing/PROMPT11_FIX_BACKLOG.md`.
++- Không có cấu hình Cloud production: `configureCloud()` chưa có caller, thiếu endpoint/CA/token/device ID chính thức; local ID MAC-derived có thể không khớp ID Cloud. GPIO12 chưa được phép drive, thiếu board/SD/camera/NVS thật và Mobile App E2E.
++- Gate Prompt 10: báo cáo kiểm toán hoàn tất; **production release NOT READY**. Chỉ chuyển sang sửa lỗi Prompt 11 sau khi chốt các quyết định liên quan, rồi kiểm thử lại và nghiệm thu HW/Cloud/App với bằng chứng thật. Xem `docs/reports/PROMPT10_FINAL_AUDIT_REPORT.md`.
++
++## 8. Prompt 11 — Bug Fixing & Regression (05/12/2026)
++
++- P09-DEF-01: Pending ACK qua `.ack.tmp`/readback/rename, quarantine marker hỏng không phá hủy sau ACK Cloud mới; provider xung đột fail-closed. P09-DEF-02: deadline UTC + monotonic truyền qua control/capture queue, kiểm ngay trước còi/camera; expired/clock invalid không tạo side effect. Mã và retest chi tiết ở `docs/reports/PROMPT11_BUG_FIX_REPORT.md`.
++- Hai profile build SUCCESS, không upload. Full Native và Mock localhost đều PASS theo log P11; test cũ tái hiện lỗi được thay bằng assertion kết quả đã sửa, log Before Fix vẫn giữ. Hai defect **RESOLVED ở mức BUILD/NATIVE/MOCK**, chưa CLOSED/QC độc lập.
++- README, Architecture, API Contract được đồng bộ với code; `gen_traceability.py` lấy phụ lục P09/P10/P11 từ `docs/testing/TRACEABILITY_APPENDICES.md`, chạy lặp không mất/nhân đôi; Excel gốc giữ nguyên SHA-256 `8c41e154b902788993ce3ada8045f5ba2b8dcccdf310e0a682c99691eef21b96`.
++- Ledger 16 slot, O-007/D-018/D-019/P-030 và Cloud provisioning vẫn PROVISIONAL/OPEN; GPIO12 khóa. 49/49 TC nghiệm thu **NOT RUN**. Board, SD/NVS, camera, TLS/Cloud và App thật còn BLOCKED; production NOT READY.
++
++## 9. Prompt 13 — Software Handover Preparation (05/12/2026)
++
++- Có bộ 9 tài liệu tại `docs/handover/`, script hồi quy portable `scripts/handover/run_checks.ps1`, manifest SHA-256 trước/sau và báo cáo `docs/reports/PROMPT13_SOFTWARE_HANDOVER_PREPARATION.md`. Hướng dẫn dùng root chứa `platformio.ini`, không yêu cầu đường dẫn máy Developer.
++- `esp32cam_hw_test` thêm lệnh Serial `DIAG STATUS/SD/CAMERA/CAM_SD/BUZZER_TIMER/BUZZER`; camera và SD test chỉ theo lệnh rõ ràng, chạy trong worker, không cần Cloud. `DIAG BUZZER` vẫn khóa vì `BUZZER_LEVEL_VERIFIED=false`; không upload/chụp/còi thật trong Prompt 13. Production binary đã kiểm không chứa ba marker chẩn đoán.
++- Production build SUCCESS 54.888 B RAM / 1.133.577 B Flash / 1.140.160 B bin, không đổi baseline P12. HW profile SUCCESS 55.168 / 1.137.293 / 1.143.872 B. Native 122/122, Mock Server 27/27, Cloud Adapter 10/10, Sync 8/8, Remote 9/9, QC harness 19/19: tổng 195/195 ở mức host. Traceability generator exit 0. Log tại `artifacts/handover/prompt13/`.
++- Verifier Prompt 12.1 exit 1 chỉ do bảy hash source/config thay đổi hợp lệ; assertion giữ nguyên và có manifest P13 riêng. QC-DOC-01 còn OPEN một phần: D-001 đã ghi bị D-015 thay thế, `CLAUDE.md` vẫn giữ nguyên đường D: theo AGENTS. `Bug_Report(5).xlsx` TEMPLATE MISSING; 49 TC gốc **NOT RUN**.
++- Chưa có Cloud provisioning/caller `configureCloud()`, identity/CA/token/schema staging, HW/UPS/GPIO/camera/SD/NTP thật, App/FCM. Production release vẫn **NOT READY**. Gate Prompt 13 chờ người dùng xem, chưa chuyển Prompt 14.
++
++## 10. Prompt 14 — Final Software Packaging & Handover (05/12/2026)
++
++- Đã tạo gói `release/SnapDoor_IoT_Firmware_Handover/` và ZIP bàn giao phục vụ tích hợp. Source PlatformIO, hai binary, hướng dẫn HW/Cloud/App, QC, tài liệu, log, manifest và biên bản đi kèm. Không nạp board, không dùng Cloud thật, không commit/push.
++- Hồi quy từ source chính: production/HW profile build SUCCESS; Native 122/122, Mock Server 27/27, Cloud Adapter 10/10, Sync 8/8, Remote 9/9, QC độc lập 19/19; tổng 195/195 host. Bản sao staging cùng máy build hai profile, Native 122/122, Mock Server 27/27. Đây không phải kiểm thử trên Windows thứ hai hoặc trên board.
++- Workbook `docs/testing/qc/final/SnapDoor_IoT_Software_Test_Results.xlsx` có từng bài/log và Summary công thức, 195 PASS phần mềm. Excel nghiệm thu gốc giữ nguyên SHA-256, 49/49 NOT RUN. Bug Report Excel được điền từ mẫu trống `Bug_Report.xlsx` tìm thấy trong Downloads; mẫu đích danh `(5)` vẫn thiếu, xem addendum QC.
++- P09-DEF-01 và P09-DEF-02 vẫn RESOLVED ở mức BUILD/NATIVE/MOCK, QC-DOC-01 OPEN một phần; không CLOSED. GPIO12 vẫn khóa, Cloud contract DRAFT, `configureCloud()` chưa có caller production. Firmware bàn giao phục vụ tích hợp; Production Release NOT READY.
++- Manifest Prompt 14 và verifier riêng xác nhận file/hash, không có `secrets.h`/private key payload, workbook và ZIP giải nén. Verifier Prompt 12.1 vẫn FAIL vì snapshot lịch sử P13 khác; không sửa để ép PASS. Chi tiết tại `docs/reports/PROMPT14_FINAL_SOFTWARE_HANDOVER.md`.
++
++## 11. Prompt 15.1 — Live Camera V1.1 Design (05/12/2026)
++
++- **DESIGN ONLY:** 10 tài liệu V1.1 tại `docs/live_camera/` và báo cáo `docs/reports/PROMPT15_1_LIVE_CAMERA_DESIGN.md`. Đề xuất MJPEG qua HTTPS LAN, một client, điều phối camera event → remote → Live, capability ký và fail closed; mọi API/thông số chưa duyệt là DRAFT/PROVISIONAL.
++- ZIP bàn giao V1.0 giữ SHA-256 `11DDE5C273C149CFAC50A445360F7C26F1F56A4D0EEA97A7D1CB1B9257355B06`; release verifier exit 0. So sánh 123 file source/config/test/tham chiếu với snapshot V1.0: 0 khác biệt. Log riêng ở `artifacts/live_camera/prompt15_1/`.
++- 32 TC Live mới: Actual trống, 32/32 NOT RUN. 195/195 host V1.0 là kết quả lịch sử, 49/49 TC nghiệm thu V1.0 vẫn NOT RUN. Chưa build/chạy Live, chưa board/Cloud/App, không sửa firmware hay gói V1.0.
++- Gate Prompt 15.2: LIVE-O01–O06, L-01–L-05, cert/key/App pin, revocation, HTTPS control/stream concurrency, RAM/stack/TLS và event latency cần phê duyệt/đo trước khi bật production. Live giữ DISABLED cho tới khi đủ bằng chứng. Chi tiết trong báo cáo Prompt 15.1.
++
++## 12. Báo cáo bàn giao và hướng dẫn tích hợp V1.0 (05/12/2026)
++
++- Tạo Word và Markdown tại `release/handover_documents/V1.0/`, **ngoài ZIP V1.0**. Báo cáo 10 chương, 6 phụ lục, 75 trang A4 Word; mục lục/page fields đã cập nhật bằng Word. Có 10 bài HW, 28 mục Cloud/App, 49 TC gốc nguyên nội dung, sáu endpoint DRAFT và ba defect đúng trạng thái.
++- Nguồn lấy từ snapshot `release/SnapDoor_IoT_Firmware_Handover/`; release verifier exit 0 (manifest 576 data + 2 manifest, source 372, workbook 195/49, evidence/secret scan). ZIP giữ SHA-256 `11DDE5C273C149CFAC50A445360F7C26F1F56A4D0EEA97A7D1CB1B9257355B06`.
++- Không sửa firmware, source snapshot, binary, workbook hoặc kết quả kiểm thử lịch sử; không nạp board/Cloud thật. 195/195 chỉ là host baseline, 49/49 TC nghiệm thu NOT RUN. Production Release NOT READY; Live Camera V1.1 không nằm trong V1.0.
+diff --git a/docs/REQUIREMENTS_TRACEABILITY.md b/docs/REQUIREMENTS_TRACEABILITY.md
+index 8d59aac..75bfeaa 100644
+--- a/docs/REQUIREMENTS_TRACEABILITY.md
++++ b/docs/REQUIREMENTS_TRACEABILITY.md
+@@ -1,85 +1,96 @@
+ # REQUIREMENTS TRACEABILITY — SnapDoor IoT
+ 
+-Liên kết FR01–FR15 → module → TC-ID gốc (Excel) → bằng chứng → trạng thái. Mapping FR↔TC do agent lập từ nội dung Title/Expected (Excel không có cột FR) — **cần nhóm review**.
+-Trạng thái hợp lệ: NOT RUN, BUILD_VERIFIED, MOCK/NATIVE PASS, HW/SERVICE PASS, FAIL, BLOCKED. Tại PRE-00 chưa có module nghiệp vụ → mọi TC = NOT RUN.
+-
+-Phủ: 15/15 FR có TC; 49/49 TC có ít nhất một FR/NFR (kiểm tra tự động khi sinh file).
+-
+-## 1. FR → module → TC
+-
+-| FR | Yêu cầu | Module | TC-ID | Bằng chứng | Trạng thái |
+-|---|---|---|---|---|---|
+-| FR01 | Đọc cảm biến | DoorSensor | TC_SEN_001, TC_SEN_002 | — | NOT RUN |
+-| FR02 | Chống nhiễu | DoorSensor, EventManager | TC_SEN_002, TC_SEN_003, TC_SEN_004, TC_SEN_005, TC_SEN_006, TC_SEN_007 | — | NOT RUN |
+-| FR03 | Chụp ảnh | Camera | TC_CAM_001, TC_CAM_002, TC_CAM_003 | — | NOT RUN |
+-| FR04 | Điều khiển còi | Buzzer, EventManager | TC_ALM_001, TC_ALM_002, TC_ALM_003, TC_ALM_004, TC_ALM_005, TC_ALM_006 | — | NOT RUN |
+-| FR05 | Wi-Fi | WiFiManager | TC_NET_001, TC_NET_002, TC_NET_003, TC_NET_004 | — | NOT RUN |
+-| FR06 | Arm/Disarm | ConfigManager, Buzzer | TC_CFG_001, TC_ALM_002, TC_ALM_005 | — | NOT RUN |
+-| FR07 | Firebase | FirebaseService, SyncManager | TC_CLOUD_001, TC_CLOUD_003, TC_CLOUD_005, TC_CLOUD_006 | — | NOT RUN |
+-| FR08 | Supabase | SupabaseService, SyncManager | TC_CLOUD_002, TC_CLOUD_003, TC_CLOUD_004 | — | NOT RUN |
+-| FR09 | microSD | SDStorage, SyncManager | TC_SD_001, TC_SD_002, TC_SD_003, TC_SD_004, TC_NET_003, TC_CLOUD_004 | — | NOT RUN |
+-| FR10 | Đồng bộ lại | SyncManager, SDStorage | TC_SYNC_001, TC_SYNC_002, TC_SYNC_003, TC_NET_004 | — | NOT RUN |
+-| FR11 | Nhật ký | EventManager, TimeService, Logger | TC_EVT_001, TC_EVT_002, TC_EVT_003 | — | NOT RUN |
+-| FR12 | Test từ xa | CommandManager, Buzzer, Camera | TC_CMD_001, TC_CMD_002 | — | NOT RUN |
+-| FR13 | Cấu hình | ConfigManager | TC_CFG_002, TC_ALM_003, TC_ALM_004, TC_APP_002 | — | NOT RUN |
+-| FR14 | Heartbeat | WiFiManager, cloud services | TC_APP_001 | — | NOT RUN |
+-| FR15 | Khôi phục | ConfigManager, SDStorage, SyncManager | TC_CFG_003, TC_SYNC_004, TC_SD_004 | — | NOT RUN |
+-
+-## 2. TC → FR/NFR (49 test case, Title nguyên văn Excel)
+-
+-| TC-ID | Title | FR / NFR | Status Excel gốc | Trạng thái dự án | Bằng chứng |
+-|---|---|---|---|---|---|
+-| TC_ENV_001 | Build và nạp firmware | Môi trường build/nạp (NFR, TC_ENV) | NOT RUN | NOT RUN | — |
+-| TC_SEN_001 | Đọc trạng thái cửa ban đầu | FR01 | NOT RUN | NOT RUN | — |
+-| TC_SEN_002 | Phát hiện mở và đóng cửa | FR01, FR02 | NOT RUN | NOT RUN | — |
+-| TC_SEN_003 | Giữ cửa mở lâu | FR02 | NOT RUN | NOT RUN | — |
+-| TC_SEN_004 | Chống nhiễu ngắn | FR02 | NOT RUN | NOT RUN | — |
+-| TC_SEN_005 | Kiểm tra ngưỡng debounce | FR02 | NOT RUN | NOT RUN | — |
+-| TC_SEN_006 | Mở cửa nhiều lần liên tiếp | FR02 | NOT RUN | NOT RUN | — |
+-| TC_SEN_007 | Cạnh mở khi đang upload | FR02, NFR02 | NOT RUN | NOT RUN | — |
+-| TC_ALM_001 | Armed và bật còi | FR04 | NOT RUN | NOT RUN | — |
+-| TC_ALM_002 | Disarmed và mở cửa | FR04, FR06 | NOT RUN | NOT RUN | — |
+-| TC_ALM_003 | Armed nhưng tắt chức năng còi | FR04, FR13 | NOT RUN | NOT RUN | — |
+-| TC_ALM_004 | Còi tự tắt theo timer | FR04, FR13, NFR02 | NOT RUN | NOT RUN | — |
+-| TC_ALM_005 | Disarm khi đang hú | FR04, FR06 | NOT RUN | NOT RUN | — |
+-| TC_ALM_006 | Khởi động không hú còi ngoài ý muốn | FR04 | NOT RUN | NOT RUN | — |
+-| TC_CAM_001 | Chụp JPEG thành công | FR03 | NOT RUN | NOT RUN | — |
+-| TC_CAM_002 | Camera khởi tạo hoặc chụp lỗi | FR03 | NOT RUN | NOT RUN | — |
+-| TC_CAM_003 | Chụp nhiều ảnh và giải phóng buffer | FR03 | NOT RUN | NOT RUN | — |
+-| TC_SD_001 | SD 1-bit hoạt động cùng GPIO | FR09 | NOT RUN | NOT RUN | — |
+-| TC_SD_002 | Thẻ nhớ không có hoặc init thất bại | FR09 | NOT RUN | NOT RUN | — |
+-| TC_SD_003 | Thẻ nhớ đầy hoặc ghi thất bại | FR09 | NOT RUN | NOT RUN | — |
+-| TC_SD_004 | Phục hồi file Pending ghi dở | FR09, FR15 | NOT RUN | NOT RUN | — |
+-| TC_NET_001 | Kết nối Wi-Fi thành công | FR05 | NOT RUN | NOT RUN | — |
+-| TC_NET_002 | Wi-Fi sai mật khẩu hoặc không có AP | FR05, NFR02, NFR04 | NOT RUN | NOT RUN | — |
+-| TC_NET_003 | Mất Wi-Fi khi đang giám sát | FR05, FR09, NFR04 | NOT RUN | NOT RUN | — |
+-| TC_NET_004 | Tự kết nối lại Wi-Fi | FR05, FR10 | NOT RUN | NOT RUN | — |
+-| TC_CLOUD_001 | Firebase lưu ảnh và metadata thành công | FR07 | NOT RUN | NOT RUN | — |
+-| TC_CLOUD_002 | Firebase lỗi tạm thời, Supabase thành công | FR08 | NOT RUN | NOT RUN | — |
+-| TC_CLOUD_003 | Firebase upload ảnh OK nhưng metadata lỗi | FR07, FR08 | NOT RUN | NOT RUN | — |
+-| TC_CLOUD_004 | Cả Firebase và Supabase đều lỗi | FR08, FR09 | NOT RUN | NOT RUN | — |
+-| TC_CLOUD_005 | Xác thực bị từ chối | FR07, NFR06 | NOT RUN | NOT RUN | — |
+-| TC_CLOUD_006 | TLS không hợp lệ | FR07, NFR06 | NOT RUN | NOT RUN | — |
+-| TC_SYNC_001 | Đồng bộ Pending khi mạng trở lại | FR10 | NOT RUN | NOT RUN | — |
+-| TC_SYNC_002 | Mất ACK sau khi Cloud đã lưu | FR10 | NOT RUN | NOT RUN | — |
+-| TC_SYNC_003 | Backoff khi Cloud tiếp tục lỗi | FR10 | NOT RUN | NOT RUN | — |
+-| TC_SYNC_004 | Khôi phục hàng đợi sau reboot | FR15 | NOT RUN | NOT RUN | — |
+-| TC_EVT_001 | Event ID duy nhất sau reboot | FR11 | NOT RUN | NOT RUN | — |
+-| TC_EVT_002 | Đồng bộ NTP và thời gian sự kiện | FR11 | NOT RUN | NOT RUN | — |
+-| TC_EVT_003 | Chưa đồng bộ NTP sau khởi động | FR11 | NOT RUN | NOT RUN | — |
+-| TC_CFG_001 | Đổi Arm/Disarm từ xa | FR06 | NOT RUN | NOT RUN | — |
+-| TC_CFG_002 | Cấu hình không hợp lệ hoặc phiên bản cũ | FR13 | NOT RUN | NOT RUN | — |
+-| TC_CFG_003 | Khôi phục cấu hình khi offline sau reboot | FR15 | NOT RUN | NOT RUN | — |
+-| TC_CMD_001 | Lệnh test còi và test ảnh hợp lệ | FR12 | NOT RUN | NOT RUN | — |
+-| TC_CMD_002 | Lệnh trùng hoặc hết hạn | FR12 | NOT RUN | NOT RUN | — |
+-| TC_APP_001 | Heartbeat và trạng thái thiết bị | FR14 | NOT RUN | NOT RUN | — |
+-| TC_APP_002 | Push cảnh báo đúng cấu hình | FR13 | NOT RUN | NOT RUN | — |
+-| TC_PWR_001 | Ngắt adapter, UPS duy trì thiết bị | NFR07 nguồn/UPS | NOT RUN | NOT RUN | — |
+-| TC_PERF_001 | Đo độ trễ phát hiện và cảnh báo | NFR01, NFR08 độ trễ | NOT RUN | NOT RUN | — |
+-| TC_PERF_002 | Hàng đợi đầy khi nhiều sự kiện | NFR03 tài nguyên/queue | NOT RUN | NOT RUN | — |
+-| TC_SEC_001 | Bảo vệ bí mật và dữ liệu ảnh | NFR06, NFR09 bảo mật | NOT RUN | NOT RUN | — |
+-
+-## 3. Đối chiếu test case rút gọn trong docx 13.1 (TC01–TC20) → TC-ID Excel
++> Sinh bởi `python -I scripts/gen_traceability.py` (đã rà soát lại ở PRE-01). Mapping FR↔TC do agent lập theo nội dung Title/Steps/Expected — **cần nhóm review**. Không thay đổi ID/Expected/cấu trúc Excel.
++
++Trạng thái nghiệm thu: **49/49 NOT RUN.** Cột "Bằng chứng hiện có" chỉ là mức BUILD/NATIVE/MOCK cho logic và adapter, **không** phải PASS (D-009).
++
++## 1. Kết quả rà soát
++
++- FR có TC: **15/15**. FR chỉ có 1 TC (phủ mỏng): FR14.
++- TC liên kết ít nhất một FR/NFR: **49/49**. TC chỉ liên kết NFR (không có FR): TC_ENV_001, TC_PWR_001, TC_PERF_001, TC_PERF_002, TC_SEC_001.
++- TC có mâu thuẫn/điểm chưa chốt với tài liệu: 6 — xem cột Mâu thuẫn và `SOURCE_CONFLICTS.md`.
++- **Mọi TC đều cần board thật để nghiệm thu** (firmware chạy trên ESP32-CAM).
++- TC phụ thuộc Cloud/backend: 21; phụ thuộc App: 6.
++- TC kiểm thử sớm được phần logic bằng Native Test: 38; bằng Mock Integration: 15.
++- Mock Integration với firmware **trên board** cần mock lắng nghe trên LAN (hiện chỉ 127.0.0.1 — thay đổi phải có cờ opt-in rõ ràng); trước đó, kiểm thử lớp Cloud client bằng bản build native trên PC.
++- Thay đổi so với PRE-00: FR06 +TC_CFG_003 (không tự đổi Armed khi mất mạng); FR10 +TC_SYNC_004; FR11 +TC_CAM_002 (image_status=ERROR), +TC_SEN_006 (event_id riêng).
++- Test case bổ sung (không sửa Excel): `docs/testing/SUPPLEMENTARY_TESTS.md`.
++
++## 2. FR → module → TC
++
++| FR | Yêu cầu | Module | TC-ID | Số TC |
++|---|---|---|---|---|
++| FR01 | Đọc cảm biến | DoorSensor | TC_SEN_001, TC_SEN_002 | 2 |
++| FR02 | Chống nhiễu | DoorSensor, EventManager | TC_SEN_002, TC_SEN_003, TC_SEN_004, TC_SEN_005, TC_SEN_006, TC_SEN_007 | 6 |
++| FR03 | Chụp ảnh | Camera | TC_CAM_001, TC_CAM_002, TC_CAM_003 | 3 |
++| FR04 | Điều khiển còi | Buzzer, AlarmPolicy | TC_ALM_001, TC_ALM_002, TC_ALM_003, TC_ALM_004, TC_ALM_005, TC_ALM_006 | 6 |
++| FR05 | Wi-Fi | WiFiManager | TC_NET_001, TC_NET_002, TC_NET_003, TC_NET_004 | 4 |
++| FR06 | Arm/Disarm | ConfigManager, AlarmPolicy, Buzzer | TC_CFG_001, TC_CFG_003, TC_ALM_002, TC_ALM_005 | 4 |
++| FR07 | Firebase | FirebaseService, SyncManager | TC_CLOUD_001, TC_CLOUD_003, TC_CLOUD_005, TC_CLOUD_006 | 4 |
++| FR08 | Supabase | SupabaseService, SyncManager | TC_CLOUD_002, TC_CLOUD_003, TC_CLOUD_004 | 3 |
++| FR09 | microSD | SDStorage, SyncManager | TC_SD_001, TC_SD_002, TC_SD_003, TC_SD_004, TC_NET_003, TC_CLOUD_004 | 6 |
++| FR10 | Đồng bộ lại | SyncManager, SDStorage | TC_SYNC_001, TC_SYNC_002, TC_SYNC_003, TC_SYNC_004, TC_NET_004 | 5 |
++| FR11 | Nhật ký | EventManager, TimeService, Logger | TC_EVT_001, TC_EVT_002, TC_EVT_003, TC_CAM_002, TC_SEN_006 | 5 |
++| FR12 | Test từ xa | CommandManager, Buzzer, Camera | TC_CMD_001, TC_CMD_002 | 2 |
++| FR13 | Cấu hình | ConfigManager | TC_CFG_001, TC_CFG_002, TC_ALM_003, TC_ALM_004, TC_APP_002 | 5 |
++| FR14 | Heartbeat | Heartbeat (Network), backend | TC_APP_001 | 1 |
++| FR15 | Khôi phục | ConfigManager, SDStorage, SyncManager | TC_CFG_003, TC_SYNC_004, TC_SD_004 | 3 |
++
++## 3. TC → yêu cầu, phụ thuộc, khả năng kiểm thử
++
++| TC-ID | Title (Excel) | FR / NFR | Cloud | App | Native (logic) | Mock | Mâu thuẫn | Bằng chứng hiện có | Status Excel |
++|---|---|---|---|---|---|---|---|---|---|
++| TC_ENV_001 | Build và nạp firmware | Môi trường build/nạp |  |  |  |  |  | BUILD: build_06_prompt02.log (chưa nạp) | NOT RUN |
++| TC_SEN_001 | Đọc trạng thái cửa ban đầu | FR01 |  |  | trạng thái đầu, không giả cạnh |  |  | NATIVE: native_prompt02.log (chưa HW) | NOT RUN |
++| TC_SEN_002 | Phát hiện mở và đóng cửa | FR01, FR02 |  |  | FSM 1 cạnh mở và 1 cạnh đóng |  |  | NATIVE: native_prompt02.log (chưa event_id/HW) | NOT RUN |
++| TC_SEN_003 | Giữ cửa mở lâu | FR02 |  |  | giữ mở không lặp |  |  | NATIVE: native_prompt02.log (chưa camera/log HW) | NOT RUN |
++| TC_SEN_004 | Chống nhiễu ngắn | FR02 |  |  | lọc xung < debounce |  |  | NATIVE: native_prompt02.log (chưa mô phỏng GPIO HW) | NOT RUN |
++| TC_SEN_005 | Kiểm tra ngưỡng debounce | FR02 |  |  | biên 49/50 ms (logic) |  | D22 (độ phân giải) | NATIVE: native_prompt02.log (chưa đo 51 ms trên HW) | NOT RUN |
++| TC_SEN_006 | Mở cửa nhiều lần liên tiếp | FR02, FR11 |  |  | tái kích hoạt sau CLOSED; ID riêng (logic) |  |  | NATIVE: native_prompt04.log (FSM/reopen/ID riêng; chưa HW) | NOT RUN |
++| TC_SEN_007 | Cạnh mở khi đang upload | FR02, NFR02 |  |  | queue không chặn, consumer chưa sẵn sàng (logic) |  |  | NATIVE: native_prompt07.log (queue/handoff fail-closed; chưa FreeRTOS/HW) | NOT RUN |
++| TC_ALM_001 | Armed và bật còi | FR04 |  |  | AlarmPolicy Armed |  |  | NATIVE: test_native_policy | NOT RUN |
++| TC_ALM_002 | Disarmed và mở cửa | FR04, FR06 |  |  | AlarmPolicy Disarmed |  | D15 (Disarmed chưa chốt) | NATIVE: test_native_policy (P-004 PROVISIONAL) | NOT RUN |
++| TC_ALM_003 | Armed nhưng tắt chức năng còi | FR04, FR13 |  |  | AlarmPolicy buzzer off |  |  | NATIVE: test_native_policy | NOT RUN |
++| TC_ALM_004 | Còi tự tắt theo timer | FR04, FR13, NFR02 |  |  | timer không chặn, rollover |  | D21 (dung sai) | NATIVE: native_prompt02.log (chưa đo còi HW) | NOT RUN |
++| TC_ALM_005 | Disarm khi đang hú | FR04, FR06 | x | x | Disarm → stop |  |  | NATIVE: test_native_policy (quy tắc stop) | NOT RUN |
++| TC_ALM_006 | Khởi động không hú còi ngoài ý muốn | FR04 |  |  | timer mặc định inactive; GPIO12 chưa drive |  |  | BUILD/NATIVE: build_06_prompt02.log, native_prompt02.log (chưa kiểm boot HW) | NOT RUN |
++| TC_CAM_001 | Chụp JPEG thành công | FR03 |  |  | kiểm tra marker JPEG (chưa chụp thật) |  |  | NATIVE: native_prompt03.log (chưa JPEG thật/HW) | NOT RUN |
++| TC_CAM_002 | Camera khởi tạo hoặc chụp lỗi | FR03, FR11 |  |  | frame null/JPEG lỗi ở lớp validation (chưa driver HW) |  |  | NATIVE: native_prompt03.log (chưa lỗi driver/còi HW) | NOT RUN |
++| TC_CAM_003 | Chụp nhiều ảnh và giải phóng buffer | FR03 |  |  | quyền sở hữu buffer, move/release một lần (chưa 50 ảnh HW) |  |  | NATIVE: native_prompt03.log (chưa 50 ảnh/heap HW) | NOT RUN |
++| TC_SD_001 | SD 1-bit hoạt động cùng GPIO | FR09 |  |  | đọc/ghi JPEG+JSON qua fake FS (chưa GPIO/SD HW) |  |  | NATIVE: native_prompt03.log (fake FS; chưa GPIO/SD HW) | NOT RUN |
++| TC_SD_002 | Thẻ nhớ không có hoặc init thất bại | FR09 |  |  | fake FS unavailable (chưa tháo thẻ HW) |  |  | NATIVE: native_prompt03.log (fake unavailable; chưa SD HW) | NOT RUN |
++| TC_SD_003 | Thẻ nhớ đầy hoặc ghi thất bại | FR09 |  |  | thẻ đầy/ghi dở, không tạo .ready (fake FS) |  |  | NATIVE: native_prompt07.log (fake full/partial, Pending; chưa SD HW) | NOT RUN |
++| TC_SD_004 | Phục hồi file Pending ghi dở | FR09, FR15 |  |  | file chưa hoàn tất bị loại khỏi Pending hợp lệ (fake FS) |  |  | NATIVE: native_prompt07.log (fake reboot/ack/block marker; chưa SD HW) | NOT RUN |
++| TC_NET_001 | Kết nối Wi-Fi thành công | FR05 | x |  | state connected khi có IP (fake) |  |  | NATIVE: native_prompt05.log (có IP fake; chưa AP/Cloud thật) | NOT RUN |
++| TC_NET_002 | Wi-Fi sai mật khẩu hoặc không có AP | FR05, NFR02, NFR04 |  |  | timeout/backoff khi không có IP (fake) |  |  | NATIVE: native_prompt05.log (timeout/backoff/jitter; chưa AP/SD thật) | NOT RUN |
++| TC_NET_003 | Mất Wi-Fi khi đang giám sát | FR05, FR09, NFR04 |  |  | mất IP không chặn local loop (logic) |  |  | NATIVE/MOCK: offline→Pending; chưa AP/SD HW | NOT RUN |
++| TC_NET_004 | Tự kết nối lại Wi-Fi | FR05, FR10 | x |  | reconnect và retry (fake) | S24 |  | NATIVE/MOCK: retry/replay sau lỗi tạm; chưa reconnect HW/Cloud | NOT RUN |
++| TC_CLOUD_001 | Firebase lưu ảnh và metadata thành công | FR07 | x |  |  | S01 | D19 (Durable Outbox) | NATIVE/MOCK: Firebase ingress mock; chưa Cloud thật | NOT RUN |
++| TC_CLOUD_002 | Firebase lỗi tạm thời, Supabase thành công | FR08 | x |  |  | S02, S11–S14 |  | NATIVE/MOCK: Firebase 503→Supabase; chưa Cloud thật | NOT RUN |
++| TC_CLOUD_003 | Firebase upload ảnh OK nhưng metadata lỗi | FR07, FR08 | x |  | phân loại ACK chưa đủ | S16 |  | NATIVE/MOCK: partial image/metadata, hai provider có cùng ID; chưa Cloud thật | NOT RUN |
++| TC_CLOUD_004 | Cả Firebase và Supabase đều lỗi | FR08, FR09 | x |  |  | S03 |  | NATIVE/MOCK: hai Cloud 503→Pending fake FS; chưa SD/Cloud thật | NOT RUN |
++| TC_CLOUD_005 | Xác thực bị từ chối | FR07, NFR06 | x |  |  | S05, S06, S22 |  | NATIVE/MOCK: 401/403/429; chưa token thật | NOT RUN |
++| TC_CLOUD_006 | TLS không hợp lệ | FR07, NFR06 | x |  | TLS guard/fake wire, chưa ESP32 TLS | S23 |  | NATIVE/MOCK: guard CA/time + mock TLS S23; chưa TLS ESP32 | NOT RUN |
++| TC_SYNC_001 | Đồng bộ Pending khi mạng trở lại | FR10 | x |  |  | S24 |  | NATIVE/MOCK: Pending replay sau lỗi tạm; chưa Cloud/SD thật | NOT RUN |
++| TC_SYNC_002 | Mất ACK sau khi Cloud đã lưu | FR10 | x |  |  | S17, S18 |  | NATIVE/MOCK: lost ACK/retry cùng event_id, local ack marker; chưa Cloud thật | NOT RUN |
++| TC_SYNC_003 | Backoff khi Cloud tiếp tục lỗi | FR10 | x |  | chuỗi backoff | S10, S12 |  | NATIVE: backoff/jitter/Retry-After/rollover; chưa thời gian board | NOT RUN |
++| TC_SYNC_004 | Khôi phục hàng đợi sau reboot | FR10, FR15 | x |  | khôi phục hàng đợi (fake FS) |  |  | NATIVE: failover→Pending, NoConsumer gate; chưa power-loss HW | NOT RUN |
++| TC_EVT_001 | Event ID duy nhất sau reboot | FR11 |  |  | ID duy nhất qua reboot |  |  | NATIVE: native_prompt04.log (epoch fake NVS; chưa reset board/ảnh thật) | NOT RUN |
++| TC_EVT_002 | Đồng bộ NTP và thời gian sự kiện | FR11 |  | x |  |  |  | — | NOT RUN |
++| TC_EVT_003 | Chưa đồng bộ NTP sau khởi động | FR11 |  |  | timestamp null/time_valid/NTP fake |  |  | NATIVE: native_prompt05.log (fake NTP/rollback, timestamp event; chưa NTP/HW) | NOT RUN |
++| TC_CFG_001 | Đổi Arm/Disarm từ xa | FR06, FR13 | x | x | áp dụng JSON/version cục bộ | config + heartbeat |  | NATIVE/MOCK: native_prompt08.log, remote_mock_prompt08.log (chưa Cloud/App) | NOT RUN |
++| TC_CFG_002 | Cấu hình không hợp lệ hoặc phiên bản cũ | FR13 | x |  | validate schema/range/version/conflict | S21 |  | NATIVE/MOCK: version/schema/range/conflict + S21; chưa Cloud thật | NOT RUN |
++| TC_CFG_003 | Khôi phục cấu hình khi offline sau reboot | FR06, FR15 |  |  | last-known-good và lỗi dữ liệu (fake NVS) |  |  | NATIVE: last-known-good, reboot fake NVS; chưa NVS HW | NOT RUN |
++| TC_CMD_001 | Lệnh test còi và test ảnh hợp lệ | FR12 | x |  | parse/ledger/ACK lệnh test (chưa GPIO/camera HW) | commands + ack |  | NATIVE/MOCK: parse/expiry/ledger/ACK; GPIO12 khóa, chưa camera/Cloud thật | NOT RUN |
++| TC_CMD_002 | Lệnh trùng hoặc hết hạn | FR12 | x |  | chống trùng/hết hạn lệnh | S19, S20 |  | NATIVE/MOCK: duplicate/lost ACK/reboot in-progress; chưa NVS/Cloud thật | NOT RUN |
++| TC_APP_001 | Heartbeat và trạng thái thiết bị | FR14 | x | x | payload heartbeat (chưa App) | heartbeat | D20 (ngưỡng offline) | NATIVE/MOCK: heartbeat applied snapshot và received_at; chưa App/Cloud thật | NOT RUN |
++| TC_APP_002 | Push cảnh báo đúng cấu hình | FR13 | x | x | notify theo cấu hình |  |  | NATIVE: notify theo cấu hình | NOT RUN |
++| TC_PWR_001 | Ngắt adapter, UPS duy trì thiết bị | NFR07 nguồn/UPS |  |  |  |  | D10 (pin) | — | NOT RUN |
++| TC_PERF_001 | Đo độ trễ phát hiện và cảnh báo | NFR01, NFR08 độ trễ | x | x |  |  |  | — | NOT RUN |
++| TC_PERF_002 | Hàng đợi đầy khi nhiều sự kiện | NFR03 tài nguyên/queue |  |  | queue đầy |  |  | NATIVE: queue/handoff/replay batch1; chưa tải FreeRTOS/HW/SD | NOT RUN |
++| TC_SEC_001 | Bảo vệ bí mật và dữ liệu ảnh | NFR06, NFR09 bảo mật | x |  |  |  |  | BUILD/NATIVE: không secret trong firmware, CA/time guard; chưa kiểm bucket/board | NOT RUN |
++
++## 4. Đối chiếu docx 13.1 (TC01–TC20) → TC-ID Excel
+ 
+ | docx | TC-ID Excel |
+ |---|---|
+@@ -104,4 +115,22 @@ Phủ: 15/15 FR có TC; 49/49 TC có ít nhất một FR/NFR (kiểm tra tự đ
+ | TC19 | TC_CAM_002 |
+ | TC20 | TC_SEN_006, TC_PERF_002 |
+ 
+-Ghi chú: TC_ENV_001 chỉ được coi là đạt phần build khi có log build thật; phần nạp/chạy board cần thiết bị (hiện chưa có cổng COM).
++## 5. Đối chiếu thực thi Prompt 09
++
++- `python -I scripts/gen_traceability.py`: 49 TC, 15 FR; FR14 chỉ 1 TC; 5 TC chỉ NFR. Bản 49 hàng đọc trực tiếp Excel và ghi Precondition/Expected nguyên văn: `docs/testing/PROMPT09_49_TC_EVIDENCE.md`.
++- Mức thành phần đã chạy: BUILD production/HW profile; NATIVE 112/112; Mock Server 27/27; Adapter 10/10; Sync 8/8; Remote 9/9. 49 TC nghiệm thu vẫn NOT RUN vì thiếu board, staging Cloud/App và quyết định còn OPEN/PROVISIONAL.
++- FR10/FR15: fault injection xác nhận P09-DEF-01 (marker ACK dở); FR12: static review xác nhận P09-DEF-02 (lệnh quá hạn khi chờ queue). Đây không phải kết quả FAIL của Steps Excel trên HW.
++- NFR01/NFR08 chưa đo t0–t4; NFR03 chưa đo heap/PSRAM/stack/queue trên board; NFR06/NFR09 chưa kiểm chứng TLS/token/bucket/ảnh thật. Xem checklist `docs/testing/PROMPT09_HW_E2E_CHECKLIST.md`.
++
++## 6. Đối chiếu Prompt 10 — Final Audit
++
++- Generator được chạy lại: 49 TC, 15 FR; evidence generator xác nhận 49 dòng trace và hash Excel gốc, log `artifacts/test_logs/traceability_prompt10.log`, `artifacts/test_logs/evidence_prompt10.log`. Sau generator, phụ lục đối chiếu P09/P10 được ghi lại vì generator tạo lại toàn bộ tài liệu này.
++- Regression mới: build hai profile SUCCESS, Native 112/112, Mock Server 27/27, Adapter 10/10, Sync 8/8, Remote 9/9. Bằng chứng chỉ ở mức BUILD/NATIVE/MOCK. 49/49 TC nghiệm thu giữ **NOT RUN**, không suy ra PASS/FAIL từ Mock hoặc test thành phần.
++- FR10/FR15 liên quan P09-DEF-01: Native fault injection tái hiện trạng thái ACK cục bộ bị kẹt; FR12 liên quan P09-DEF-02: đường mã thiếu kiểm expiry trước side effect. Cả hai defect OPEN, chưa có kiểm thử HW/Cloud/App chứng minh hành vi thực tế.
++- FR14 chỉ có TC_APP_001; NFR01/NFR08 chưa đo t0–t4, NFR03 chưa profiling trên board, NFR06/NFR09 chưa kiểm TLS/token/bucket/App thật. Chưa đủ điều kiện release production; xem `docs/reports/PROMPT10_FINAL_AUDIT_REPORT.md`.
++
++## 7. Đối chiếu Prompt 11 — Bug Fixing
++
++- FR10/FR15, TC_SYNC_001/002/004 và TC_SD_004: P09-DEF-01 được sửa ở mức code/Native bằng marker `.ack.tmp`, readback, quarantine marker hỏng sau ACK Cloud mới hợp lệ; không xóa `.ready`/JPEG/JSON. Xem `docs/reports/PROMPT11_BUG_FIX_REPORT.md` cho log thực tế. Mất điện trên SD thật chưa kiểm chứng.
++- FR12, TC_CMD_001/002: P09-DEF-02 được sửa ở mức code/Native bằng deadline UTC và monotonic qua control/capture queue, kiểm lại trước side effect; Cloud/board/App thật còn BLOCKED. O-007 và D-019 vẫn PROVISIONAL/OPEN.
++- Các bằng chứng Prompt 09/10 ở trên là lịch sử, không đổi thành kết quả nghiệm thu. 49/49 TC Excel vẫn NOT RUN; không có PASS/FAIL nghiệm thu từ Build/Native/Mock.
+diff --git a/docs/RISK_REGISTER.md b/docs/RISK_REGISTER.md
+index 3c8cf0d..47ac03a 100644
+--- a/docs/RISK_REGISTER.md
++++ b/docs/RISK_REGISTER.md
+@@ -1,6 +1,6 @@
+ # RISK REGISTER — SnapDoor IoT
+ 
+-Mức: H (cao), M (trung bình), L (thấp). Trạng thái ban đầu: OPEN. Không tự sửa sơ đồ đấu nối; các mục "Cần xác nhận" thuộc nhóm phần cứng hoặc nhóm Cloud & App.
++Mức: H (cao), M (trung bình), L (thấp). Mọi rủi ro đều OPEN — **là rủi ro, không phải lỗi đã xác nhận** (PRE-01 mục 3). Kiểm chứng phần cứng: `docs/HARDWARE_VERIFICATION_CHECKLIST.md`. Không tự sửa sơ đồ đấu nối; các mục "Cần xác nhận" thuộc nhóm phần cứng hoặc nhóm Cloud & App.
+ 
+ ## 1. Phần cứng
+ 
+@@ -8,13 +8,13 @@ Mức: H (cao), M (trung bình), L (thấp). Trạng thái ban đầu: OPEN. Kh
+ |---|---|---|---|---|---|---|
+ | R-01 | GPIO12 là chân strapping (MTDI, chọn điện áp flash). Nếu I/O module còi kéo GPIO12 lên HIGH lúc reset, board có thể không khởi động hoặc boot-loop | H | docx 3.3; datasheet ESP32 | Đo mức GPIO12 khi reset với module còi đã nối; xác nhận điện trở kéo trên module. Phương án eFuse cố định điện áp flash là **không đảo ngược** — chỉ nhóm phần cứng quyết định, firmware không tự làm | HW | TC_ALM_006, TC_ENV_001 |
+ | R-02 | Còi có thể hú khi boot nếu active level của module ngược với mức floating/pull của GPIO12 trước khi firmware cấu hình chân | H | docx 7.2 | Xác nhận active level (HIGH/LOW) của module 3 chân; firmware chỉ điều khiển được sau khi chạy | HW | TC_ALM_006 |
+-| R-03 | GPIO13 nối vật lý tới SD D3 trên board. Cửa đóng kéo GPIO13 xuống GND. Thẻ SD có thể vào chế độ SPI nếu D3 ở mức LOW khi nhận lệnh khởi tạo → SD_MMC 1-bit init thất bại hoặc chập chờn theo trạng thái cửa | H | docx 3.3; hành vi chuẩn thẻ SD (DAT3/CS) | Thử SD init cả khi cửa đóng và mở; thử camera + SD + MC-38 + còi cùng lúc | HW + SW | TC_SD_001, TC_SEN_001 |
+-| R-04 | GPIO12/13 xung đột SD_MMC 4-bit — bắt buộc 1-bit | M | docx 3.2–3.3 | Firmware dùng `SD_MMC.begin("/sdcard", true)`; không dùng 4-bit | SW | TC_SD_001 |
++| R-03 | GPIO13 nối vật lý tới SD D3 trên board (theo sơ đồ chuẩn AI-Thinker — **chưa xác minh board thật**, HW-05/HW-06). Cửa đóng kéo GPIO13 xuống GND. Thẻ SD có thể vào chế độ SPI nếu D3 ở mức LOW khi nhận lệnh khởi tạo → SD_MMC 1-bit init thất bại hoặc chập chờn theo trạng thái cửa | H | docx 3.3; hành vi chuẩn thẻ SD (DAT3/CS) | Thử SD init cả khi cửa đóng và mở; thử camera + SD + MC-38 + còi cùng lúc | HW + SW | TC_SD_001, TC_SEN_001 |
++| R-04 | GPIO12/13 xung đột SD_MMC 4-bit — bắt buộc 1-bit | M | docx 3.2–3.3 | Module dùng `SD_MMC.begin("/sdcard", true, false)` (1-bit, không auto format); chưa gọi trên board | SW | TC_SD_001 |
+ | R-05 | Buzzer 5V: tín hiệu điều khiển 3,3V có thể không đủ kích; không được cấp 5V vào GPIO hay cấp nguồn còi từ GPIO | H | docx 3.2–3.3, VAI TRÒ 7 | Xác nhận module có transistor/driver, ngưỡng I/O tương thích 3,3V | HW | TC_ALM_001 |
+ | R-06 | Đưa 5V trực tiếp vào GPIO hoặc chân 3.3V làm hỏng ESP32 | H | docx 3.2; Pics/3.jpg | Kiểm tra dây trước khi cấp nguồn | HW | — |
+ | R-07 | Nguồn không ổn định → Brownout reset (dòng đỉnh >300 mA khi Wi-Fi phát) | H | slide 8; docx 3.3 | Adapter ≥2A, dây ngắn, tụ lọc theo nhóm HW; **không** tắt brownout detector | HW | TC_ENV_001, TC_PWR_001 |
+ | R-08 | Camera + Wi-Fi cùng lúc làm tăng dòng tiêu thụ, sụt áp khi chụp/upload | M | VAI TRÒ 7 | Đo dòng/áp khi chụp + upload | HW | TC_CAM_003, TC_PERF_001 |
+-| R-09 | Thiếu/lỗi PSRAM → không cấp được frame buffer JPEG kích thước lớn | M | docx 8.1 | Kiểm tra `psramFound()` trên board; fallback độ phân giải/1 buffer | SW | TC_CAM_001, TC_CAM_003 |
++| R-09 | Thiếu/lỗi PSRAM → không cấp được frame buffer JPEG kích thước lớn | M | docx 8.1 | Module kiểm tra `psramFound()` và dung lượng, fallback QVGA/DRAM/1 buffer (P-019); vẫn phải thử trên board | SW | TC_CAM_001, TC_CAM_003 |
+ | R-10 | Thẻ nhớ không tương thích, sai định dạng (cần FAT32), hỏng hoặc đầy | M | docx 11.2 | Dùng thẻ 8–16 GB FAT32; firmware không tự format | HW + SW | TC_SD_002, TC_SD_003 |
+ | R-11 | Lỗi COM / driver USB-UART / cáp không truyền dữ liệu / BOOT-RESET sai trên đế ESP32-CAM-MB. Hiện tại **không phát hiện cổng COM nào** trên máy | M | docx 4.3; env_check.log | Cắm board, kiểm tra Device Manager, cài driver CH340 nếu cần (cần quyền Admin) | Người dùng | TC_ENV_001 |
+ | R-12 | GPIO0/GPIO2 strapping: camera XCLK (0) và SD D0 (2) ảnh hưởng chế độ nạp | M | Pinout AI-Thinker | Nạp qua đế MB; tháo thẻ SD nếu nạp lỗi | HW | TC_ENV_001 |
+@@ -27,7 +27,7 @@ Mức: H (cao), M (trung bình), L (thấp). Trạng thái ban đầu: OPEN. Kh
+ 
+ | ID | Rủi ro | Mức | Hành động | TC |
+ |---|---|---|---|---|
+-| R-20 | Event đang ở RAM bị mất nếu reset giữa chừng khi chưa lưu bền (cloud-first, chưa bật durable outbox) | M | Ghi rõ giới hạn; O-003 chờ duyệt | TC_SYNC_004 |
++| R-20 | **Cửa sổ mất dữ liệu (cloud-first, Durable Outbox TẮT):** từ lúc chụp ảnh tới khi (a) Cloud ACK đủ ảnh+metadata hoặc (b) Pending ghi xong `.ready`, ảnh chỉ nằm trong RAM. Mất điện/reset/watchdog trong cửa sổ này → mất ảnh và event. Độ dài cửa sổ ≈ thời gian chụp + thời gian thử Firebase (tối đa HTTP_CONNECT 5 s + RESPONSE 10 s cho mỗi request) + thử Supabase (tương tự) + ghi SD; trường hợp xấu có thể > 30 s. UPS giảm nhưng không loại bỏ rủi ro (brownout, crash). | M | Đo cửa sổ thực tế (TC_PERF_001 t0–t3); giao diện lưu trữ chừa chỗ Durable Outbox (O-003); quyết định bật/tắt sau khi nhóm duyệt | TC_SYNC_004, TC_PERF_001 |
+ | R-21 | Mất ACK sau khi Cloud đã lưu → retry/fallback có thể lưu ở cả hai Cloud | M | Cùng `event_id`, upsert; App hợp nhất theo ID | TC_SYNC_002, TC_CLOUD_003 |
+ | R-22 | Chưa có endpoint/token/CA thật → không thể test Cloud thật | H | Kiểm thử bằng mock riêng; Cloud thật = BLOCKED | TC_CLOUD_*, TC_APP_* |
+ | R-23 | TLS cần đồng hồ hợp lệ; NTP chưa đồng bộ có thể làm xác minh chứng chỉ thất bại | M | Giữ event, lưu SD, thử lại; không bỏ TLS | TC_CLOUD_006, TC_EVT_003 |
+@@ -35,3 +35,50 @@ Mức: H (cao), M (trung bình), L (thấp). Trạng thái ban đầu: OPEN. Kh
+ | R-25 | Chi phí/hạn mức Firebase Storage chưa kiểm tra | M | Nhóm Cloud kiểm tra gói dịch vụ | TC_CLOUD_001 |
+ | R-26 | FCM phụ thuộc Firebase; khi Firebase gián đoạn có thể không có push | M | Ghi giới hạn; không cam kết tốc độ thông báo | TC_APP_002 |
+ | R-27 | Chế độ chụp khi Disarmed liên quan quyền riêng tư; chưa chốt | M | P-004 chờ nhóm chốt | TC_ALM_002 |
++| R-28 | Cùng `event_id` có thể tồn tại ở **cả Firebase và Supabase** (mất ACK Firebase rồi fallback). Không thể đảm bảo exactly-once giữa hai hệ thống độc lập | M | Giữ cùng `event_id`; App hợp nhất theo ID; backend đối soát (O-006); không tuyên bố exactly-once | TC_SYNC_002, TC_CLOUD_003 |
++| R-29 | Kết quả trên Mock Cloud bị hiểu nhầm là đã tích hợp Cloud thật | M | Mock gắn nhãn MOCK ONLY; D-009 (mức bằng chứng MOCK ≠ PASS); README mock nêu giới hạn | TC_CLOUD_*, TC_SYNC_*, TC_APP_* |
++| R-30 | Chế độ mock (không TLS/token giả) lọt vào firmware production | H | `#error` trong `config.h` nếu `SNAPDOOR_ALLOW_INSECURE_MOCK` không kèm `SNAPDOOR_TEST_PROFILE` (D-014); token mock tiền tố `MOCK-ONLY-` | TC_SEC_001, TC_CLOUD_006 |
++| R-31 | Poll config 5 s / command 3 s (P-011) tăng lưu lượng, pin UPS và chi phí Cloud | M | Nhóm Cloud đánh giá; có thể giãn chu kỳ | TC_APP_001, TC_CMD_001 |
++| R-32 | `DISARMED_CAPTURE_ENABLED = true` (P-004) chưa được chấp thuận — chụp ảnh khi Disarmed liên quan quyền riêng tư | M | Chưa nối camera thật; chỉ bật sau khi nhóm chấp thuận; đổi được bằng cấu hình (AlarmPolicy) | TC_ALM_002 |
++| R-33 | File `.tmp` hoặc cặp JPEG/JSON chưa đủ sau mất điện vẫn chiếm chỗ; nếu xóa tự động có thể làm mất chứng cứ/Pending | M | `SDStorage::recover()` chỉ phân loại, không xóa/ghi đè; cần quy trình xử lý và test mất điện thật trước khi chốt cleanup | TC_SD_003, TC_SD_004 |
++| R-34 | Số RAM/Flash build mốc 03 chưa đại diện cho pipeline Camera/SD tích hợp vì linker có thể loại bỏ hàm chưa được `main.cpp` gọi | L | Đã đo lại build Prompt 04: 27.844 B RAM / 469.213 B Flash; runtime vẫn chưa đo trên board | TC_CAM_003, TC_PERF_002 |
++| R-35 | Prompt 07 có consumer nhưng chưa có provisioning Cloud nên `readyFor()` từ chối capture; event trong queue vẫn có thể bị từ chối/mất. Ngay cả sau provisioning, queue đầy hoặc mất điện trước Cloud ACK/SD `.ready` vẫn làm mất dữ liệu (O-003). | H | Ghi `NoConsumer`, queue/rejected counters; giữ còi tại chỗ; cấp provisioning tin cậy và đo cửa sổ mất dữ liệu; không tự bật Durable Outbox | TC_SEN_007, TC_PERF_002, TC_EVT_002 |
++| R-36 | Event ID phụ thuộc epoch NVS được commit lúc boot. Xóa/hỏng NVS, restore flash cũ hoặc clone device ID có thể trùng ID; NVS unavailable từ chối event. | M | Không tạo ID khi advance lỗi; kiểm thử reset/power loss, phân quyền provisioning và chống clone trên board/backend | TC_EVT_001 |
++| R-37 | FreeRTOS queue/task và camera/SD worker mới có bằng chứng build/native; stack high-water, heap/PSRAM, GPIO đồng thời và scheduling chưa được đo trên board. | H | Test board với tải, slow consumer, reset, thẻ lỗi; theo dõi high-water/heap; P-021 vẫn PROVISIONAL | TC_PERF_002, TC_CAM_003, TC_SD_001 |
++| R-38 | DNS, TCP, TLS handshake và socket write có thể chặn lâu hơn tổng budget 20 s do giới hạn Arduino WiFiClientSecure; Prompt 06 đã giữ đường `HttpsTransport::request` trong firmware nhưng chưa chạy TLS trên ESP32. | H | Chỉ gọi từ network worker; timeout connect/handshake/socket/read và tổng budget ở lớp parser; đo thực trên board với DNS/TLS stall | TC_NET_002, TC_CLOUD_006, TC_PERF_002 |
++| R-39 | Thiếu credentials/endpoint/token/CA chính thức; hostname mismatch và chuỗi chứng chỉ có thể cùng được thư viện báo `InvalidCertificate`; không chứng minh phân loại chi tiết trên board. | M | Không có secrets.h thì Wi-Fi unconfigured; từ chối HTTPS nếu CA/time chưa hợp lệ; không redirect; cần CA/host từ nhóm Cloud & App, kiểm thử chứng chỉ thật | TC_CLOUD_006, TC_SEC_001 |
++| R-40 | NTP và RTC hệ thống có thể nhảy giờ; holdover/độ lệch 120 s là P-023 chưa đo. Sự kiện trước NTP không được gán giờ upload. | M | Anchor uptime + UTC sau sync, phát hiện rollback/drift, giữ event cũ; đo mất mạng/đồng bộ lại trên board | TC_EVT_003 |
++| R-41 | Schema/ACK/đường dẫn object/metadata-only hiện chỉ là API draft và Mock Cloud; backend thật có thể khác, hoặc ACK 2xx không chứng minh lưu bền. | H | Nhóm Cloud/App xác nhận contract, token/CA, mẫu request/response và ràng buộc upsert; test Cloud thật có quyền trước nghiệm thu | TC_CLOUD_001–006 |
++| R-42 | Handoff đồng bộ/lease đã có trong firmware nhưng chưa chạy board. Capture Worker có thể chờ network task khi DNS/TLS/socket bị chặn lâu; queue 8 có thể đầy dù sensor/alarm vẫn chạy. Không có caller timeout hủy request an toàn. | H | Đo thời gian chờ, queue high-water, stack/heap và watchdog trên board; cấu hình timeout thực tế/chiến lược hủy chỉ sau khi xác minh thư viện | TC_EVT_002, TC_SYNC_004, TC_PERF_002 |
++| R-43 | `event_id` hiện dùng ID cục bộ MAC-derived, không phải `device_id` Cloud đã provision. Adapter từ chối ID không khớp tiền tố; nếu tự ghép ID mới có thể phá idempotency. | H | Nhóm Cloud/App cấp định danh/provisioning và xác nhận cách ánh xạ ID trước khi bật consumer; không tự lấy MAC làm ID chính thức | TC_EVT_001, TC_CLOUD_001 |
++| R-44 | Marker `.ack` có đường phục hồi không phá hủy ở mức Native P11 sau ACK Cloud mới, nhưng FAT rename/power-loss/SD thật, giới hạn 16 slot quarantine và cleanup chưa xác minh. Marker `.blocked` vẫn có thể hỏng và cần xử lý thủ công. | M | Kiểm thử cắt nguồn và SD thật, chốt D-018/P-030/retention; không tự công nhận marker hỏng là ACK | TC_SYNC_002, TC_SD_004 |
++| R-45 | Replay nạp JPEG đúng kích thước vào PSRAM; nếu PSRAM thiếu/hỏng, Pending vẫn còn nhưng chưa replay được. Một lượt scan thư mục trên SD lớn có thể chiếm thời gian network task. | H | Đo PSRAM/heap, latency scan, stack high-water trên board; điều chỉnh P-025/P-026 sau profiling | TC_SYNC_001, TC_CAM_003, TC_PERF_002 |
++| R-46 | Cloud có thể commit Firebase nhưng mất ACK rồi Supabase cũng commit cùng `event_id`; Mock chứng minh hai bản ghi độc lập. App/backend chưa xác nhận dedup/đối soát, không thể tuyên bố exactly-once. | M | Giữ cùng ID; nhóm Cloud/App chốt upsert, unique constraint và App merge theo O-006; test Cloud thật khi được cấp quyền | TC_SYNC_002, TC_CLOUD_003 |
++| R-47 | Chưa có provisioning Cloud chính thức; ConfigManager/event ID hiện gắn MAC-derived local ID nên desired config/TEST_CAPTURE có Cloud device_id khác sẽ bị từ chối. | H | Giữ fail-closed; nhóm Cloud/App cấp định danh, CA, token và ánh xạ ID được duyệt trước khi bật production | TC_CFG_001, TC_CMD_001, TC_EVT_001 |
++| R-48 | Ledger lệnh NVS chỉ 16 slot, không evict để tránh replay; đầy sẽ block lệnh mới. Ghi nhiều lần có flash wear, reset giữa side effect và ghi kết quả chỉ biết UNVERIFIED. | H | Đo NVS/power loss thật; nhóm duyệt retention/cleanup và giới hạn tần suất; không tuyên bố exactly-once | TC_CMD_001, TC_CMD_002 |
++| R-49 | Queue kết quả control/capture và network task chưa được đo trên FreeRTOS; DNS/TLS/SD scan có thể trì hoãn ACK/heartbeat hoặc làm mất completion nếu queue đầy. | H | Đo queue/stack/heap/latency trên board, fault injection; không chạy HTTP trong control loop và không chờ capture đồng bộ ở network | TC_CMD_001, TC_PERF_002, TC_APP_001 |
++| R-50 | Heartbeat hiện dùng scan SD mỗi chu kỳ để đếm Pending; nếu scan không hoàn tất gửi pending_count=null, App/backend có thể không chấp nhận theo schema draft. Camera health để null vì chưa xác minh. | M | Nhóm Cloud xác nhận schema unknown/null; đo thời gian SD scan và giới hạn tải; kiểm chứng App offline 90 s | TC_APP_001, TC_SYNC_001 |
++| R-51 | API control plane/ACK và quyền TEST_BUZZER/TEST_CAPTURE chỉ kiểm thử Mock; chính sách DISARMED còn OPEN. Cấu hình Mock không chứng minh quyền Cloud production. | H | Nhóm Cloud/App xác nhận schema, auth, permission, ACK, desired/applied và P-004/O-007; test Cloud/App thật trước nghiệm thu | TC_CFG_001, TC_CMD_001, TC_APP_002 |
++| R-52 | DISARMED được áp dụng khi một lần capture đã vào driver camera có thể không hủy được ảnh đang chụp; cờ atomic ngăn request còn chờ nhưng không là ranh giới quyền riêng tư tuyệt đối cho thao tác đã bắt đầu. | H | Giữ production capture fail-closed khi chưa provisioning/P-004; nhóm chốt chính sách hủy/hoàn tất, kiểm thử race trên board trước khi bật Remote Capture | TC_CMD_002, TC_ALM_002 |
++
++## 3. Bằng chứng Prompt 09 và defect liên quan
++
++- R-44 đã được tái hiện bằng fake SD: `.ack` ghi dở dẫn đến `LocalAckFailed/WriteFailed`, thử lại cùng ID dẫn đến `LocalAckFailed/Corrupt`; Pending được giữ nhưng không tự hoàn tất. Xem P09-DEF-01 và `native_sync_fault_prompt09.log`. Chưa có bằng chứng SD vật lý.
++- P09-DEF-02: deadline lệnh chỉ được kiểm tại `CommandManager::accept`, không tại side effect sau queue. Đây là đường lỗi mã xác nhận; độ trễ/khả năng xuất hiện trên board chưa đo. Thuộc rủi ro scheduling R-49 và quyết định O-007.
++- R-37/R-38/R-42/R-45/R-49/R-52 vẫn OPEN vì Native/Mock không đo heap, PSRAM, FreeRTOS, GPIO, TLS socket thực hoặc race camera driver.
++
++## 4. Đối chiếu Prompt 10 — Final Audit (04/12/2026)
++
++- P09-DEF-01 vẫn OPEN (M/P2): `pio test -e native -f test_native_sync` 18/18, trong đó fault injection xác nhận `.ack` ghi dở làm retry kẹt `LocalAckFailed/Corrupt` dù `.ready` và payload vẫn còn trong fake FS. Liên quan R-44 và D-018; độ bền byte trên SD vật lý chưa kiểm chứng. Cần chính sách phục hồi marker trước khi sửa ở Prompt 11.
++- P09-DEF-02 vẫn OPEN (M/P2): `CommandManager::accept` kiểm expiry lúc nhận nhưng `ControlRequest` không mang deadline và `main.cpp` không kiểm lại trước TEST_BUZZER/TEST_CAPTURE. Native remote 13/13 chỉ kiểm nhận lệnh; chưa có fake-clock/board chứng minh race khi chờ queue. Liên quan R-49, R-52, O-007/D-019; cần chốt semantics deadline và hành vi capture đã vào driver.
++- R-47/R-22/R-51 vẫn OPEN: không có caller production cho `configureCloud()`, thiếu endpoint/CA/token/Cloud device ID; local `SD-<MAC>` có thể khác ID backend. Không xác nhận auth, TLS, quyền Cloud/App từ Mock localhost.
++- R-48 vẫn OPEN: ledger 16 slot không evict; full chặn command mới. Cần chốt retention, replay horizon, ID reuse và reset/power loss trước khi thay đổi chính sách.
++- R-20/R-37/R-38/R-42/R-45/R-49/R-52 vẫn OPEN: cloud-first còn cửa sổ dữ liệu chỉ trong RAM; chưa đo heap/PSRAM/stack/queue/latency và camera/SD/GPIO trên board. Build/native/mock không đóng các rủi ro này.
++- `CloudEndpoint` giữ con trỏ chuỗi `const char*` khi copy cấu hình; hiện chưa có caller production nên chưa có bằng chứng dangling pointer runtime. Khi bổ sung provisioning, phải bảo đảm vòng đời dữ liệu hoặc sở hữu bản sao. Theo dõi như rủi ro tích hợp, chưa phân loại là defect mới.
++- Các tài liệu README, kiến trúc và API contract còn mô tả cũ/mâu thuẫn NTP; cần cập nhật có kiểm soát trong backlog tài liệu. Không coi các điểm này là bằng chứng lỗi firmware mới.
++
++## 5. Đối chiếu Prompt 11 — Bug Fixing (05/12/2026)
++
++- P09-DEF-01 RESOLVED **chỉ ở mức BUILD/NATIVE/MOCK**: `.ack.tmp` được readback trước/sau rename; marker hỏng/stale temp được giữ `.badN` sau Cloud ACK mới. R-44 vẫn OPEN vì chưa thử SD/FAT, reset/mất nguồn thật; giới hạn quarantine P-030 và retention/cleanup D-018 chưa được duyệt. Marker `.blocked` chưa có cùng cơ chế recovery.
++- P09-DEF-02 RESOLVED **chỉ ở mức BUILD/NATIVE/MOCK**: deadline UTC và monotonic đi qua queue, guard tại ranh giới side effect, expired/clock invalid/policy block không gọi còi/camera trong Native fixture. R-49/R-52/O-007 vẫn OPEN vì chưa đo scheduling/driver thật và chính sách thao tác đã bắt đầu chưa chốt.
++- R-20, R-37/R-38/R-42/R-45, R-47/R-48/R-51 vẫn OPEN. Cloud-first power-loss window, heap/PSRAM/stack/queue, provisioning, ledger 16 slot, auth/quyền Cloud/App cần bằng chứng thật. Không dùng Build/Mock để đóng các rủi ro này.
+diff --git a/docs/architecture/ARCHITECTURE.md b/docs/architecture/ARCHITECTURE.md
+index 94d823c..512faae 100644
+--- a/docs/architecture/ARCHITECTURE.md
++++ b/docs/architecture/ARCHITECTURE.md
+@@ -1,20 +1,27 @@
+ # ARCHITECTURE — SnapDoor IoT firmware (BẢN NHÁP)
+ 
+-Trạng thái: **DRAFT — tổng hợp từ docx mục 3, 5, 6, 8, 9, 11; chưa có code tương ứng, chưa được nhóm duyệt.** Cập nhật theo code thật ở mốc 04 (Prompt 04 yêu cầu sơ đồ luồng và ownership).
++Trạng thái: **đối chiếu mã nguồn Prompt 11; kiến trúc sản phẩm/API vẫn PROVISIONAL, chưa kiểm chứng trên board/Cloud/App.** Mô tả runtime dưới đây dựa trên `src/main.cpp`, `EventRuntime`, `NetworkRuntime`, `CaptureWorker`, `SyncManager` và `RemoteControl`; thông số trong `include/config.h`.
+ 
+ ## 1. Khối logic (docx 3.1)
+ ```mermaid
+ flowchart LR
+   MC38[MC-38 GPIO13] --> DS[DoorSensor]
+-  APP[App / Cloud config, commands] --> CFG[ConfigManager]
++  APP[App / Cloud config, commands]
+   DS --> EM[EventManager]
+   CFG --> EM
+   EM --> BZ[Buzzer GPIO12]
+-  EM --> CAM[Camera OV2640]
+-  CAM --> SM[SyncManager]
++  EM --> EQ[Event queue 8]
++  EQ --> CW[Capture worker / Camera OV2640]
++  CW --> NH[Network handoff 1]
++  NH --> SM[SyncManager trong network task]
+   SM --> FB[(Firebase: Storage + RTDB)]
+   SM --> SB[(Supabase: Storage + PostgreSQL)]
+   SM --> SD[(microSD /pending)]
++  APP --> NR[NetworkRuntime: config/command poll]
++  NR --> CQ[Control request queue]
++  CQ --> CFG
++  CQ --> RCQ[Remote capture queue]
++  RCQ --> CW
+   FB -. backend .-> FCM[FCM → điện thoại]
+ ```
+ 
+@@ -22,38 +29,36 @@ flowchart LR
+ ```mermaid
+ sequenceDiagram
+   participant ISR as ISR GPIO13 (CHANGE)
+-  participant S as Sensor task
+-  participant A as Alarm
+-  participant C as Capture
+-  participant N as Network/Sync worker
+-  ISR->>S: notify (ISR-safe), không làm gì khác
+-  S->>S: debounce ≥ 50 ms (P-001), FSM
+-  Note over S: chỉ CLOSED→OPEN ổn định tạo event
+-  S->>S: createEvent(DOOR_OPEN, config snapshot)
+-  S->>A: trigger nếu armed && buzzer_enabled
+-  S->>C: enqueue capture(event)
+-  C->>N: chuyển quyền sở hữu JPEG + metadata
+-  N->>N: processEvent (mục 4)
++  participant L as Arduino control loop
++  participant C as Capture worker
++  participant N as NetworkRuntime task
++  ISR->>L: tăng counter ISR-safe; không làm việc nặng
++  L->>L: poll/debounce 50 ms (P-001), FSM
++  Note over L: chỉ CLOSED→OPEN ổn định tạo event
++  L->>L: AlarmPolicy + buzzer timer, EventRecord snapshot
++  L->>C: xQueueSend(event, zero-wait)
++  C->>N: handoff đồng bộ, giữ CameraFrame tới completion
++  N->>N: SyncManager Firebase → Supabase → microSD
++  N-->>C: completion; worker giải phóng framebuffer một lần
+ ```
+ FSM: `CLOSED` —(LOW→HIGH ổn định)→ `OPEN` (tạo event); `OPEN` giữ HIGH: không tạo lặp; `OPEN` —(HIGH→LOW)→ `CLOSED` (chỉ cập nhật). Mức LOW=đóng là giả định chưa đo.
+ 
+-Quy tắc theo chế độ (docx 6.2):
++Quy tắc theo chế độ (docx 6.2) — hiện thực ở `src/services/AlarmPolicy` (`decideActions`), tách khỏi EventManager (D-013). DISARMED chụp ảnh = P-004 PROVISIONAL; BOOT_OPEN = O-001 OPEN (mặc định chỉ báo trạng thái ban đầu, không tạo DOOR_OPEN, không còi/ảnh/push):
+ 
+ | Chế độ | Còi | Ảnh/log | FCM |
+ |---|---|---|---|
+ | ARMED | theo `buzzer_enabled`, tự tắt sau `buzzer_duration` | Có | theo `notification_enabled` |
+-| DISARMED | Tắt (tắt ngay nếu đang hú) | Có (P-004 PROVISIONAL) | Không |
++| DISARMED | Tắt (tắt ngay nếu đang hú) | P-004 PROVISIONAL, chưa nối capture thật | Không |
+ 
+-## 3. Task FreeRTOS (docx 8.3)
+-| Task | Trách nhiệm | Ưu tiên | Không được |
+-|---|---|---|---|
+-| Sensor | nhận notify, debounce, tạo event | Cao | chờ mạng/camera |
+-| Alarm | bật/tắt còi theo timer | Cao | `delay` dài |
+-| Capture | chụp, giao buffer cho worker | Trung bình–cao | giữ buffer sau khi giao |
+-| Network | gửi event mới, lấy config, heartbeat | Trung bình | giữ mutex khi gọi HTTP |
+-| Sync | xử lý Pending có giới hạn | Thấp | chiếm hết tài nguyên |
++## 3. Thực thi và queue hiện tại
++
++| Ngữ cảnh | Trách nhiệm thực tế | Ranh giới |
++|---|---|---|
++| Arduino `loop()` | Sensor poll/FSM, AlarmPolicy, buzzer, ConfigManager, control request và snapshot | Không camera/SD/HTTPS trong loop; queue send zero-wait |
++| `EventRuntime` capture task | Camera/SD init, event queue và remote capture queue, `CaptureWorker` | Giữ `CameraFrame` đến khi network handoff hoàn tất; remote deadline kiểm trước driver |
++| `NetworkRuntime` task | Wi-Fi/NTP/TLS, SyncManager, Pending replay, desired config/command polling, ACK, heartbeat | Không chờ đồng bộ capture worker; xử lý completion bất đồng bộ |
+ 
+-Queue hữu hạn (kích thước: O-002). Queue đầy: ưu tiên cảnh báo tại chỗ, thử lưu SD, tăng bộ đếm lỗi nếu không lưu được.
++`SyncManager` chạy **trong network task**, không có task Sync riêng. `EVENT_QUEUE_SIZE=8`, handoff queue 1, control request/result 2/2, remote capture queue 1, tối đa một JPEG in-flight (P-008/P-025/P-027). Queue đầy: cảnh báo cục bộ vẫn hoạt động, event bị đếm từ chối; không hứa tự lưu SD nếu consumer không nhận event. Các queue và stack chưa được đo trên board.
+ 
+ ## 4. Failover 3 lớp (docx 11.1, slide 17)
+ ```mermaid
+@@ -73,14 +78,22 @@ Thành công một lớp = ACK đúng `event_id` cho cả ảnh (nếu có) và
+ ## 5. Ghi Pending an toàn (docx 8.2, 11.2)
+ 1. Ghi `<id>.jpg.tmp`, `<id>.json.tmp`; kiểm tra số byte; đóng file.
+ 2. Rename thành `.jpg`, `.json`.
+-3. Tạo `<id>.ready` **cuối cùng**.
++3. Tạo `<id>.ready.tmp`, kiểm tra rồi rename thành `.ready` **cuối cùng**.
+ 4. Khi khởi động: chỉ nhận event có `.ready`; file thiếu/`.tmp` → ghi lỗi, không gửi như event hợp lệ.
+-5. Chỉ chuyển `/synced` hoặc xóa sau ACK hợp lệ. Không xóa Pending cũ âm thầm khi thẻ đầy.
++5. Sau Cloud ACK hợp lệ, ghi `.ack.tmp`, đọc kiểm tra, rename `.ack`, đọc lại. Marker hỏng được giữ dưới `.badN` rồi phục hồi chỉ sau ACK mới; `.ready`/JPEG/JSON không bị xóa/move. Đây chưa phải bảo đảm atomic power-loss trên FAT.
+ 
+ Camera lỗi: metadata `image_status=ERROR`, không cần `.jpg`.
+ 
+ ## 6. Quyền sở hữu buffer JPEG (docx 8.1, 8.3)
+-`esp_camera_fb_get()` → Capture sở hữu → (sao chép hoặc chuyển giao) → worker sở hữu → `esp_camera_fb_return()` / free **đúng một lần** ở mọi nhánh. Không truyền con trỏ đã giải phóng qua queue. Giới hạn số ảnh đang xử lý cùng lúc.
++`esp_camera_fb_get()` → `CameraFrame` trong capture worker sở hữu → handoff đồng bộ sang network task bằng con trỏ stack còn sống tới completion → `esp_camera_fb_return()`/free **đúng một lần** khi frame RAII ra scope. Không đặt framebuffer trong FreeRTOS queue; giới hạn một JPEG in-flight. Worker chờ completion để bảo toàn lifetime, nên cần đo timeout/watchdog trên board.
++
++Remote command: NetworkRuntime nhận/validate bằng NTP và ghi IN_PROGRESS vào NVS trước khi gửi `ControlRequest` qua queue. `CommandDeadline` mang ID, device ID, fingerprint, UTC expiry và thời gian monotonic còn lại. NetworkRuntime kiểm trước enqueue; control loop kiểm khi dequeue và ngay trước còi/remote enqueue; capture worker kiểm khi dequeue và trước `camera.begin/capture`. UTC invalid/rollback hoặc quá hạn từ chối, outcome ghi ledger trước ACK. Khi camera driver đã bắt đầu, không cưỡng chế hủy; chính sách kết quả sau deadline/Disarm vẫn O-007 OPEN. Lost ACK chỉ retry ACK, không chạy lại side effect.
+ 
+ ## 7. Đồng bộ lại (docx 11.3)
+ Backoff 5/10/20/40/60 s (+ jitter, P-003); ưu tiên event mới nhưng vẫn dành lượt cho Pending; giới hạn batch; cùng `event_id` và object path khi retry; upsert phía Cloud.
++
++## 8. Mở rộng Durable Outbox (O-003, chưa bật)
++Giao diện lưu trữ sẽ tách "ghi bền cục bộ" khỏi "đồng bộ Cloud" để có thể chuyển sang: chụp → ghi SD `.ready` → upload → đánh dấu synced, **chỉ khi được duyệt**. Mặc định giữ cloud-first; cửa sổ rủi ro mất dữ liệu ghi tại RISK_REGISTER R-20.
++
++## 9. Mock Cloud (kiểm thử)
++`tools/mock_cloud/` mô phỏng hai ingress độc lập theo API_CONTRACT (D-012). Firmware production không được biên dịch với chế độ mock (D-014).
+diff --git a/docs/requirements/SOURCE_CONFLICTS.md b/docs/requirements/SOURCE_CONFLICTS.md
+index 7691515..4e35b0a 100644
+--- a/docs/requirements/SOURCE_CONFLICTS.md
++++ b/docs/requirements/SOURCE_CONFLICTS.md
+@@ -1,21 +1,37 @@
+-# SOURCE CONFLICTS — mâu thuẫn giữa các tài liệu
++# SOURCE CONFLICTS — mâu thuẫn giữa các tài liệu (PRE-01)
+ 
+-Thứ tự tham chiếu (Prompt Pack A.2): nguồn gốc dự án và phần cứng giữ nguyên; Word chi tiết hóa thiết kế; Excel quy định kịch bản nghiệm thu; pptx chỉ là thông tin bổ sung. Cột "Đề xuất" là phương án tạm, **không** tự áp dụng thay đổi yêu cầu — chờ nhóm xác nhận.
++Đối chiếu toàn bộ D1–D18 trong `docs/reports/VanDe_Mo.txt`. Mã C-xx giữ nguyên từ PRE-00 để truy vết.
+ 
+-| ID | Nguồn A (vị trí) | Nguồn B (vị trí) | Nội dung mâu thuẫn | Đề xuất tạm | Cần ai chốt |
+-|---|---|---|---|---|---|
+-| C-01 | iot.pptx slide 20 (Cài đặt: "Online (MQTT)") | docx 9.1, 14.2 (HTTPS REST) | Giao thức thiết bị–Cloud | Theo docx: HTTPS REST. Không thêm MQTT broker | Cloud & App + SW |
+-| C-02 | slide 21 (Lớp 2: "Supabase / ImgBB") | docx 3.1, 9.1; slide 17–18 (chỉ Supabase) | Thành phần lớp dự phòng | Chỉ Supabase; ImgBB ngoài phạm vi | Cả nhóm |
+-| C-03 | slide 18 (Firebase Storage "Trả về public URL") | docx 9.3 (bucket riêng tư); TC_SEC_001 | Quyền truy cập ảnh | Bucket riêng tư, `object_path`, App truy cập có quyền | Cloud & App |
+-| C-04 | slide 7 ("loại bỏ hoàn toàn báo động giả") | docx 6.3 ("Không tuyên bố loại bỏ hoàn toàn báo động giả") | Cam kết chất lượng | Theo docx; không tuyên bố tuyệt đối | Báo cáo |
+-| C-05 | slide 7 (ngắt GPIO13 "không bỏ sót sự kiện") | docx 6.3 (sự kiện ngắn hơn ngưỡng debounce có thể bị bỏ qua); TC_SEN_004/005 | Cam kết phát hiện | Theo docx/Excel | Báo cáo |
+-| C-06 | slide 5 (Telegram Bot/email; cấu hình người nhận; khung giờ cảnh báo; thông báo mất điện) | docx FR01–FR15 (chỉ FCM qua backend); docx 3.3 (firmware không xác định được mất điện nếu không có tín hiệu UPS) | Phạm vi thông báo | Ngoài phạm vi firmware hiện tại; không triển khai khi chưa duyệt | Cả nhóm |
+-| C-07 | slide 7 ("Chỉ bật Camera và WiFi khi cửa mở") | docx FR05, FR06, FR12, FR14 (nhận cấu hình/lệnh từ xa, heartbeat → cần Wi-Fi thường trực) | Chế độ Wi-Fi | Wi-Fi thường trực để đáp ứng FR06/FR12/FR14 | SW + Cloud & App |
+-| C-08 | slide 4 ("Có thể cấu hình độ nhạy theo loại cửa") | docx FR13 (chỉ thời gian hú, bật/tắt còi, thông báo) | Cấu hình debounce từ xa | Debounce là hằng số cấu hình tại firmware (P-001); không đưa vào config từ xa khi chưa duyệt | SW |
+-| C-09 | slide 18 ("ảnh chụp 2MP") | docx 8.1 (bắt đầu VGA, nâng nếu PSRAM/mạng cho phép) | Độ phân giải | VGA trước, đo rồi quyết định | SW |
+-| C-10 | slide 22 (pin "4 – 7 giờ (ước tính)") | docx 2.2 (không cam kết thời lượng pin); TC_PWR_001 | Thời lượng UPS | Chỉ ghi số đo thực tế | HW |
+-| C-11 | slide 9–11 (ESP32 ghi trực tiếp Firebase Storage/RTDB; App ghi cờ → ESP32 đọc cờ) | docx 9.2 (API ingress tự thiết kế qua backend, token thiết bị) | Kiến trúc truy cập Cloud | Theo docx: ingress đã xác thực; nhóm Cloud cung cấp endpoint thật | Cloud & App |
+-| C-12 | Pics/1.jpg, Pics/2.jpg (chỉ có Firebase) | docx 1.3, 3.1 (có Supabase dự phòng) | Sơ đồ kiến trúc thiếu Supabase | Theo docx (bìa docx đã ghi chú sơ đồ chưa thể hiện Supabase) | Báo cáo |
+-| C-13 | Pics/1.jpg (dây 5V còi vẽ gần chân ESP32-CAM) | Pics/3.jpg, 2.jpg (còi lấy 5V trực tiếp từ UPS, đường riêng) | Đi dây nguồn còi | Theo bảng pinout 3.jpg; xác nhận thực tế (R-16) | HW |
+-| C-14 | docx 5.1 (`docs/TEST_CASES.md`) | VAI TRÒ mục 4 (thư mục `docs/testing/`) | Vị trí file test case | `docs/testing/TEST_CASES.md` (D-006) | — |
+-| C-15 | docx 6.2 (Disarmed: ảnh/log "Có (đề xuất)") | TC_ALM_002 precondition ("đã chốt chính sách vẫn chụp ảnh khi Disarmed") | Chính sách Disarmed đã chốt hay chưa | Coi là PROVISIONAL (P-004) đến khi nhóm xác nhận bằng văn bản | Cả nhóm |
++**Nguyên tắc (PRE-01 mục 13):** docx là **baseline phát triển tạm thời**; mọi nguồn gốc được giữ nguyên để đối chiếu. Thứ tự ưu tiên docx > Excel > Pics > pptx là **PROVISIONAL** (D-008), **chưa** được nhóm phê duyệt. Phần duy nhất có xác nhận của người dùng: pptx chỉ là thông tin bổ sung. Cột "Phương án đề xuất" là đề xuất, không phải quyết định.
++
++Trạng thái: `OPEN` (chờ nhóm), `PROVISIONAL` (đang dùng tạm cho phát triển), `RESOLVED` (đã có quyết định nội bộ, ghi rõ căn cứ). Không mục nào là `APPROVED`.
++
++| ID | Nguồn 1 | Nguồn 2 | Nội dung khác biệt | Phương án đề xuất | Lý do | Ảnh hưởng yêu cầu | TC liên quan | Cần xác nhận | Trạng thái |
++|---|---|---|---|---|---|---|---|---|---|
++| D1 (C-01) | pptx slide 20 (Cài đặt: "Online (MQTT)") | docx 9.1, 14.2 (HTTPS REST) | Giao thức thiết bị–Cloud | HTTPS REST; không thêm MQTT broker | docx chi tiết hơn, có API contract; docx 14.2 đã nêu đề xuất REST | FR05, FR07–FR08, FR12, FR14 | TC_CLOUD_*, TC_CMD_*, TC_APP_001 | Cloud & App, SW | PROVISIONAL (P-005) |
++| D2 (C-02) | pptx slide 21 (Lớp 2 "Supabase / ImgBB") | docx 3.1, 9.1; slide 17–18 (chỉ Supabase) | Thành phần lớp dự phòng | Chỉ Supabase; ImgBB → Scope Pending Approval (SP-07) | 3/4 nguồn chỉ có Supabase; FR08 ghi Supabase | FR08 | TC_CLOUD_002/004 | Cả nhóm | PROVISIONAL |
++| D3 (C-03) | pptx slide 18 (Storage "trả về public URL") | docx 9.3 (bucket riêng tư); TC_SEC_001 | Quyền truy cập ảnh | Bucket riêng tư; `object_path`; App truy cập có quyền | Excel TC_SEC_001 yêu cầu từ chối tài khoản không có quyền; quyền riêng tư ảnh | FR07, FR08; NFR06 | TC_SEC_001, TC_CLOUD_001 | Cloud & App | PROVISIONAL (P-013) |
++| D4 (C-04) | pptx slide 7 ("loại bỏ hoàn toàn báo động giả") | docx 6.3 (không tuyên bố tuyệt đối) | Cam kết chất lượng | Không tuyên bố tuyệt đối trong báo cáo/thuyết trình | Không thể chứng minh bằng thử nghiệm hữu hạn | Không đổi FR | TC_SEN_004/005 | Nhóm báo cáo | PROVISIONAL |
++| D5 (C-05) | pptx slide 7 (ngắt GPIO13 "không bỏ sót sự kiện") | docx 6.3; TC_SEN_004/005 (xung < debounce bị lọc) | Cam kết phát hiện | Theo docx/Excel; ghi giới hạn vật lý | Excel định nghĩa hành vi nghiệm thu: xung < ngưỡng bị lọc | FR01, FR02 | TC_SEN_004, TC_SEN_005 | Nhóm báo cáo | PROVISIONAL |
++| D6 (C-06) | pptx slide 5 (Telegram/email; cấu hình người nhận; khung giờ cảnh báo; thông báo mất điện/mất mạng) | docx FR01–FR15 (chỉ FCM qua backend); docx 3.3 | Phạm vi thông báo | **Không loại bỏ**; đưa vào `SCOPE_PENDING_APPROVAL.md` (SP-01…SP-04) | PRE-01 mục 4 yêu cầu không tự loại bỏ | Có thể thêm FR mới nếu duyệt | — (chưa có TC) | Cả nhóm | OPEN |
++| D7 (C-07) | pptx slide 7 ("chỉ bật Camera và WiFi khi cửa mở") | docx FR05, FR06, FR12, FR14 (cần nhận cấu hình/lệnh, heartbeat) | Chế độ Wi-Fi | Wi-Fi duy trì khi khả dụng; camera chỉ chụp theo sự kiện/lệnh | FR06/FR12/FR14 không thực hiện được nếu Wi-Fi tắt | FR05, FR06, FR12, FR14 | TC_NET_*, TC_APP_001, TC_CMD_001 | SW, Cloud & App | PROVISIONAL (P-012) |
++| D8 (C-08) | pptx slide 4 ("cấu hình độ nhạy theo loại cửa") | docx FR13 (chỉ thời gian hú, bật/tắt còi, thông báo) | Cấu hình độ nhạy từ xa | Debounce là hằng số firmware (P-001); cấu hình từ xa → SP-05 | FR13 không liệt kê | FR13 | TC_SEN_005 | Cả nhóm | OPEN |
++| D9 (C-09) | pptx slide 18 ("ảnh chụp 2MP") | docx 8.1 (bắt đầu VGA) | Độ phân giải | VGA; nâng sau khi đo PSRAM/thời gian/mạng | Giảm rủi ro bộ nhớ và độ trễ | FR03; NFR01 | TC_CAM_001/003, TC_PERF_001 | SW | PROVISIONAL (P-006) |
++| D10 (C-10) | pptx slide 22 (pin "4–7 giờ (ước tính)") | docx 2.2 (không cam kết pin); TC_PWR_001 | Thời lượng UPS | Chỉ ghi số đo thực tế | Chưa đo | NFR07 | TC_PWR_001 | HW | OPEN (chờ đo) |
++| D11 (C-11) | pptx slide 9–11 (ESP32 ghi trực tiếp Storage/RTDB; App ghi cờ → ESP32 đọc) | docx 9.2 (ingress tự thiết kế qua backend, token thiết bị) | Kiến trúc truy cập Cloud | Ingress đã xác thực theo API_CONTRACT; nhóm Cloud cung cấp endpoint thật | Không đưa khóa quản trị vào firmware (TC_SEC_001) | FR07, FR08, FR06 | TC_CLOUD_*, TC_SEC_001 | Cloud & App | OPEN |
++| D12 (C-12) | Pics/1.jpg, 2.jpg (chỉ Firebase) | docx 1.3, 3.1 (có Supabase) | Sơ đồ thiếu Supabase | Theo docx; cập nhật sơ đồ khi làm báo cáo | Bìa docx ghi sơ đồ chưa thể hiện Supabase | Không đổi FR | — | Nhóm báo cáo | PROVISIONAL |
++| D13 (C-13) | Pics/1.jpg (dây 5V còi vẽ gần ESP32-CAM) | Pics/2.jpg, 3.jpg (5V còi từ UPS, đường riêng) | Đi dây nguồn còi | Theo bảng pinout 3.jpg; xác nhận thực tế (HW-08) | Bảng chân là tài liệu đấu nối chi tiết nhất | FR04 | TC_ALM_001, TC_ALM_006 | HW | OPEN |
++| D14 (C-14) | docx 5.1 (`docs/TEST_CASES.md`) | VAI TRÒ mục 4 (`docs/testing/`) | Vị trí file test case | `docs/testing/TEST_CASES.md` | Theo cấu trúc dự án đã dựng | Không | — | — | RESOLVED (D-006, nội bộ) |
++| D15 (C-15) | docx 6.2 (Disarmed: ảnh/log "Có (đề xuất)") | TC_ALM_002 precondition ("đã chốt chính sách vẫn chụp ảnh khi Disarmed") | Chính sách Disarmed đã chốt hay chưa | Coi là PROVISIONAL; tách cấu hình `DISARMED_CAPTURE_ENABLED` (AlarmPolicy) | Chưa có văn bản chấp thuận; liên quan quyền riêng tư | FR04, FR06 | TC_ALM_002 | Cả nhóm (quyền riêng tư) | OPEN (P-004) |
++| D16 | Prompt Pack "Cách sử dụng" (`D:\IoT\SnapDoor_IoT`) | Workspace thực tế `D:\DoAn_IoT`; PRE-01 mục 1 | Thư mục dự án | `D:\DoAn_IoT` | PRE-01 nêu workspace chính thức | Không | — | — | RESOLVED (D-001; PRE-01 xác nhận) |
++| D17 | Prompt Pack (BUILD_VERIFIED, MOCK/NATIVE PASS…) | Excel cột Status (data validation: NOT RUN/PASS/FAIL/BLOCKED) | Nhãn trạng thái | Status giữ 4 giá trị Excel; mức bằng chứng ở cột riêng | Không phá cấu trúc Excel gốc | Không | Toàn bộ 49 TC | QA nhóm | PROVISIONAL (D-009) |
++| D18 | Prompt Pack (không nêu GPIO13/SD D3; không có tiêu chí duyệt tham số) | Phân tích pinout (R-03); PRE-01 mục 5 | Thiếu sót quy trình | Thêm HW-05/HW-06 vào checklist phần cứng; gate duyệt tham số D-011 | Rủi ro thật cần kiểm chứng; tham số cần duyệt trước khi chốt | FR01, FR09 | TC_SD_001, TC_SEN_001 | HW, cả nhóm | PROVISIONAL |
++
++## Mâu thuẫn mới phát hiện khi rà soát PRE-01
++
++| ID | Nguồn 1 | Nguồn 2 | Nội dung khác biệt | Phương án đề xuất | Ảnh hưởng | TC | Cần xác nhận | Trạng thái |
++|---|---|---|---|---|---|---|---|---|
++| D19 | TC_CLOUD_001 Expected ("không … tạo Pending cho event đã thành công theo cloud-first") | docx 11.4 (Durable Outbox tùy chọn: ghi SD trước upload) | Nếu bật Durable Outbox, mọi event đều có bản SD trước khi lên Cloud | Giữ cloud-first (mặc định); Durable Outbox chỉ bật khi được duyệt, khi đó cần bổ sung TC riêng, **không** sửa TC_CLOUD_001 | FR07, FR09 | TC_CLOUD_001, TC_CLOUD_002 | Cả nhóm | OPEN (O-003) |
++| D20 | TC_APP_001 ("App xác định offline/online theo lần liên lạc cuối"; "ngưỡng offline đã thống nhất") | Chưa có văn bản thống nhất ngưỡng | Ngưỡng offline | 90 s (3 × heartbeat 30 s) | FR14 | TC_APP_001 | Cloud & App | PROVISIONAL (P-010) |
++| D21 | TC_ALM_004 ("dung sai đã chốt") | Chưa có dung sai | Dung sai thời gian còi | Đề xuất ±1 s; đo thực tế | FR04 | TC_ALM_004 | Cả nhóm | OPEN |
++| D22 | TC_SEN_005 (49/50/51 ms "theo độ phân giải lấy mẫu thực tế") | docx 7.1 (polling 1 ms) | Độ phân giải đo debounce phụ thuộc cách lấy mẫu | Ghi rõ độ phân giải khi đo; không đổi Expected | FR02 | TC_SEN_005 | SW | PROVISIONAL |
+diff --git a/include/config.h b/include/config.h
+index 4d3b450..6be1d96 100644
+--- a/include/config.h
++++ b/include/config.h
+@@ -1,30 +1,188 @@
+ #pragma once
+ // =============================================================================
+-// SnapDoor IoT — config.h  (KHUNG — giai đoạn PRE-00)
++// SnapDoor IoT — config.h
+ //
+-// Tham số dùng chung, tập trung một chỗ, không hardcode rải rác.
+-// Trạng thái: các giá trị dưới đây là ĐỀ XUẤT (PROVISIONAL) lấy từ tài liệu
+-// thiết kế, CHƯA được nhóm chốt và CHƯA kiểm chứng trên thiết bị.
+-// Xem docs/DECISIONS.md và docs/PINOUT.md. Chưa có module nào dùng file này.
++// Cấu hình phát triển TẬP TRUNG. Không hardcode các giá trị này ở nơi khác.
++//
++// TRẠNG THÁI: toàn bộ thông số dưới đây là PROVISIONAL (cấu hình phát triển tạm
++// thời, PRE-01 mục 5). CHƯA được nhóm phê duyệt, CHƯA kiểm chứng trên thiết bị.
++// Mỗi thông số có mã tương ứng trong docs/DECISIONS.md. Đổi giá trị ở đây phải
++// cập nhật DECISIONS.md và test native test/test_native_config.
++//
++// File này phải biên dịch được cả ở môi trường native (không Arduino): không
++// include header của framework ESP32 tại đây.
+ // =============================================================================
+ 
+ #include <stdint.h>
+ 
+-// ---- Pinout (docx 3.2; Pics/3.jpg) — KHÔNG tự đổi ----
+-constexpr int PIN_DOOR_SENSOR = 13;   // MC-38 ↔ GND, INPUT_PULLUP. Mức OPEN/CLOSED phải đo thực tế.
+-constexpr int PIN_BUZZER      = 12;   // Điều khiển module còi 5V. GPIO12 là chân strapping (rủi ro boot).
+-// microSD: SD_MMC 1-bit — CLK=14, CMD=15, D0=2 (theo sơ đồ ESP32-CAM thông dụng; cần xác minh board).
+-constexpr bool SD_MMC_ONE_BIT_MODE = true;
++namespace snapdoor {
++namespace cfg {
++
++// ---------------------------------------------------------------------------
++// Pinout — CỐ ĐỊNH theo docx 3.2 / Pics/3.jpg. Không tự đổi.
++// ---------------------------------------------------------------------------
++constexpr int DOOR_GPIO   = 13;   // MC-38 ↔ GND, INPUT_PULLUP, ngắt CHANGE
++constexpr int BUZZER_GPIO = 12;   // điều khiển module còi 5V (GPIO12 = strapping, R-01)
++
++// Mức logic: GIẢ ĐỊNH, CHƯA ĐO (HARDWARE_VERIFICATION_CHECKLIST HW-04, HW-02).
++// Firmware phải coi đây là tham số chưa kiểm chứng, không phải sự thật.
++constexpr bool DOOR_OPEN_LEVEL_HIGH      = true;   // giả định: mở = HIGH (pull-up), đóng = LOW
++constexpr bool DOOR_LEVEL_VERIFIED       = false;
++constexpr bool BUZZER_ACTIVE_LEVEL_HIGH  = true;   // CHƯA BIẾT active level module 3 chân
++constexpr bool BUZZER_LEVEL_VERIFIED     = false;
++
++// microSD: SD_MMC 1-bit (CLK14, CMD15, D0=2). 4-bit bị cấm (xung đột GPIO12/13).
++enum class SdMode : uint8_t { OneBit };
++constexpr SdMode SD_MODE = SdMode::OneBit;
++constexpr const char* SD_MOUNT_POINT = "/sdcard";
++
++// P-031: chỉ dùng bởi profile chẩn đoán trên board sau lệnh Serial rõ ràng.
++constexpr const char* HW_TEST_SD_DIR = "/snapdoor_test";
++constexpr const char* HW_TEST_SD_PROBE_PATH = "/snapdoor_test/probe.bin";
++constexpr const char* HW_TEST_SD_JPEG_PATH = "/snapdoor_test/capture.jpg";
++
++// ---------------------------------------------------------------------------
++// Cảm biến / còi (P-001, P-002, P-007)
++// ---------------------------------------------------------------------------
++constexpr uint32_t DOOR_DEBOUNCE_MS             = 50;
++constexpr uint32_t BUZZER_DEFAULT_DURATION_SEC  = 30;
++constexpr uint32_t BUZZER_MIN_DURATION_SEC      = 1;
++constexpr uint32_t BUZZER_MAX_DURATION_SEC      = 60;
++// P-018: hành vi retrigger tạm thời, chờ nhóm duyệt.
++constexpr bool BUZZER_RETRIGGER_RESTARTS_TIMER   = true;
++
++// ---------------------------------------------------------------------------
++// Camera (P-006). Ánh xạ sang FRAMESIZE_VGA / PIXFORMAT_JPEG trong module Camera
++// (đã kiểm tra tồn tại trong esp32-camera của Arduino-ESP32 2.0.17).
++// ---------------------------------------------------------------------------
++enum class FrameSize : uint8_t { QVGA, VGA, SVGA, XGA, UXGA };
++enum class PixelFormat : uint8_t { Jpeg };
++constexpr FrameSize   CAMERA_DEFAULT_FRAME_SIZE = FrameSize::VGA;
++constexpr PixelFormat CAMERA_FORMAT             = PixelFormat::Jpeg;
++// P-019: local capture safety limits, not the Cloud image-size contract (O-002).
++constexpr FrameSize CAMERA_NO_PSRAM_FRAME_SIZE = FrameSize::QVGA;
++constexpr uint32_t CAMERA_MAX_JPEG_BYTES = 512U * 1024U;
++constexpr int CAMERA_JPEG_QUALITY = 12;
++constexpr int CAMERA_XCLK_HZ = 20000000;
++
++// AI-Thinker ESP32-CAM OV2640 pin map, from docs/PINOUT.md.
++constexpr int CAM_PWDN = 32, CAM_RESET = -1, CAM_XCLK = 0;
++constexpr int CAM_SIOD = 26, CAM_SIOC = 27;
++constexpr int CAM_Y9 = 35, CAM_Y8 = 34, CAM_Y7 = 39, CAM_Y6 = 36;
++constexpr int CAM_Y5 = 21, CAM_Y4 = 19, CAM_Y3 = 18, CAM_Y2 = 5;
++constexpr int CAM_VSYNC = 25, CAM_HREF = 23, CAM_PCLK = 22;
++
++// P-020: bounded metadata parsing in Pending storage.
++constexpr uint32_t PENDING_MAX_METADATA_BYTES = 2048;
++constexpr uint32_t PENDING_ACK_QUARANTINE_SLOTS = 16; // P-030: bounded, no auto-delete
++static_assert(PENDING_ACK_QUARANTINE_SLOTS > 0 && PENDING_ACK_QUARANTINE_SLOTS <= 100,
++              "ACK quarantine must be bounded");
++
++// ---------------------------------------------------------------------------
++// Hàng đợi (P-008). EVENT_QUEUE chỉ chứa mô tả sự kiện (metadata nhỏ), KHÔNG
++// chứa framebuffer JPEG. Số ảnh JPEG cùng lúc trong RAM bị giới hạn riêng cho
++// tới khi đo được bộ nhớ PSRAM thật (R-09).
++// ---------------------------------------------------------------------------
++constexpr uint32_t EVENT_QUEUE_SIZE   = 8;
++constexpr uint32_t MAX_JPEG_IN_FLIGHT = 1;
++// P-021: capture/storage task resources; provisional until board profiling.
++constexpr uint32_t CAPTURE_TASK_STACK_BYTES = 8192;
++constexpr uint32_t CAPTURE_TASK_PRIORITY = 1;
++static_assert(CAPTURE_TASK_STACK_BYTES >= 4096, "capture stack too small for SD/Camera calls");
++
++// ---------------------------------------------------------------------------
++// Mạng (P-009). Socket connect/response timeout là giới hạn cho từng call;
++// tổng budget transport P-022 được kiểm tra riêng và vẫn cần đo trên board.
++// ---------------------------------------------------------------------------
++constexpr uint32_t WIFI_CONNECT_TIMEOUT_MS  = 10000;
++constexpr uint32_t HTTP_CONNECT_TIMEOUT_MS  = 5000;
++constexpr uint32_t HTTP_RESPONSE_TIMEOUT_MS = 10000;
++// P-022: local transport bounds, not Cloud service limits.
++constexpr uint32_t HTTP_TOTAL_TIMEOUT_MS = 20000;
++constexpr uint32_t HTTP_MAX_RESPONSE_BYTES = 4096;
++constexpr uint32_t HTTP_MAX_HEADER_BYTES = 1024;
++
++// P-023: UTC trust/holdover policy; verify against real NTP and board RTC.
++constexpr const char* NTP_SERVER = "pool.ntp.org";
++constexpr int64_t NTP_MIN_EPOCH_UTC = 1704067200LL; // 2024-01-01T00:00:00Z
++constexpr int64_t NTP_ROLLBACK_TOLERANCE_SEC = 2;
++constexpr int64_t NTP_CLOCK_DRIFT_TOLERANCE_SEC = 120;
++constexpr uint32_t NTP_TIMEOUT_MS = 10000;
++constexpr uint32_t NTP_RESYNC_INTERVAL_MS = 6U * 60U * 60U * 1000U;
++constexpr uint32_t NTP_HOLDOVER_MS = 24U * 60U * 60U * 1000U;
++
++// P-024: network task resources; runtime measurements still required.
++constexpr uint32_t NETWORK_TASK_STACK_BYTES = 8192;
++constexpr uint32_t NETWORK_TASK_PRIORITY = 1;
++constexpr uint32_t NETWORK_TICK_MS = 100;
++
++// ---------------------------------------------------------------------------
++// Control plane (P-010). OFFLINE_THRESHOLD do App/backend dùng; ghi ở đây để
++// thống nhất với API_CONTRACT.
++// ---------------------------------------------------------------------------
++constexpr uint32_t HEARTBEAT_INTERVAL_MS    = 30000;
++constexpr uint32_t OFFLINE_THRESHOLD_MS     = 90000;
++constexpr uint32_t CONFIG_POLL_INTERVAL_MS  = 5000;
++constexpr uint32_t COMMAND_POLL_INTERVAL_MS = 3000;
++constexpr uint32_t COMMAND_EXPIRY_SEC       = 60;
++// P-027: bounded control-plane handoff; no blocking wait in the control loop.
++constexpr uint32_t CONTROL_REQUEST_QUEUE_SIZE = 2;
++constexpr uint32_t CONTROL_RESULT_QUEUE_SIZE = 2;
++constexpr uint32_t REMOTE_CAPTURE_QUEUE_SIZE = 1;
++constexpr uint32_t COMMANDS_PER_POLL_LIMIT = 4;
++constexpr uint32_t COMMAND_MAX_JSON_BYTES = 512;
++// P-029: fixed NVS history; full ledger blocks new remote side effects.
++constexpr uint32_t COMMAND_LEDGER_CAPACITY = 16;
++
++// ---------------------------------------------------------------------------
++// Retry (P-003): nhân đôi từ 5 s, trần 60 s → 5/10/20/40/60 s (docx 11.3).
++// ---------------------------------------------------------------------------
++constexpr uint32_t RETRY_INITIAL_DELAY_MS = 5000;
++constexpr uint32_t RETRY_MAX_DELAY_MS     = 60000;
++// P-025: one replay record per cycle; bounded scan cadence until board profiling.
++constexpr uint32_t PENDING_SCAN_INTERVAL_MS = 5000;
++constexpr uint32_t NETWORK_HANDOFF_QUEUE_SIZE = 1;
++
++// ---------------------------------------------------------------------------
++// Chính sách sự kiện theo chế độ (dùng bởi src/services/AlarmPolicy).
++// P-004 (DISARMED vẫn chụp/ghi log): PROVISIONAL — CHƯA được nhóm chấp thuận,
++//   chưa nối vào camera thật cho tới khi được duyệt.
++// O-001 (BOOT_OPEN): OPEN — mặc định chỉ báo trạng thái ban đầu, không tạo event,
++//   không còi, không chụp, không push.
++// ---------------------------------------------------------------------------
++constexpr bool DISARMED_CAPTURE_ENABLED = true;   // P-004 PROVISIONAL
++constexpr bool DISARMED_LOG_ENABLED     = true;   // P-004 PROVISIONAL
++constexpr bool BOOT_OPEN_EVENT_ENABLED  = false;  // O-001 OPEN
++constexpr bool BOOT_OPEN_BUZZER         = false;  // O-001 OPEN
++constexpr bool BOOT_OPEN_CAPTURE        = false;  // O-001 OPEN
++constexpr bool BOOT_OPEN_NOTIFY         = false;  // O-001 OPEN
++
++// ---------------------------------------------------------------------------
++// Serial
++// ---------------------------------------------------------------------------
++constexpr uint32_t SERIAL_BAUD_RATE = 115200;
+ 
+-// ---- Thông số đề xuất (PROVISIONAL) ----
+-constexpr uint32_t DOOR_DEBOUNCE_MS        = 50;     // docx 6.1
+-constexpr uint32_t BUZZER_DEFAULT_DURATION_S = 30;   // docx 7.2, mockup App
+-// Backoff retry đề xuất (docx 11.3): 5/10/20/40/60 s (tối đa 60 s), có thể thêm jitter.
+-constexpr uint32_t RETRY_BACKOFF_S[] = {5, 10, 20, 40, 60};
++// ---------------------------------------------------------------------------
++// Kiểm tra ràng buộc lúc biên dịch
++// ---------------------------------------------------------------------------
++static_assert(BUZZER_MIN_DURATION_SEC >= 1, "buzzer min must be >= 1 s");
++static_assert(BUZZER_MIN_DURATION_SEC <= BUZZER_DEFAULT_DURATION_SEC &&
++              BUZZER_DEFAULT_DURATION_SEC <= BUZZER_MAX_DURATION_SEC,
++              "buzzer default must be within [min, max]");
++static_assert(HTTP_RESPONSE_TIMEOUT_MS <= 65535, "HTTP response timeout bound");
++static_assert(HTTP_TOTAL_TIMEOUT_MS < 0x80000000U, "millis deadline must be bounded");
++static_assert(NTP_HOLDOVER_MS < 0x80000000U, "millis holdover must be bounded");
++static_assert(OFFLINE_THRESHOLD_MS > HEARTBEAT_INTERVAL_MS, "offline threshold must exceed heartbeat interval");
++static_assert(RETRY_INITIAL_DELAY_MS > 0 && RETRY_INITIAL_DELAY_MS <= RETRY_MAX_DELAY_MS, "retry bounds");
++static_assert(EVENT_QUEUE_SIZE > 0 && MAX_JPEG_IN_FLIGHT > 0, "queue sizes");
+ 
+-// ---- Serial ----
+-constexpr uint32_t SERIAL_BAUD = 115200;
++}  // namespace cfg
++}  // namespace snapdoor
+ 
+-// Các giới hạn còn thiếu (queue, timeout HTTP, chu kỳ heartbeat, command expiry,
+-// buzzer min/max, chính sách BOOT_OPEN, ...) sẽ được chọn ở mốc 01+ và ghi
+-// PROVISIONAL trong docs/DECISIONS.md trước khi đưa vào đây.
++// ---------------------------------------------------------------------------
++// Bảo vệ: chế độ xác thực/không TLS của Mock Cloud chỉ được bật trong profile
++// kiểm thử. Firmware production không được tự chuyển sang chế độ mock.
++// ---------------------------------------------------------------------------
++#if defined(SNAPDOOR_ALLOW_INSECURE_MOCK) && !defined(SNAPDOOR_TEST_PROFILE)
++#error "SNAPDOOR_ALLOW_INSECURE_MOCK chỉ dùng kèm SNAPDOOR_TEST_PROFILE (không dùng cho production)"
++#endif
+diff --git a/include/models.h b/include/models.h
+index e36a4a7..67ab814 100644
+--- a/include/models.h
++++ b/include/models.h
+@@ -1,21 +1,24 @@
+ #pragma once
+ // =============================================================================
+-// SnapDoor IoT — models.h  (KHUNG — giai đoạn PRE-00)
++// SnapDoor IoT — models.h
+ //
+-// Định nghĩa kiểu dữ liệu dùng chung, theo mô hình dữ liệu minh họa trong
+-// docx mục 10.1–10.2. Chỉ là khung kiểu: CHƯA có logic, CHƯA được module nào
+-// sử dụng. Struct sự kiện/cấu hình đầy đủ (quyền sở hữu buffer, event_id bền
+-// vững, timestamp nullable) sẽ được hoàn thiện ở mốc 01–04 và thống nhất với
+-// docs/API_CONTRACT.md.
++// Kiểu dữ liệu dùng chung (docx 10.1–10.2). Biên dịch được ở native.
++// Struct sự kiện/cấu hình đầy đủ (event_id bền vững, timestamp nullable, quyền
++// sở hữu buffer) hoàn thiện ở mốc 02–04 và thống nhất với docs/API_CONTRACT.md.
+ // =============================================================================
+ 
+ #include <stdint.h>
+ 
++namespace snapdoor {
++
+ enum class DoorState : uint8_t { Unknown, Closed, Open };
+ 
++// Chế độ bảo vệ đã ÁP DỤNG trên thiết bị (applied), không phải desired từ App.
++enum class ArmMode : uint8_t { Disarmed, Armed };
++
+ enum class EventType : uint8_t {
+-    DoorOpen,     // "DOOR_OPEN"
+-    BootOpen,     // "BOOT_OPEN" — chính sách CHƯA chốt (docx 6.2)
++    DoorOpen,     // "DOOR_OPEN"  — cạnh CLOSED→OPEN ổn định
++    BootOpen,     // "BOOT_OPEN"  — cửa đang mở lúc khởi động; chính sách OPEN (O-001)
+     TestCapture,  // lệnh TEST_CAPTURE — không phải cảnh báo xâm nhập
+ };
+ 
+@@ -23,4 +26,15 @@ enum class ImageStatus : uint8_t { Ok, Error, None };
+ 
+ enum class StorageProvider : uint8_t { None, Firebase, Supabase, SdCard };
+ 
+-enum class SyncStatus : uint8_t { New, Synced, Pending, Failed };
++enum class SyncStatus : uint8_t { New, Synced, Pending, Failed, Processing, Partial, Unverified };
++
++// Ảnh chụp cấu hình tại thời điểm sự kiện (snapshot), tránh race khi config đổi.
++struct ConfigSnapshot {
++    ArmMode  mode;
++    bool     buzzer_enabled;
++    uint32_t buzzer_duration_sec;
++    bool     notification_enabled;
++    uint32_t config_version;
++};
++
++}  // namespace snapdoor
+diff --git a/platformio.ini b/platformio.ini
+index 57c1546..483d5f6 100644
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -25,9 +25,20 @@ lib_deps =
+ ; Test native_* chỉ chạy trên máy tính; không build/upload lên board khi gõ `pio test` không kèm -e.
+ test_ignore = test_native_*
+ 
++; Chỉ build khi chủ động chọn env này. Có DIAG Serial cho trạng thái,
++; camera/SD riêng trong capture worker, và JSON cấu hình test.
++; Không tự upload; còi vẫn bị khóa khi BUZZER_LEVEL_VERIFIED=false.
++[env:esp32cam_hw_test]
++extends = env:esp32cam
++build_flags = -DSNAPDOOR_HW_TEST_PROFILE
++
+ ; Kiểm thử native trên máy tính (logic thuần, không phần cứng). Không build src/ (Arduino).
+ ; Cần GCC host trên PATH (WinLibs GCC 16.2.0 UCRT) — xem docs/DECISIONS.md D-010.
+ [env:native]
+ platform = platformio/native @ 1.2.1
+ test_framework = unity
+-build_flags = -std=gnu++17 -Wall -Wextra
++build_flags = -std=gnu++17 -Wall -Wextra -I src
++; Chỉ build phần logic thuần (không Arduino) cho test native.
++test_build_src = yes
++build_src_filter = -<*> +<services/AlarmPolicy.cpp> +<services/ConfigManager.cpp> +<services/EventPipeline.cpp> +<services/CaptureWorker.cpp> +<services/SyncManager.cpp> +<services/RemoteControl.cpp> +<network/NetworkPolicy.cpp> +<network/HttpsTransport.cpp> +<cloud/CloudAdapter.cpp> +<cloud/FirebaseService.cpp> +<cloud/SupabaseService.cpp> +<hardware/DoorSensorCore.cpp> +<hardware/BuzzerTimer.cpp> +<hardware/CameraFrame.cpp> +<storage/PendingStore.cpp> +<storage/PendingCodec.cpp>
++lib_deps = bblanchon/ArduinoJson @ 7.4.3
+diff --git a/scripts/compat_probe/src/probe.cpp b/scripts/compat_probe/src/probe.cpp
+index 962d8f0..6ff57dc 100644
+--- a/scripts/compat_probe/src/probe.cpp
++++ b/scripts/compat_probe/src/probe.cpp
+@@ -18,18 +18,18 @@
+ static camera_config_t cam_cfg;
+ volatile bool g_never = false;  // volatile: optimizer cannot drop the branch, so symbols are really linked
+ void setup() {
+-    Serial.begin(SERIAL_BAUD);
++    Serial.begin(snapdoor::cfg::SERIAL_BAUD_RATE);
+     if (g_never) {  // never runs: only forces symbols to link
+-        cam_cfg.pixel_format = PIXFORMAT_JPEG; esp_camera_init(&cam_cfg);
++        cam_cfg.pixel_format = PIXFORMAT_JPEG; cam_cfg.frame_size = FRAMESIZE_VGA; cam_cfg.fb_count = 1; esp_camera_init(&cam_cfg);
+         camera_fb_t* fb = esp_camera_fb_get(); esp_camera_fb_return(fb);
+-        SD_MMC.begin("/sdcard", SD_MMC_ONE_BIT_MODE);
+-        WiFiClientSecure c; c.setCACert(""); HTTPClient h; h.begin(c, "https://example.invalid");
++        SD_MMC.begin(snapdoor::cfg::SD_MOUNT_POINT, snapdoor::cfg::SD_MODE == snapdoor::cfg::SdMode::OneBit);
++        WiFiClientSecure c; c.setCACert(""); HTTPClient h; h.begin(c, "https://example.invalid"); h.setConnectTimeout(snapdoor::cfg::HTTP_CONNECT_TIMEOUT_MS); h.setTimeout(snapdoor::cfg::HTTP_RESPONSE_TIMEOUT_MS);
+         Preferences p; p.begin("probe", true);
+         JsonDocument d; d["armed"] = true;
+         configTime(0, 0, "pool.ntp.org");
+         QueueHandle_t q = xQueueCreate(4, sizeof(int)); SemaphoreHandle_t m = xSemaphoreCreateMutex(); (void)q; (void)m;
+         Serial.println(psramFound()); Serial.println(ESP.getFreePsram());
+-        DoorState s = DoorState::Unknown; (void)s;
++        snapdoor::DoorState s = snapdoor::DoorState::Unknown; (void)s;
+     }
+ }
+ void loop() { yield(); }
+diff --git a/src/main.cpp b/src/main.cpp
+index 2e488e3..d3af2d8 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -1,10 +1,283 @@
++// Prompt 04 control loop. Slow capture/storage stays in EventRuntime worker.
+ #include <Arduino.h>
++#include <stdio.h>
++#include <string.h>
++#include "config.h"
++#include "hardware/DoorSensor.h"
++#include "hardware/Buzzer.h"
++#include "services/AlarmPolicy.h"
++#include "services/ConfigManager.h"
++#include "services/NvsConfigStore.h"
++#include "services/EventPipeline.h"
++#include "services/EventRuntime.h"
++#include "network/TimeService.h"
++#include "network/NetworkRuntime.h"
++#ifdef SNAPDOOR_HW_TEST_PROFILE
++#include <WiFi.h>
++#include <esp_system.h>
++#include <esp_heap_caps.h>
++#include "hardware/BuzzerTimer.h"
++#endif
++
++using namespace snapdoor;
++
++static DoorSensor door;
++static Buzzer buzzer;
++static NvsConfigStore nvs;
++static ConfigManager* configManager = nullptr;
++static NvsEpochStore epochStore;
++static EventIdGenerator eventIds(epochStore);
++static EventRuntime eventRuntime;
++static EventManager eventManager(eventIds, eventRuntime);
++static TimeService timeService;
++static NetworkRuntime networkRuntime(timeService, eventRuntime.storage());
++
++static ExecutionDecision checkRemote(const ControlRequest& request, bool policyAllowed) {
++    const uint32_t currentMs = millis();
++    const EventTime utc = timeService.eventTime(currentMs);
++    return CommandManager::checkExecution(request.deadline, request.command_id,
++        networkRuntime.commandDeviceId(), utc.valid ? utc.utc : nullptr,
++        currentMs, policyAllowed);
++}
++
++#ifdef SNAPDOOR_HW_TEST_PROFILE
++static BuzzerTimer diagnosticTimer;
++static bool diagnosticTimerWasActive = false;
++
++static void diagnosticStatus() {
++    const uint32_t now = millis();
++    const EventTime utc = timeService.eventTime(now);
++    Serial.printf("DIAG_STATUS ms=%lu reset=%u gpio13=%u door=%u isr=%lu\n",
++                  static_cast<unsigned long>(now), static_cast<unsigned>(esp_reset_reason()),
++                  static_cast<unsigned>(digitalRead(cfg::DOOR_GPIO)),
++                  static_cast<unsigned>(door.state()),
++                  static_cast<unsigned long>(door.interruptCount()));
++    Serial.printf("DIAG_MEMORY free_heap=%lu psram_found=%u psram_size=%lu free_psram=%lu capture_stack_hwm=%lu\n",
++                  static_cast<unsigned long>(ESP.getFreeHeap()), psramFound() ? 1U : 0U,
++                  static_cast<unsigned long>(ESP.getPsramSize()),
++                  static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_SPIRAM)),
++                  static_cast<unsigned long>(eventRuntime.stackHighWater()));
++    Serial.printf("DIAG_NETWORK wifi_status=%u ip=%s time_valid=%u utc=%s queue_hwm=%lu\n",
++                  static_cast<unsigned>(WiFi.status()), WiFi.localIP().toString().c_str(),
++                  utc.valid ? 1U : 0U, utc.valid ? utc.utc : "null",
++                  static_cast<unsigned long>(eventRuntime.queueHighWater()));
++    Serial.printf("DIAG_GATES buzzer_verified=%u door_verified=%u cloud_ready=%u\n",
++                  cfg::BUZZER_LEVEL_VERIFIED ? 1U : 0U,
++                  cfg::DOOR_LEVEL_VERIFIED ? 1U : 0U,
++                  networkRuntime.ready() ? 1U : 0U);
++}
++
++static void diagnosticCommand(const char* command) {
++    if (strcmp(command, "DIAG HELP") == 0) {
++        Serial.println("DIAG_COMMANDS STATUS SD CAMERA CAM_SD BUZZER_TIMER BUZZER");
++    } else if (strcmp(command, "DIAG STATUS") == 0) {
++        diagnosticStatus();
++    } else if (strcmp(command, "DIAG BUZZER_TIMER") == 0) {
++        diagnosticTimerWasActive = diagnosticTimer.start(millis(), cfg::BUZZER_MIN_DURATION_SEC);
++        Serial.printf("DIAG_BUZZER_TIMER started=%u gpio12_untouched=1\n",
++                      diagnosticTimerWasActive ? 1U : 0U);
++    } else if (strcmp(command, "DIAG BUZZER") == 0) {
++        const ConfigSnapshot applied = configManager->snapshot();
++        const bool allowed = buzzer.hardwareEnabled() &&
++            applied.mode == ArmMode::Armed && applied.buzzer_enabled;
++        const bool started = allowed && buzzer.start(millis(), cfg::BUZZER_MIN_DURATION_SEC);
++        Serial.printf("DIAG_BUZZER allowed=%u started=%u\n", allowed ? 1U : 0U,
++                      started ? 1U : 0U);
++    } else {
++        HardwareDiagnostic operation = HardwareDiagnostic::None;
++        if (strcmp(command, "DIAG SD") == 0) operation = HardwareDiagnostic::SdReadWrite;
++        else if (strcmp(command, "DIAG CAMERA") == 0) operation = HardwareDiagnostic::Camera;
++        else if (strcmp(command, "DIAG CAM_SD") == 0) operation = HardwareDiagnostic::CameraToSd;
++        if (operation == HardwareDiagnostic::None) Serial.println("DIAG_UNKNOWN_COMMAND");
++        else Serial.printf("DIAG_QUEUED accepted=%u\n",
++                           eventRuntime.requestDiagnostic(operation) ? 1U : 0U);
++    }
++}
++
++// Bounded, explicit device diagnostic input. Never present in release builds.
++static void readTestConfig() {
++    static char line[ConfigManager::kMaxStoredBytes]{};
++    static size_t length = 0;
++    static bool overflow = false;
++    for (unsigned i = 0; i < 16 && Serial.available(); ++i) {
++        const char c = static_cast<char>(Serial.read());
++        if (c == '\n') {
++            if (!overflow && length) {
++                line[length] = 0;
++                if (strncmp(line, "DIAG ", 5) == 0) diagnosticCommand(line);
++                else {
++                    const ConfigApply result = configManager->applyJson(line);
++                    if (result == ConfigApply::Applied) {
++                        buzzer.applyConfig(configManager->snapshot());
++                        eventRuntime.setCaptureAllowed(
++                            configManager->snapshot().mode == ArmMode::Armed);
++                    }
++                    Serial.printf("CONFIG_APPLY_RESULT=%u\n", static_cast<unsigned>(result));
++                }
++            }
++            length = 0;
++            overflow = false;
++        } else if (c != '\r') {
++            if (length + 1 < sizeof(line)) line[length++] = c;
++            else overflow = true;
++        }
++    }
++}
++#endif
+ 
+ void setup() {
+-    Serial.begin(115200);
+-    Serial.println("SnapDoor IoT - Environment Ready");
++    Serial.begin(cfg::SERIAL_BAUD_RATE);
++    char deviceId[24];
++    snprintf(deviceId, sizeof(deviceId), "SD-%012llX",
++             static_cast<unsigned long long>(ESP.getEfuseMac()));
++    const bool nvsReady = nvs.begin();
++    static ConfigManager config(deviceId, nvs);
++    configManager = &config;
++    const ConfigLoad loaded = config.load();
++    buzzer.begin();
++    buzzer.applyConfig(config.snapshot());
++    eventRuntime.setCaptureAllowed(config.snapshot().mode == ArmMode::Armed);
++    door.begin(millis());
++    eventManager.begin(door.state());
++    const bool idsReady = eventIds.begin(configManager->deviceId());
++    eventRuntime.bindHandoff(networkRuntime);
++    eventRuntime.bindRemoteSink(networkRuntime);
++    eventRuntime.bindTime(timeService);
++    const bool workerReady = eventRuntime.begin();
++    const bool networkReady = networkRuntime.begin();
++    Serial.printf("SnapDoor P02: config=%u, door=%s, buzzer_hw=%s\n",
++                  static_cast<unsigned>(loaded),
++                  door.state() == DoorState::Open ? "OPEN" : "CLOSED",
++                  buzzer.hardwareEnabled() ? "ENABLED" : "LOCKED");
++    if (!nvsReady) Serial.println("NVS unavailable: factory-safe config only");
++    if (!idsReady) Serial.println("EVENT_ID_UNAVAILABLE: events rejected; local alarm remains active");
++    if (!workerReady) Serial.println("EVENT_WORKER_UNAVAILABLE: events rejected; local alarm remains active");
++    if (!networkReady) Serial.println("NETWORK_WORKER_UNAVAILABLE: local alarm remains active");
++#ifdef SNAPDOOR_HW_TEST_PROFILE
++    Serial.println("DIAG_PROFILE_READY: send DIAG HELP; camera and SD require explicit commands");
++    diagnosticStatus();
++#endif
+ }
+ 
+ void loop() {
++    const uint32_t nowMs = millis();
++    buzzer.update(nowMs);
++    const DoorTransition transition = door.poll(nowMs);
++    ControlRequest remote{};
++    if (networkRuntime.takeControlRequest(remote)) {
++        ControlResult result{};
++        strcpy(result.command_id, remote.command_id);
++        const ConfigSnapshot currentConfig = configManager->snapshot();
++        const bool policyAllowed = currentConfig.mode == ArmMode::Armed &&
++            (remote.type != ControlRequestType::TestBuzzer || currentConfig.buzzer_enabled);
++        const ExecutionDecision due = remote.type == ControlRequestType::ApplyConfig
++            ? ExecutionDecision::Allowed : checkRemote(remote, policyAllowed);
++        if (due != ExecutionDecision::Allowed) {
++            result.type = ControlResultType::CommandFinished;
++            result.outcome = CommandOutcome::Rejected;
++            strcpy(result.error_code, CommandManager::executionError(due));
++        } else if (remote.type == ControlRequestType::ApplyConfig) {
++            result.type = ControlResultType::ConfigApplied;
++            result.config_apply = configManager->applyJson(remote.config_json);
++            if (result.config_apply == ConfigApply::Applied)
++                buzzer.applyConfig(configManager->snapshot());
++            if (result.config_apply == ConfigApply::Applied)
++                eventRuntime.setCaptureAllowed(
++                    configManager->snapshot().mode == ArmMode::Armed);
++        } else if (remote.type == ControlRequestType::TestBuzzer) {
++            result.type = ControlResultType::CommandFinished;
++            const ConfigSnapshot applied = configManager->snapshot();
++            ExecutionDecision atStart = ExecutionDecision::Allowed;
++            if (applied.mode != ArmMode::Armed || !applied.buzzer_enabled) {
++                result.outcome = CommandOutcome::Rejected;
++                strcpy(result.error_code, "POLICY_BLOCKED");
++            } else if (!buzzer.hardwareEnabled()) {
++                result.outcome = CommandOutcome::Rejected;
++                strcpy(result.error_code, "GPIO12_UNVERIFIED");
++            } else if ((atStart = checkRemote(remote, true)) != ExecutionDecision::Allowed) {
++                result.outcome = CommandOutcome::Rejected;
++                strcpy(result.error_code, CommandManager::executionError(atStart));
++            } else if (buzzer.start(millis(), cfg::BUZZER_MIN_DURATION_SEC)) {
++                result.outcome = CommandOutcome::Executed;
++            } else {
++                result.outcome = CommandOutcome::Failed;
++                strcpy(result.error_code, "BUZZER_FAILED");
++            }
++        } else {
++            const ConfigSnapshot applied = configManager->snapshot();
++            EventRecord testEvent{};
++            ExecutionDecision atQueue = ExecutionDecision::Allowed;
++            if (applied.mode != ArmMode::Armed) {
++                result.type = ControlResultType::CommandFinished;
++                result.outcome = CommandOutcome::Rejected;
++                strcpy(result.error_code, "POLICY_BLOCKED");
++            } else if (!eventManager.prepareTestCapture(
++                           applied, door.state(), nowMs, timeService.eventTime(nowMs), testEvent)) {
++                result.type = ControlResultType::CommandFinished;
++                result.outcome = CommandOutcome::Failed;
++                strcpy(result.error_code, "EVENT_ID_ERROR");
++            } else if (!networkRuntime.readyFor(testEvent)) {
++                result.type = ControlResultType::CommandFinished;
++                result.outcome = CommandOutcome::Rejected;
++                strcpy(result.error_code, "CLOUD_ID_MISMATCH");
++            } else if ((atQueue = checkRemote(remote, true)) != ExecutionDecision::Allowed) {
++                result.type = ControlResultType::CommandFinished;
++                result.outcome = CommandOutcome::Rejected;
++                strcpy(result.error_code, CommandManager::executionError(atQueue));
++            } else if (!eventRuntime.requestRemoteCapture(testEvent, remote.command_id,
++                                                         remote.deadline)) {
++                result.type = ControlResultType::CommandFinished;
++                result.outcome = CommandOutcome::Failed;
++                strcpy(result.error_code, "CAPTURE_QUEUE_FULL");
++            } else result.type = ControlResultType::CaptureQueued;
++        }
++        if (!networkRuntime.submitControlResult(result))
++            Serial.println("CONTROL_RESULT_QUEUE_FULL");
++    }
++#ifdef SNAPDOOR_HW_TEST_PROFILE
++    readTestConfig();
++    if (diagnosticTimerWasActive) {
++        diagnosticTimer.update(nowMs);
++        if (!diagnosticTimer.active()) {
++            diagnosticTimerWasActive = false;
++            Serial.println("DIAG_BUZZER_TIMER expired=1 gpio12_untouched=1");
++        }
++    }
++#endif
++    if (transition != DoorTransition::None) {
++        // The control loop alone owns config, sensor FSM and buzzer. Queue send
++        // is zero-wait. No camera, SD, network or worker mutex in this path.
++        const ConfigSnapshot snapshot = configManager->snapshot();
++        const EventTime eventTime = timeService.eventTime(nowMs);
++        const DispatchOutcome outcome = eventManager.transition(
++            transition, snapshot, defaultPolicySettings(), nowMs, nowMs, eventTime);
++        if (outcome.actions.start_buzzer) {
++            buzzer.start(nowMs, outcome.actions.buzzer_duration_sec);
++        }
++        // Rejected events are counted, never overwritten or reported SYNCED.
++    }
++    static uint32_t lastSnapshotMs = 0;
++    if (uint32_t(nowMs - lastSnapshotMs) >= cfg::NETWORK_TICK_MS) {
++        lastSnapshotMs = nowMs;
++        ControlSnapshot snapshot{};
++        snapshot.applied = configManager->snapshot();
++        snapshot.door = door.state();
++        snprintf(snapshot.boot_id, sizeof(snapshot.boot_id), "%s", eventIds.bootId());
++        snapshot.uptime_ms = nowMs;
++        networkRuntime.publishControlSnapshot(snapshot);
++    }
++#ifdef SNAPDOOR_HW_TEST_PROFILE
++    if (transition != DoorTransition::None)
++        Serial.printf("DIAG_DOOR transition=%u ms=%lu gpio13=%u\n",
++                      static_cast<unsigned>(transition), static_cast<unsigned long>(nowMs),
++                      static_cast<unsigned>(digitalRead(cfg::DOOR_GPIO)));
++    // Opt-in diagnostic firmware only; no upload or buzzer activation is implied.
++    static uint32_t lastCount = 0;
++    const uint32_t count = door.interruptCount();
++    if (count != lastCount) {
++        Serial.printf("SENSOR_ISR_COUNT=%lu\n", static_cast<unsigned long>(count));
++        lastCount = count;
++    }
++#endif
+     yield();
+ }
+diff --git a/test/test_native_config/test_main.cpp b/test/test_native_config/test_main.cpp
+index 314bdc6..095c3da 100644
+--- a/test/test_native_config/test_main.cpp
++++ b/test/test_native_config/test_main.cpp
+@@ -1,31 +1,69 @@
+-// Native sanity test (PRE-00): xác nhận toolchain host + Unity hoạt động và
+-// include/config.h biên dịch được ngoài Arduino. KHÔNG kiểm thử chức năng
+-// nghiệp vụ, không ánh xạ tới TC nào trong Excel.
++// Native test: cấu hình phát triển tập trung (include/config.h) khớp PRE-01 mục 5
++// và docs/DECISIONS.md. Không ánh xạ trực tiếp tới TC Excel (kiểm tra cấu hình,
++// không phải hành vi thiết bị).
+ #include <unity.h>
+ #include "config.h"
+ #include "models.h"
+ 
++using namespace snapdoor::cfg;
++
+ void setUp() {}
+ void tearDown() {}
+ 
+-// Giá trị PROVISIONAL phải khớp docs/DECISIONS.md (P-001..P-003); đổi giá trị thì cập nhật cả hai.
+-void test_provisional_defaults_match_decisions() {
++void test_pinout_fixed() {
++    TEST_ASSERT_EQUAL_INT(13, DOOR_GPIO);
++    TEST_ASSERT_EQUAL_INT(12, BUZZER_GPIO);
++    TEST_ASSERT_TRUE(SD_MODE == SdMode::OneBit);
++}
++
++void test_levels_marked_unverified() {
++    TEST_ASSERT_FALSE(DOOR_LEVEL_VERIFIED);
++    TEST_ASSERT_FALSE(BUZZER_LEVEL_VERIFIED);
++}
++
++void test_provisional_timing_values() {
+     TEST_ASSERT_EQUAL_UINT32(50, DOOR_DEBOUNCE_MS);
+-    TEST_ASSERT_EQUAL_UINT32(30, BUZZER_DEFAULT_DURATION_S);
+-    const uint32_t expected[] = {5, 10, 20, 40, 60};
+-    TEST_ASSERT_EQUAL_UINT32_ARRAY(expected, RETRY_BACKOFF_S, 5);
++    TEST_ASSERT_EQUAL_UINT32(30, BUZZER_DEFAULT_DURATION_SEC);
++    TEST_ASSERT_EQUAL_UINT32(1, BUZZER_MIN_DURATION_SEC);
++    TEST_ASSERT_EQUAL_UINT32(60, BUZZER_MAX_DURATION_SEC);
++    TEST_ASSERT_EQUAL_UINT32(8, EVENT_QUEUE_SIZE);
++    TEST_ASSERT_EQUAL_UINT32(1, MAX_JPEG_IN_FLIGHT);
++    TEST_ASSERT_EQUAL_UINT32(10000, WIFI_CONNECT_TIMEOUT_MS);
++    TEST_ASSERT_EQUAL_UINT32(5000, HTTP_CONNECT_TIMEOUT_MS);
++    TEST_ASSERT_EQUAL_UINT32(10000, HTTP_RESPONSE_TIMEOUT_MS);
++    TEST_ASSERT_EQUAL_UINT32(30000, HEARTBEAT_INTERVAL_MS);
++    TEST_ASSERT_EQUAL_UINT32(90000, OFFLINE_THRESHOLD_MS);
++    TEST_ASSERT_EQUAL_UINT32(5000, CONFIG_POLL_INTERVAL_MS);
++    TEST_ASSERT_EQUAL_UINT32(3000, COMMAND_POLL_INTERVAL_MS);
++    TEST_ASSERT_EQUAL_UINT32(60, COMMAND_EXPIRY_SEC);
++    TEST_ASSERT_EQUAL_UINT32(115200, SERIAL_BAUD_RATE);
++    TEST_ASSERT_TRUE(CAMERA_DEFAULT_FRAME_SIZE == FrameSize::VGA);
++    TEST_ASSERT_TRUE(CAMERA_FORMAT == PixelFormat::Jpeg);
++}
++
++// docx 11.3: 5/10/20/40/60 s = nhân đôi từ RETRY_INITIAL, chặn ở RETRY_MAX.
++void test_retry_bounds_reproduce_docx_sequence() {
++    const uint32_t expected[] = {5000, 10000, 20000, 40000, 60000, 60000};
++    uint32_t d = RETRY_INITIAL_DELAY_MS;
++    for (uint32_t e : expected) {
++        TEST_ASSERT_EQUAL_UINT32(e, d);
++        d = (d * 2 > RETRY_MAX_DELAY_MS) ? RETRY_MAX_DELAY_MS : d * 2;
++    }
+ }
+ 
+-// Pinout cố định theo docx 3.2 — không được tự đổi.
+-void test_pinout_constants() {
+-    TEST_ASSERT_EQUAL_INT(13, PIN_DOOR_SENSOR);
+-    TEST_ASSERT_EQUAL_INT(12, PIN_BUZZER);
+-    TEST_ASSERT_TRUE(SD_MMC_ONE_BIT_MODE);
++void test_boot_open_policy_defaults_are_conservative() {
++    TEST_ASSERT_FALSE(BOOT_OPEN_EVENT_ENABLED);
++    TEST_ASSERT_FALSE(BOOT_OPEN_BUZZER);
++    TEST_ASSERT_FALSE(BOOT_OPEN_CAPTURE);
++    TEST_ASSERT_FALSE(BOOT_OPEN_NOTIFY);
+ }
+ 
+ int main() {
+     UNITY_BEGIN();
+-    RUN_TEST(test_provisional_defaults_match_decisions);
+-    RUN_TEST(test_pinout_constants);
++    RUN_TEST(test_pinout_fixed);
++    RUN_TEST(test_levels_marked_unverified);
++    RUN_TEST(test_provisional_timing_values);
++    RUN_TEST(test_retry_bounds_reproduce_docx_sequence);
++    RUN_TEST(test_boot_open_policy_defaults_are_conservative);
+     return UNITY_END();
+ }

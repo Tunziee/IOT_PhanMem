@@ -1,0 +1,79 @@
+[
+  {
+    "name": "build_esp32cam",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe run -e esp32cam",
+    "started": "2026-12-05T00:22:01.2494929+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\build_esp32cam.log"
+  },
+  {
+    "name": "build_hw_test",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe run -e esp32cam_hw_test",
+    "started": "2026-12-05T00:22:16.5654979+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\build_hw_test.log"
+  },
+  {
+    "name": "native_all",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native",
+    "started": "2026-12-05T00:22:27.4246964+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\native_all.log"
+  },
+  {
+    "name": "native_storage",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native -f test_native_storage",
+    "started": "2026-12-05T00:22:54.2011417+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\native_storage.log"
+  },
+  {
+    "name": "native_sync",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native -f test_native_sync",
+    "started": "2026-12-05T00:22:57.2086807+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\native_sync.log"
+  },
+  {
+    "name": "native_remote",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native -f test_native_remote_control",
+    "started": "2026-12-05T00:23:00.6936440+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\native_remote.log"
+  },
+  {
+    "name": "native_pipeline",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native -f test_native_event_pipeline",
+    "started": "2026-12-05T00:23:04.1463995+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\native_pipeline.log"
+  },
+  {
+    "name": "mock_server",
+    "command": "python -I -m unittest discover -s tools/mock_cloud/tests -v",
+    "started": "2026-12-05T00:23:08.9117744+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\mock_server.log"
+  },
+  {
+    "name": "cloud_adapter",
+    "command": "python -I tools/cloud_adapter_integration/test_adapter_mock.py",
+    "started": "2026-12-05T00:23:37.5036182+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\cloud_adapter.log"
+  },
+  {
+    "name": "sync_integration",
+    "command": "python -I tools/sync_integration/test_sync_mock.py",
+    "started": "2026-12-05T00:23:53.1839757+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\sync_integration.log"
+  },
+  {
+    "name": "remote_integration",
+    "command": "python -I tools/remote_control_integration/test_remote_mock.py",
+    "started": "2026-12-05T00:24:09.1921548+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\qc\\prompt12\\remote_integration.log"
+  }
+]

@@ -1,0 +1,86 @@
+﻿[
+    {
+        "name":  "build_esp32cam",
+        "command":  "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe run -e esp32cam",
+        "started":  "2026-12-05T16:03:19.4565890+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\build_esp32cam.log"
+    },
+    {
+        "name":  "build_hw_test",
+        "command":  "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe run -e esp32cam_hw_test",
+        "started":  "2026-12-05T16:04:13.7069459+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\build_hw_test.log"
+    },
+    {
+        "name":  "profile_isolation",
+        "command":  "python -I scripts/handover/verify_profile_isolation.py",
+        "started":  "2026-12-05T16:05:11.5585190+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\profile_isolation.log"
+    },
+    {
+        "name":  "native_all",
+        "command":  "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native",
+        "started":  "2026-12-05T16:05:11.6861692+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\native_all.log"
+    },
+    {
+        "name":  "mock_server",
+        "command":  "python -I -m unittest discover -s tools/mock_cloud/tests -v",
+        "started":  "2026-12-05T16:05:57.1991829+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\mock_server.log"
+    },
+    {
+        "name":  "cloud_adapter",
+        "command":  "python -I tools/cloud_adapter_integration/test_adapter_mock.py",
+        "started":  "2026-12-05T16:06:25.9034318+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\cloud_adapter.log"
+    },
+    {
+        "name":  "sync_integration",
+        "command":  "python -I tools/sync_integration/test_sync_mock.py",
+        "started":  "2026-12-05T16:06:40.4602229+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\sync_integration.log"
+    },
+    {
+        "name":  "remote_integration",
+        "command":  "python -I tools/remote_control_integration/test_remote_mock.py",
+        "started":  "2026-12-05T16:06:54.3831922+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\remote_integration.log"
+    },
+    {
+        "name":  "traceability",
+        "command":  "python -I scripts/gen_traceability.py",
+        "started":  "2026-12-05T16:07:08.8084787+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\traceability.log"
+    },
+    {
+        "name":  "handover_verify_old_snapshot",
+        "command":  "python -I qc/prompt12_1/verify_handover.py",
+        "started":  "2026-12-05T16:07:09.4513010+07:00",
+        "exit_code":  1,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\handover_verify_old_snapshot.log"
+    },
+    {
+        "name":  "qc_compile",
+        "command":  "g++ qc/prompt12/qc_faults.cpp + product sources",
+        "started":  "2026-12-05T16:07:14.2616358+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\qc_compile.log"
+    },
+    {
+        "name":  "qc_faults",
+        "command":  "qc_faults.exe",
+        "started":  "2026-12-05T16:07:14.4114283+07:00",
+        "exit_code":  0,
+        "log":  "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\live_camera\\prompt15_3\\final_checks\\qc_faults.log"
+    }
+]

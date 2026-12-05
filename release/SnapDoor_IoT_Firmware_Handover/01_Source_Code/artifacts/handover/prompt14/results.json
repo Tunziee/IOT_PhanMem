@@ -1,0 +1,86 @@
+[
+  {
+    "name": "build_esp32cam",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe run -e esp32cam",
+    "started": "2026-12-05T12:39:09.9559395+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\build_esp32cam.log"
+  },
+  {
+    "name": "build_hw_test",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe run -e esp32cam_hw_test",
+    "started": "2026-12-05T12:39:49.3048212+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\build_hw_test.log"
+  },
+  {
+    "name": "profile_isolation",
+    "command": "python -I scripts/handover/verify_profile_isolation.py",
+    "started": "2026-12-05T12:40:07.9702350+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\profile_isolation.log"
+  },
+  {
+    "name": "native_all",
+    "command": "C:\\Users\\tayb1\\.platformio\\penv\\Scripts\\pio.exe test -e native",
+    "started": "2026-12-05T12:40:08.0862882+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\native_all.log"
+  },
+  {
+    "name": "mock_server",
+    "command": "python -I -m unittest discover -s tools/mock_cloud/tests -v",
+    "started": "2026-12-05T12:40:51.4846990+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\mock_server.log"
+  },
+  {
+    "name": "cloud_adapter",
+    "command": "python -I tools/cloud_adapter_integration/test_adapter_mock.py",
+    "started": "2026-12-05T12:41:20.5088749+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\cloud_adapter.log"
+  },
+  {
+    "name": "sync_integration",
+    "command": "python -I tools/sync_integration/test_sync_mock.py",
+    "started": "2026-12-05T12:41:35.9083951+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\sync_integration.log"
+  },
+  {
+    "name": "remote_integration",
+    "command": "python -I tools/remote_control_integration/test_remote_mock.py",
+    "started": "2026-12-05T12:41:53.2722704+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\remote_integration.log"
+  },
+  {
+    "name": "traceability",
+    "command": "python -I scripts/gen_traceability.py",
+    "started": "2026-12-05T12:42:14.6623776+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\traceability.log"
+  },
+  {
+    "name": "handover_verify_old_snapshot",
+    "command": "python -I qc/prompt12_1/verify_handover.py",
+    "started": "2026-12-05T12:42:16.4477219+07:00",
+    "exit_code": 1,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\handover_verify_old_snapshot.log"
+  },
+  {
+    "name": "qc_compile",
+    "command": "g++ qc/prompt12/qc_faults.cpp + product sources",
+    "started": "2026-12-05T12:42:28.4610994+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\qc_compile.log"
+  },
+  {
+    "name": "qc_faults",
+    "command": "qc_faults.exe",
+    "started": "2026-12-05T12:42:28.7373729+07:00",
+    "exit_code": 0,
+    "log": "C:\\Du_lieu\\IOT\\DoAn_IoT\\DoAn_IoT\\artifacts\\handover\\prompt14\\qc_faults.log"
+  }
+]

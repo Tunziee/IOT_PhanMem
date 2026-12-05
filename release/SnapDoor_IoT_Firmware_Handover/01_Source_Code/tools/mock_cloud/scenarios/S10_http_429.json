@@ -1,0 +1,12 @@
+{
+  "id": "S10",
+  "title": "HTTP 429 (Retry-After: 5)",
+  "firebase": {
+    "fault": "http_429",
+    "remaining": 2
+  },
+  "supabase": null,
+  "related_tc": "TC_SYNC_003",
+  "firmware_expectation": "Tôn trọng Retry-After/backoff",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

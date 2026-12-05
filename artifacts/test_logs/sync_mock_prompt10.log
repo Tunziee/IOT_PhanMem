@@ -1,0 +1,14 @@
+test_both_clouds_fail_pending_ready (__main__.SyncMockIntegration.test_both_clouds_fail_pending_ready) ... ok
+test_firebase_503_supabase_success (__main__.SyncMockIntegration.test_firebase_503_supabase_success) ... ok
+test_firebase_success_stops_chain (__main__.SyncMockIntegration.test_firebase_success_stops_chain) ... ok
+test_invalid_json_ack_falls_back (__main__.SyncMockIntegration.test_invalid_json_ack_falls_back) ... ok
+test_lost_firebase_ack_can_exist_on_both_providers (__main__.SyncMockIntegration.test_lost_firebase_ack_can_exist_on_both_providers) ... ok
+test_offline_skips_cloud_and_saves_pending (__main__.SyncMockIntegration.test_offline_skips_cloud_and_saves_pending) ... ok
+test_partial_firebase_then_supabase (__main__.SyncMockIntegration.test_partial_firebase_then_supabase) ... ok
+test_pending_replay_after_transient_fault (__main__.SyncMockIntegration.test_pending_replay_after_transient_fault) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 18.611s
+
+OK
+EXIT_CODE=0

@@ -1,0 +1,33 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 12 tests
+
+Processing test_native_sync in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_sync\test_main.cpp:389: test_firebase_success_stops_chain	[PASSED]
+test\test_native_sync\test_main.cpp:390: test_fallback_supabase_same_id	[PASSED]
+test\test_native_sync\test_main.cpp:391: test_cloud_errors_save_ready_and_replay_ack	[PASSED]
+test\test_native_sync\test_main.cpp:392: test_offline_pending_and_unprovisioned_degraded	[PASSED]
+test\test_native_sync\test_main.cpp:393: test_terminal_400_stops_failover	[PASSED]
+test\test_native_sync\test_main.cpp:394: test_auth_failure_fails_over_without_hot_retry	[PASSED]
+test\test_native_sync\test_main.cpp:395: test_partial_image_and_sd_failure_not_safe	[PASSED]
+test\test_native_sync\test_main.cpp:396: test_lost_ack_then_retry_same_id	[PASSED]
+test\test_native_sync\test_main.cpp:397: test_local_ack_failure_keeps_pending	[PASSED]
+test\test_native_sync\test_main.cpp:398: test_corrupt_pending_does_not_call_cloud	[PASSED]
+test\test_native_sync\test_main.cpp:399: test_retry_after_rollover_and_one_per_cycle	[PASSED]
+test\test_native_sync\test_main.cpp:400: test_pending_codec_rejects_oversize_and_bad_timestamp	[PASSED]
+test\test_native_sync\test_main.cpp:401: test_terminal_replay_is_blocked_without_deleting_ready	[PASSED]
+test\test_native_sync\test_main.cpp:402: test_metadata_400_after_image_does_not_fail_over	[PASSED]
+test\test_native_sync\test_main.cpp:403: test_invalid_cloud_configuration_is_degraded_not_fake_failure	[PASSED]
+test\test_native_sync\test_main.cpp:404: test_corrupt_pending_before_valid_record_does_not_starve_replay	[PASSED]
+test\test_native_sync\test_main.cpp:405: test_90_alternating_cloud_outcomes_keep_failover_order	[PASSED]
+test\test_native_sync\test_main.cpp:406: test_partial_local_ack_marker_stays_unrecoverable_after_retry	[PASSED]
+-------------- native:test_native_sync [PASSED] Took 7.18 seconds --------------
+
+=================================== SUMMARY ===================================
+Environment    Test              Status    Duration
+-------------  ----------------  --------  ------------
+native         test_native_sync  PASSED    00:00:07.177
+================= 18 test cases: 18 succeeded in 00:00:07.177 =================
+EXIT_CODE=0

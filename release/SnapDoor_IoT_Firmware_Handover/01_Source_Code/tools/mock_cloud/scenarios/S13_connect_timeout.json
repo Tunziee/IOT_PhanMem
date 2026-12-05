@@ -1,0 +1,12 @@
+{
+  "id": "S13",
+  "title": "Treo kết nối (xem README: giới hạn)",
+  "firebase": {
+    "fault": "connect_timeout",
+    "delay_s": 12
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_002",
+  "firmware_expectation": "Timeout hữu hạn, fallback",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

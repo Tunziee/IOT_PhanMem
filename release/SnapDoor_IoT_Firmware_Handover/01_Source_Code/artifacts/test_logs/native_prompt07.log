@@ -1,0 +1,180 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 11 tests
+
+Processing test_native_buzzer in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_buzzer\test_main.cpp:54: test_timer_boundary_and_stop	[PASSED]
+test\test_native_buzzer\test_main.cpp:55: test_invalid_duration_does_not_extend_alarm	[PASSED]
+test\test_native_buzzer\test_main.cpp:56: test_retrigger_restarts_provisional_timer	[PASSED]
+test\test_native_buzzer\test_main.cpp:57: test_rollover_and_max_duration	[PASSED]
+------------- native:test_native_buzzer [PASSED] Took 3.86 seconds -------------
+
+Processing test_native_camera in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_camera\test_main.cpp:63: test_jpeg_markers_and_size	[PASSED]
+test\test_native_camera\test_main.cpp:64: test_frame_move_releases_once	[PASSED]
+test\test_native_camera\test_main.cpp:65: test_frame_move_assignment_releases_previous_handle	[PASSED]
+test\test_native_camera\test_main.cpp:66: test_null_handle_cannot_be_owned	[PASSED]
+------------- native:test_native_camera [PASSED] Took 2.21 seconds -------------
+
+Processing test_native_cloud in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_cloud\test_main.cpp:188: test_firebase_full_ack_and_serialization	[PASSED]
+test\test_native_cloud\test_main.cpp:189: test_supabase_independent_ack	[PASSED]
+test\test_native_cloud\test_main.cpp:190: test_partial_image_metadata_failure_and_retry_id	[PASSED]
+test\test_native_cloud\test_main.cpp:191: test_missing_wrong_ack_and_2xx_not_success	[PASSED]
+test\test_native_cloud\test_main.cpp:192: test_metadata_ack_missing_or_image_not_committed	[PASSED]
+test\test_native_cloud\test_main.cpp:193: test_metadata_only_camera_error	[PASSED]
+test\test_native_cloud\test_main.cpp:194: test_auth_409_413_429_5xx_and_lost_ack	[PASSED]
+test\test_native_cloud\test_main.cpp:195: test_unconfigured_identity_time_and_image_rejected	[PASSED]
+test\test_native_cloud\test_main.cpp:196: test_bad_jpeg_and_event_timestamp_validation	[PASSED]
+------------- native:test_native_cloud [PASSED] Took 3.17 seconds -------------
+
+Processing test_native_config in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_config\test_main.cpp:63: test_pinout_fixed	[PASSED]
+test\test_native_config\test_main.cpp:64: test_levels_marked_unverified	[PASSED]
+test\test_native_config\test_main.cpp:65: test_provisional_timing_values	[PASSED]
+test\test_native_config\test_main.cpp:66: test_retry_bounds_reproduce_docx_sequence	[PASSED]
+test\test_native_config\test_main.cpp:67: test_boot_open_policy_defaults_are_conservative	[PASSED]
+------------- native:test_native_config [PASSED] Took 2.21 seconds -------------
+
+Processing test_native_config_manager in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_config_manager\test_main.cpp:108: test_factory_default_is_safe_and_missing_does_not_write	[PASSED]
+test\test_native_config_manager\test_main.cpp:109: test_apply_idempotent_stale_and_conflict	[PASSED]
+test\test_native_config_manager\test_main.cpp:110: test_reject_schema_and_range_without_changing_applied	[PASSED]
+test\test_native_config_manager\test_main.cpp:111: test_reboot_restores_last_good_and_corruption_falls_back	[PASSED]
+test\test_native_config_manager\test_main.cpp:112: test_persistence_failure_keeps_applied_version	[PASSED]
+--------- native:test_native_config_manager [PASSED] Took 2.20 seconds ---------
+
+Processing test_native_event_pipeline in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_event_pipeline\test_main.cpp:245: test_id_restart_and_validation	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:246: test_id_fail_closed_and_rollover	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:247: test_event_snapshot_no_duplicate_and_reopen	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:248: test_boot_open_and_disarmed_deferred	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:249: test_queue_full_and_alarm_intent_survives	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:250: test_queue_initialization_failure_is_not_overflow	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:251: test_consumer_unavailable_never_captures	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:252: test_capture_failure_metadata_only	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:253: test_frame_ownership_and_storage_failure	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:254: test_null_handoff_and_no_image	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:255: test_reservation_failure_never_captures	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:256: test_invalid_cloud_identity_never_captures	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:257: test_handoff_failure_releases_frame_and_permit_once	[PASSED]
+--------- native:test_native_event_pipeline [PASSED] Took 2.13 seconds ---------
+
+Processing test_native_network in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_network\test_main.cpp:251: test_wifi_unconfigured_and_connect	[PASSED]
+test\test_native_network\test_main.cpp:252: test_wifi_timeout_backoff_jitter_and_reconnect	[PASSED]
+test\test_native_network\test_main.cpp:253: test_wifi_rollover_and_backoff_cap	[PASSED]
+test\test_native_network\test_main.cpp:254: test_ntp_validity_holdover_rollback_and_wrap	[PASSED]
+test\test_native_network\test_main.cpp:255: test_https_json_wire_contract_and_ack_boundary	[PASSED]
+test\test_native_network\test_main.cpp:256: test_https_binary_upload_partial_write_and_close	[PASSED]
+test\test_native_network\test_main.cpp:257: test_https_json_post_and_partial_write_failure	[PASSED]
+test\test_native_network\test_main.cpp:258: test_https_guards_no_network_attempt	[PASSED]
+test\test_native_network\test_main.cpp:259: test_https_dns_tls_and_timeout_close	[PASSED]
+test\test_native_network\test_main.cpp:260: test_https_total_budget_and_interrupted_body	[PASSED]
+test\test_native_network\test_main.cpp:261: test_https_status_retry_after_and_redirect	[PASSED]
+test\test_native_network\test_main.cpp:262: test_https_oversize_malformed_chunked_and_auth	[PASSED]
+test\test_native_network\test_main.cpp:263: test_http_classification_and_retry_after_limits	[PASSED]
+test\test_native_network\test_main.cpp:264: test_event_timestamp_snapshot_does_not_rewrite_history	[PASSED]
+------------ native:test_native_network [PASSED] Took 2.27 seconds ------------
+
+Processing test_native_policy in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_policy\test_main.cpp:117: test_armed_door_open_full_alarm	[PASSED]
+test\test_native_policy\test_main.cpp:118: test_armed_buzzer_disabled	[PASSED]
+test\test_native_policy\test_main.cpp:119: test_armed_notification_disabled	[PASSED]
+test\test_native_policy\test_main.cpp:120: test_disarmed_never_buzzes_or_notifies	[PASSED]
+test\test_native_policy\test_main.cpp:121: test_disarmed_capture_is_configurable	[PASSED]
+test\test_native_policy\test_main.cpp:122: test_boot_open_default_reports_only	[PASSED]
+test\test_native_policy\test_main.cpp:123: test_boot_open_when_enabled_respects_mode	[PASSED]
+test\test_native_policy\test_main.cpp:124: test_disarm_stops_buzzer	[PASSED]
+test\test_native_policy\test_main.cpp:125: test_buzzer_duration_bounds	[PASSED]
+test\test_native_policy\test_main.cpp:126: test_invalid_duration_in_snapshot_falls_back_to_default	[PASSED]
+test\test_native_policy\test_main.cpp:127: test_test_capture_not_an_alarm	[PASSED]
+------------- native:test_native_policy [PASSED] Took 2.00 seconds -------------
+
+Processing test_native_sensor in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_sensor\test_main.cpp:58: test_boot_open_is_status_only	[PASSED]
+test\test_native_sensor\test_main.cpp:59: test_open_once_then_rearm_after_stable_close	[PASSED]
+test\test_native_sensor\test_main.cpp:60: test_bounce_and_49ms_are_rejected	[PASSED]
+test\test_native_sensor\test_main.cpp:61: test_both_edges_and_inverse_polarity	[PASSED]
+test\test_native_sensor\test_main.cpp:62: test_millis_rollover	[PASSED]
+------------- native:test_native_sensor [PASSED] Took 1.93 seconds -------------
+
+Processing test_native_storage in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_storage\test_main.cpp:197: test_save_ready_and_read_both_files	[PASSED]
+test\test_native_storage\test_main.cpp:198: test_capture_error_is_metadata_only	[PASSED]
+test\test_native_storage\test_main.cpp:199: test_reject_duplicate_and_path_traversal	[PASSED]
+test\test_native_storage\test_main.cpp:200: test_bad_metadata_and_jpeg_rejected_before_write	[PASSED]
+test\test_native_storage\test_main.cpp:201: test_card_full_never_writes_ready	[PASSED]
+test\test_native_storage\test_main.cpp:202: test_partial_write_and_rename_failure_remain_incomplete	[PASSED]
+test\test_native_storage\test_main.cpp:203: test_corrupt_file_or_missing_image_is_not_ready	[PASSED]
+test\test_native_storage\test_main.cpp:204: test_missing_card_and_unfinished_crash_state	[PASSED]
+test\test_native_storage\test_main.cpp:205: test_ack_marker_survives_reboot_without_removing_pending	[PASSED]
+test\test_native_storage\test_main.cpp:206: test_partial_ack_write_never_claims_synced	[PASSED]
+test\test_native_storage\test_main.cpp:207: test_terminal_block_marker_survives_reboot	[PASSED]
+------------ native:test_native_storage [PASSED] Took 2.44 seconds ------------
+
+Processing test_native_sync in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_sync\test_main.cpp:319: test_firebase_success_stops_chain	[PASSED]
+test\test_native_sync\test_main.cpp:320: test_fallback_supabase_same_id	[PASSED]
+test\test_native_sync\test_main.cpp:321: test_cloud_errors_save_ready_and_replay_ack	[PASSED]
+test\test_native_sync\test_main.cpp:322: test_offline_pending_and_unprovisioned_degraded	[PASSED]
+test\test_native_sync\test_main.cpp:323: test_terminal_400_stops_failover	[PASSED]
+test\test_native_sync\test_main.cpp:324: test_auth_failure_fails_over_without_hot_retry	[PASSED]
+test\test_native_sync\test_main.cpp:325: test_partial_image_and_sd_failure_not_safe	[PASSED]
+test\test_native_sync\test_main.cpp:326: test_lost_ack_then_retry_same_id	[PASSED]
+test\test_native_sync\test_main.cpp:327: test_local_ack_failure_keeps_pending	[PASSED]
+test\test_native_sync\test_main.cpp:328: test_corrupt_pending_does_not_call_cloud	[PASSED]
+test\test_native_sync\test_main.cpp:329: test_retry_after_rollover_and_one_per_cycle	[PASSED]
+test\test_native_sync\test_main.cpp:330: test_pending_codec_rejects_oversize_and_bad_timestamp	[PASSED]
+test\test_native_sync\test_main.cpp:331: test_terminal_replay_is_blocked_without_deleting_ready	[PASSED]
+test\test_native_sync\test_main.cpp:332: test_metadata_400_after_image_does_not_fail_over	[PASSED]
+test\test_native_sync\test_main.cpp:333: test_invalid_cloud_configuration_is_degraded_not_fake_failure	[PASSED]
+-------------- native:test_native_sync [PASSED] Took 2.59 seconds --------------
+
+=================================== SUMMARY ===================================
+Environment    Test                        Status    Duration
+-------------  --------------------------  --------  ------------
+native         test_native_buzzer          PASSED    00:00:03.856
+native         test_native_camera          PASSED    00:00:02.212
+native         test_native_cloud           PASSED    00:00:03.166
+native         test_native_config          PASSED    00:00:02.212
+native         test_native_config_manager  PASSED    00:00:02.203
+native         test_native_event_pipeline  PASSED    00:00:02.125
+native         test_native_network         PASSED    00:00:02.268
+native         test_native_policy          PASSED    00:00:01.996
+native         test_native_sensor          PASSED    00:00:01.932
+native         test_native_storage         PASSED    00:00:02.443
+native         test_native_sync            PASSED    00:00:02.591
+================= 96 test cases: 96 succeeded in 00:00:27.003 =================

@@ -1,0 +1,15 @@
+{
+  "id": "S17",
+  "title": "Cloud lưu nhưng mất ACK",
+  "firebase": {
+    "fault": "lost_ack",
+    "endpoints": [
+      "event_meta"
+    ],
+    "remaining": 1
+  },
+  "supabase": null,
+  "related_tc": "TC_SYNC_002",
+  "firmware_expectation": "Retry cùng ID; upsert không tạo trùng",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

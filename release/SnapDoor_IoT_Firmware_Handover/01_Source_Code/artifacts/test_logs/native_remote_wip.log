@@ -1,0 +1,24 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 12 tests
+
+Processing test_native_remote_control in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_remote_control\test_main.cpp:233: test_command_schema_and_type_are_strict	[PASSED]
+test\test_native_remote_control\test_main.cpp:234: test_expiry_wrong_device_and_untrusted_clock	[PASSED]
+test\test_native_remote_control\test_main.cpp:235: test_durable_marker_precedes_execution_and_duplicate	[PASSED]
+test\test_native_remote_control\test_main.cpp:236: test_reboot_in_progress_never_reexecutes	[PASSED]
+test\test_native_remote_control\test_main.cpp:237: test_ledger_failure_blocks_side_effect	[PASSED]
+test\test_native_remote_control\test_main.cpp:238: test_finish_then_ack_persists_result	[PASSED]
+test\test_native_remote_control\test_main.cpp:239: test_heartbeat_never_invents_hardware_health	[PASSED]
+test\test_native_remote_control\test_main.cpp:240: test_ack_requires_matching_command_and_status	[PASSED]
+test\test_native_remote_control\test_main.cpp:241: test_config_fetch_and_heartbeat_ack	[PASSED]
+test\test_native_remote_control\test_main.cpp:242: test_remote_capture_is_separate_from_intrusion	[PASSED]
+--------- native:test_native_remote_control [PASSED] Took 4.49 seconds ---------
+
+=================================== SUMMARY ===================================
+Environment    Test                        Status    Duration
+-------------  --------------------------  --------  ------------
+native         test_native_remote_control  PASSED    00:00:04.486
+================= 10 test cases: 10 succeeded in 00:00:04.486 =================

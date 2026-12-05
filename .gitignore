@@ -9,6 +9,7 @@
 
 # ===== Secrets — KHÔNG BAO GIỜ commit =====
 include/secrets.h
+/src/local/
 secrets.h
 *.secrets.h
 .env

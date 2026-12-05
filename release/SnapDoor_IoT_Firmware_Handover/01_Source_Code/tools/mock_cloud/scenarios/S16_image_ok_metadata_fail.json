@@ -1,0 +1,14 @@
+{
+  "id": "S16",
+  "title": "Ảnh OK, metadata lỗi",
+  "firebase": {
+    "fault": "http_500",
+    "endpoints": [
+      "event_meta"
+    ]
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_003",
+  "firmware_expectation": "Không SYNCED; retry/fallback cùng event_id",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

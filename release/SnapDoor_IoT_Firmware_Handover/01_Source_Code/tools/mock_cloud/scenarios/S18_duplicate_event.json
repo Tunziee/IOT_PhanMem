@@ -1,0 +1,9 @@
+{
+  "id": "S18",
+  "title": "Gửi trùng event_id (gửi 2 lần)",
+  "firebase": null,
+  "supabase": null,
+  "related_tc": "TC_SYNC_002",
+  "firmware_expectation": "Upsert: created=false lần 2",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

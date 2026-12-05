@@ -1,0 +1,14 @@
+{
+  "id": "S09",
+  "title": "HTTP 413",
+  "firebase": {
+    "fault": "http_413",
+    "endpoints": [
+      "event_image"
+    ]
+  },
+  "supabase": null,
+  "related_tc": "bổ sung",
+  "firmware_expectation": "Ảnh quá lớn: không retry y nguyên, ghi lỗi",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

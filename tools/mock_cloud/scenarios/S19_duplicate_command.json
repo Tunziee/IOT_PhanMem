@@ -1,0 +1,14 @@
+{
+  "id": "S19",
+  "title": "Lệnh trùng",
+  "firebase": {
+    "fault": "duplicate_command",
+    "endpoints": [
+      "commands"
+    ]
+  },
+  "supabase": null,
+  "related_tc": "TC_CMD_002",
+  "firmware_expectation": "Không thực hiện lại",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

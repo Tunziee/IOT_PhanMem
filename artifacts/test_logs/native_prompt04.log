@@ -1,0 +1,115 @@
+Verbosity level can be increased via `-v, -vv, or -vvv` option
+Collected 8 tests
+
+Processing test_native_buzzer in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_buzzer\test_main.cpp:54: test_timer_boundary_and_stop	[PASSED]
+test\test_native_buzzer\test_main.cpp:55: test_invalid_duration_does_not_extend_alarm	[PASSED]
+test\test_native_buzzer\test_main.cpp:56: test_retrigger_restarts_provisional_timer	[PASSED]
+test\test_native_buzzer\test_main.cpp:57: test_rollover_and_max_duration	[PASSED]
+------------- native:test_native_buzzer [PASSED] Took 2.42 seconds -------------
+
+Processing test_native_camera in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_camera\test_main.cpp:63: test_jpeg_markers_and_size	[PASSED]
+test\test_native_camera\test_main.cpp:64: test_frame_move_releases_once	[PASSED]
+test\test_native_camera\test_main.cpp:65: test_frame_move_assignment_releases_previous_handle	[PASSED]
+test\test_native_camera\test_main.cpp:66: test_null_handle_cannot_be_owned	[PASSED]
+------------- native:test_native_camera [PASSED] Took 1.53 seconds -------------
+
+Processing test_native_config in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_config\test_main.cpp:63: test_pinout_fixed	[PASSED]
+test\test_native_config\test_main.cpp:64: test_levels_marked_unverified	[PASSED]
+test\test_native_config\test_main.cpp:65: test_provisional_timing_values	[PASSED]
+test\test_native_config\test_main.cpp:66: test_retry_bounds_reproduce_docx_sequence	[PASSED]
+test\test_native_config\test_main.cpp:67: test_boot_open_policy_defaults_are_conservative	[PASSED]
+------------- native:test_native_config [PASSED] Took 1.60 seconds -------------
+
+Processing test_native_config_manager in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_config_manager\test_main.cpp:108: test_factory_default_is_safe_and_missing_does_not_write	[PASSED]
+test\test_native_config_manager\test_main.cpp:109: test_apply_idempotent_stale_and_conflict	[PASSED]
+test\test_native_config_manager\test_main.cpp:110: test_reject_schema_and_range_without_changing_applied	[PASSED]
+test\test_native_config_manager\test_main.cpp:111: test_reboot_restores_last_good_and_corruption_falls_back	[PASSED]
+test\test_native_config_manager\test_main.cpp:112: test_persistence_failure_keeps_applied_version	[PASSED]
+--------- native:test_native_config_manager [PASSED] Took 1.41 seconds ---------
+
+Processing test_native_event_pipeline in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_event_pipeline\test_main.cpp:209: test_id_restart_and_validation	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:210: test_id_fail_closed_and_rollover	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:211: test_event_snapshot_no_duplicate_and_reopen	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:212: test_boot_open_and_disarmed_deferred	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:213: test_queue_full_and_alarm_intent_survives	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:214: test_queue_initialization_failure_is_not_overflow	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:215: test_consumer_unavailable_never_captures	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:216: test_capture_failure_metadata_only	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:217: test_frame_ownership_and_storage_failure	[PASSED]
+test\test_native_event_pipeline\test_main.cpp:218: test_null_handoff_and_no_image	[PASSED]
+--------- native:test_native_event_pipeline [PASSED] Took 1.58 seconds ---------
+
+Processing test_native_policy in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_policy\test_main.cpp:117: test_armed_door_open_full_alarm	[PASSED]
+test\test_native_policy\test_main.cpp:118: test_armed_buzzer_disabled	[PASSED]
+test\test_native_policy\test_main.cpp:119: test_armed_notification_disabled	[PASSED]
+test\test_native_policy\test_main.cpp:120: test_disarmed_never_buzzes_or_notifies	[PASSED]
+test\test_native_policy\test_main.cpp:121: test_disarmed_capture_is_configurable	[PASSED]
+test\test_native_policy\test_main.cpp:122: test_boot_open_default_reports_only	[PASSED]
+test\test_native_policy\test_main.cpp:123: test_boot_open_when_enabled_respects_mode	[PASSED]
+test\test_native_policy\test_main.cpp:124: test_disarm_stops_buzzer	[PASSED]
+test\test_native_policy\test_main.cpp:125: test_buzzer_duration_bounds	[PASSED]
+test\test_native_policy\test_main.cpp:126: test_invalid_duration_in_snapshot_falls_back_to_default	[PASSED]
+test\test_native_policy\test_main.cpp:127: test_test_capture_not_an_alarm	[PASSED]
+------------- native:test_native_policy [PASSED] Took 1.34 seconds -------------
+
+Processing test_native_sensor in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_sensor\test_main.cpp:58: test_boot_open_is_status_only	[PASSED]
+test\test_native_sensor\test_main.cpp:59: test_open_once_then_rearm_after_stable_close	[PASSED]
+test\test_native_sensor\test_main.cpp:60: test_bounce_and_49ms_are_rejected	[PASSED]
+test\test_native_sensor\test_main.cpp:61: test_both_edges_and_inverse_polarity	[PASSED]
+test\test_native_sensor\test_main.cpp:62: test_millis_rollover	[PASSED]
+------------- native:test_native_sensor [PASSED] Took 1.36 seconds -------------
+
+Processing test_native_storage in native environment
+--------------------------------------------------------------------------------
+Building...
+Testing...
+test\test_native_storage\test_main.cpp:159: test_save_ready_and_read_both_files	[PASSED]
+test\test_native_storage\test_main.cpp:160: test_capture_error_is_metadata_only	[PASSED]
+test\test_native_storage\test_main.cpp:161: test_reject_duplicate_and_path_traversal	[PASSED]
+test\test_native_storage\test_main.cpp:162: test_bad_metadata_and_jpeg_rejected_before_write	[PASSED]
+test\test_native_storage\test_main.cpp:163: test_card_full_never_writes_ready	[PASSED]
+test\test_native_storage\test_main.cpp:164: test_partial_write_and_rename_failure_remain_incomplete	[PASSED]
+test\test_native_storage\test_main.cpp:165: test_corrupt_file_or_missing_image_is_not_ready	[PASSED]
+test\test_native_storage\test_main.cpp:166: test_missing_card_and_unfinished_crash_state	[PASSED]
+------------ native:test_native_storage [PASSED] Took 1.95 seconds ------------
+
+=================================== SUMMARY ===================================
+Environment    Test                        Status    Duration
+-------------  --------------------------  --------  ------------
+native         test_native_buzzer          PASSED    00:00:02.423
+native         test_native_camera          PASSED    00:00:01.534
+native         test_native_config          PASSED    00:00:01.604
+native         test_native_config_manager  PASSED    00:00:01.411
+native         test_native_event_pipeline  PASSED    00:00:01.577
+native         test_native_policy          PASSED    00:00:01.342
+native         test_native_sensor          PASSED    00:00:01.357
+native         test_native_storage         PASSED    00:00:01.951
+================= 52 test cases: 52 succeeded in 00:00:13.199 =================

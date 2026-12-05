@@ -1,0 +1,9 @@
+{
+  "id": "S01",
+  "title": "Firebase thành công",
+  "firebase": null,
+  "supabase": null,
+  "related_tc": "TC_CLOUD_001",
+  "firmware_expectation": "Lưu Firebase, dừng; không gọi Supabase, không tạo Pending",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}

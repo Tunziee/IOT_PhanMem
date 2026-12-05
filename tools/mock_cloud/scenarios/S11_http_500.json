@@ -1,0 +1,11 @@
+{
+  "id": "S11",
+  "title": "HTTP 500",
+  "firebase": {
+    "fault": "http_500"
+  },
+  "supabase": null,
+  "related_tc": "TC_CLOUD_002",
+  "firmware_expectation": "Lỗi tạm thời: fallback/backoff",
+  "note": "Kịch bản MOCK — không phải bằng chứng PASS cho Cloud thật."
+}
