@@ -1,6 +1,6 @@
 # Prompt 15.2A — Live Camera streaming transport
 
-05/12/2026, workspace `C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT`. **Gate: SOFTWARE TRANSPORT IMPLEMENTED ở mức source, compile/link và Native. Live production DISABLED; HTTPS/MJPEG trên board, Cloud và App NOT RUN.** Chưa chuyển Prompt 15.3 hoặc đóng gói V1.1.
+05/12/2026, workspace `<WORKSPACE>`. **Gate: SOFTWARE TRANSPORT IMPLEMENTED ở mức source, compile/link và Native. Live production DISABLED; HTTPS/MJPEG trên board, Cloud và App NOT RUN.** Chưa chuyển Prompt 15.3 hoặc đóng gói V1.1.
 
 ## 1. Baseline và bảo toàn
 

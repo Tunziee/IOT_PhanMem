@@ -19,6 +19,8 @@ void test_pinout_fixed() {
 void test_levels_marked_unverified() {
     TEST_ASSERT_FALSE(DOOR_LEVEL_VERIFIED);
     TEST_ASSERT_FALSE(BUZZER_LEVEL_VERIFIED);
+    TEST_ASSERT_FALSE(BUZZER_ACTIVE_LEVEL_HIGH); // MH-FMD logic, GPIO12 still locked.
+    TEST_ASSERT_FALSE(CLOUD_INTEGRATION_ENABLED); // Cloud contract remains DRAFT.
 }
 
 void test_provisional_timing_values() {
@@ -39,6 +41,7 @@ void test_provisional_timing_values() {
     TEST_ASSERT_EQUAL_UINT32(115200, SERIAL_BAUD_RATE);
     TEST_ASSERT_TRUE(CAMERA_DEFAULT_FRAME_SIZE == FrameSize::VGA);
     TEST_ASSERT_TRUE(CAMERA_FORMAT == PixelFormat::Jpeg);
+    TEST_ASSERT_EQUAL_INT(80, CAMERA_SOFTWARE_JPEG_QUALITY);
 }
 
 // docx 11.3: 5/10/20/40/60 s = nhân đôi từ RETRY_INITIAL, chặn ở RETRY_MAX.

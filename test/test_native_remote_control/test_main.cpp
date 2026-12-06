@@ -316,6 +316,21 @@ void test_config_fetch_and_heartbeat_ack() {
                       client.fetchConfig(endpoint(),true,true,json,sizeof(json)).error);
 }
 
+void test_remote_config_base_path_and_traversal_guard() {
+    FakeHttp http;
+    http.replies={{HttpError::AckUnverified,200,"{\"device_id\":\"SD001\"}"}};
+    RemoteControlClient client(http);
+    CloudEndpoint ep=endpoint(); ep.base_path="/functions/v1/snapdoor-ingress";
+    char json[256]{};
+    TEST_ASSERT_EQUAL(HttpError::AckUnverified,
+        client.fetchConfig(ep,true,true,json,sizeof(json)).error);
+    TEST_ASSERT_EQUAL_STRING("/functions/v1/snapdoor-ingress/api/devices/SD001/config",
+                             http.path.c_str());
+    ep.base_path="/a/../b";
+    TEST_ASSERT_EQUAL(0,client.fetchConfig(ep,true,true,json,sizeof(json)).status);
+    TEST_ASSERT_EQUAL(1,http.index);
+}
+
 struct Epoch : IEpochStore {
     bool advance(uint64_t& epoch) override { epoch=1; return true; }
 };
@@ -352,6 +367,7 @@ int main(int,char**) {
     RUN_TEST(test_ack_requires_matching_command_and_status);
     RUN_TEST(test_rejected_ack_carries_error_code);
     RUN_TEST(test_config_fetch_and_heartbeat_ack);
+    RUN_TEST(test_remote_config_base_path_and_traversal_guard);
     RUN_TEST(test_remote_capture_is_separate_from_intrusion);
     RUN_TEST(test_deadline_rechecked_at_buzzer_and_capture_boundaries);
     RUN_TEST(test_deadline_rejects_untrusted_rollback_and_policy_without_side_effect);

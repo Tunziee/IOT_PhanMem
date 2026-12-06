@@ -1,6 +1,6 @@
 # Prompt 15.2 — Live Camera Firmware Implementation
 
-Ngày 05/12/2026, workspace `C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT`. **Gate Prompt 15.2: PARTIAL / Live production DISABLED.** Pure logic và camera arbitration đã triển khai; HTTPS MJPEG trên thiết bị chưa triển khai, chưa có bằng chứng HW/Cloud/App. Không chuyển Prompt 15.3, không đóng gói V1.1.
+Ngày 05/12/2026, workspace `<WORKSPACE>`. **Gate Prompt 15.2: PARTIAL / Live production DISABLED.** Pure logic và camera arbitration đã triển khai; HTTPS MJPEG trên thiết bị chưa triển khai, chưa có bằng chứng HW/Cloud/App. Không chuyển Prompt 15.3, không đóng gói V1.1.
 
 ## 1. Bảo toàn V1.0 và prechange snapshot
 

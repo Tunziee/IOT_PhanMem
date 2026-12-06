@@ -1,6 +1,6 @@
 # Prompt 15.3 — Live Camera Developer Testing & Regression
 
-Ngày 05/12/2026 · Workspace `C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT` · Kết luận: **DEVELOPER TESTING COMPLETE trong phạm vi host BUILD/NATIVE/MOCK/QC; chờ đánh giá trước Independent QC 15.4.** Live Camera chưa operational/production ready.
+Ngày 05/12/2026 · Workspace `<WORKSPACE>` · Kết luận: **DEVELOPER TESTING COMPLETE trong phạm vi host BUILD/NATIVE/MOCK/QC; chờ đánh giá trước Independent QC 15.4.** Live Camera chưa operational/production ready.
 
 ## 1. Phạm vi kiểm thử
 

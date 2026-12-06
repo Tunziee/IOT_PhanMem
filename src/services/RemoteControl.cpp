@@ -1,4 +1,5 @@
 #include "RemoteControl.h"
+#include "cloud/CloudEndpointPath.h"
 #include <ArduinoJson.h>
 #include <stdio.h>
 #include <string.h>
@@ -236,8 +237,10 @@ bool CommandManager::recover(CommandEntry& entry) {
 
 HttpResult RemoteControlClient::get(const CloudEndpoint& endpoint, const char* suffix,
                                     bool wifi, bool timeValid, char* json, size_t capacity) {
-    char path[120];
-    const int n = snprintf(path, sizeof(path), "/api/devices/%s/%s",
+    if (!validCloudBasePath(endpoint.base_path)) return {};
+    char path[180];
+    const int n = snprintf(path, sizeof(path), "%s/api/devices/%s/%s",
+                           endpoint.base_path ? endpoint.base_path : "",
                            endpoint.device_id ? endpoint.device_id : "", suffix);
     if (n <= 0 || static_cast<size_t>(n) >= sizeof(path)) return {};
     HttpRequest request;
@@ -273,11 +276,13 @@ HttpResult RemoteControlClient::fetchCommands(const CloudEndpoint& endpoint, boo
 
 HttpResult RemoteControlClient::sendAck(const CloudEndpoint& endpoint, const CommandEntry& entry,
                                         bool wifi, bool timeValid) {
-    char path[100], body[128], response[256]{};
+    char path[168], body[128], response[256]{};
     if (!memchr(entry.command_id, 0, sizeof(entry.command_id)) ||
         !safeId(entry.command_id) ||
         !memchr(entry.error_code, 0, sizeof(entry.error_code))) return {};
-    const int p = snprintf(path, sizeof(path), "/api/commands/%s/ack", entry.command_id);
+    if (!validCloudBasePath(endpoint.base_path)) return {};
+    const int p = snprintf(path, sizeof(path), "%s/api/commands/%s/ack",
+                           endpoint.base_path ? endpoint.base_path : "", entry.command_id);
     JsonDocument payload;
     payload["status"] = ackStatus(entry.outcome);
     payload["error_code"] = entry.error_code[0] ? entry.error_code : nullptr;
@@ -330,8 +335,10 @@ bool RemoteControlClient::encodeHeartbeat(const HeartbeatSnapshot& s, char* out,
 HttpResult RemoteControlClient::sendHeartbeat(const CloudEndpoint& endpoint,
                                               const HeartbeatSnapshot& snapshot,
                                               bool wifi, bool timeValid) {
-    char path[120], body[512], response[256]{};
-    const int p = snprintf(path, sizeof(path), "/api/devices/%s/heartbeat",
+    if (!validCloudBasePath(endpoint.base_path)) return {};
+    char path[180], body[512], response[256]{};
+    const int p = snprintf(path, sizeof(path), "%s/api/devices/%s/heartbeat",
+                           endpoint.base_path ? endpoint.base_path : "",
                            endpoint.device_id ? endpoint.device_id : "");
     if (p <= 0 || static_cast<size_t>(p) >= sizeof(path) || !endpoint.device_id ||
         strcmp(endpoint.device_id, snapshot.device_id) != 0 ||

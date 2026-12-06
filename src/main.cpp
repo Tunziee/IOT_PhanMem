@@ -12,6 +12,13 @@
 #include "services/EventRuntime.h"
 #include "network/TimeService.h"
 #include "network/NetworkRuntime.h"
+#include "cloud/CloudEndpointPath.h"
+#if __has_include("secrets.h")
+#include "secrets.h"
+#define SNAPDOOR_HAS_LOCAL_SECRETS 1
+#else
+#define SNAPDOOR_HAS_LOCAL_SECRETS 0
+#endif
 #ifdef SNAPDOOR_LIVE_TEST_PROFILE
 #include "network/CameraStreamingService.h"
 #include "network/LiveTestProvisioning.h"
@@ -157,6 +164,37 @@ void setup() {
     eventRuntime.bindHandoff(networkRuntime);
     eventRuntime.bindRemoteSink(networkRuntime);
     eventRuntime.bindTime(timeService);
+#if SNAPDOOR_HAS_LOCAL_SECRETS && defined(SECRET_DEVICE_ID) && \
+    defined(SECRET_DEVICE_TOKEN) && defined(SECRET_PRIMARY_BASE_URL) && \
+    defined(SECRET_SECONDARY_BASE_URL) && defined(SECRET_PRIMARY_ROOT_CA) && \
+    defined(SECRET_SECONDARY_ROOT_CA)
+    // Provisioned identity must match ConfigManager/EventIdGenerator. The
+    // caller owns static host/path buffers for the lifetime of NetworkRuntime.
+    if (cfg::CLOUD_INTEGRATION_ENABLED &&
+        strcmp(SECRET_DEVICE_ID, config.deviceId()) == 0) {
+        static char firebaseHost[96]{}, firebasePath[96]{};
+        static char supabaseHost[96]{}, supabasePath[96]{};
+        const bool first = parseCloudHttpsBaseUrl(SECRET_PRIMARY_BASE_URL,
+            firebaseHost, sizeof(firebaseHost), firebasePath, sizeof(firebasePath));
+        const bool second = parseCloudHttpsBaseUrl(SECRET_SECONDARY_BASE_URL,
+            supabaseHost, sizeof(supabaseHost), supabasePath, sizeof(supabasePath));
+        if (first && second) {
+            CloudEndpoint firebase{};
+            firebase.host = firebaseHost;
+            firebase.root_ca = SECRET_PRIMARY_ROOT_CA;
+            firebase.device_token = SECRET_DEVICE_TOKEN;
+            firebase.device_id = config.deviceId();
+            firebase.base_path = firebasePath;
+            CloudEndpoint supabase{};
+            supabase.host = supabaseHost;
+            supabase.root_ca = SECRET_SECONDARY_ROOT_CA;
+            supabase.device_token = SECRET_DEVICE_TOKEN;
+            supabase.device_id = config.deviceId();
+            supabase.base_path = supabasePath;
+            networkRuntime.configureCloud(firebase, supabase);
+        }
+    }
+#endif
 #ifdef SNAPDOOR_LIVE_TEST_PROFILE
     static CameraStreamingService live(eventRuntime, timeService,
                                        config.deviceId(), eventIds.bootId());

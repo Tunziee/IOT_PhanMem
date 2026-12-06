@@ -4,7 +4,7 @@ Ngày 05/12/2026 (Asia/Saigon). Kết luận: **SOFTWARE HANDOVER READY cho tíc
 
 ## 1. Phiên bản nguồn đóng gói
 
-- Workspace `C:\Du_lieu\IOT\DoAn_IoT\DoAn_IoT`; Git HEAD `c2e9b35300b376ad5626a937629b3b3bab9bc353` cộng working tree chưa commit đã được giữ nguyên. Không reset/clean.
+- Workspace `<WORKSPACE>`; Git HEAD `c2e9b35300b376ad5626a937629b3b3bab9bc353` cộng working tree chưa commit đã được giữ nguyên. Không reset/clean.
 - `09_Handover/SOURCE_SNAPSHOT_MANIFEST.csv`: 372 file trong `01_Source_Code`, SHA-256 của manifest `4EFE5ADA26301EF260845BB9AADAB2CC88FFAC3341B4EF9FDBBC3C54D4F52A69`. Đây là định danh snapshot thực tế; HEAD riêng không đủ vì worktree chưa commit.
 - Bản sao có `platformio.ini` ngay root, `src/include/test/tools/scripts/qc/docs`, `README.md`, `AGENTS.md`, `CLAUDE.md`; tài liệu gốc không bị sửa. `.git`, `.pio`, executable QC, cache Python và `include/secrets.h` không đóng gói.
 

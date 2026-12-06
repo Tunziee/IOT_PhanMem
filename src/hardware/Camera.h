@@ -27,9 +27,11 @@ public:
 
 private:
     static void releaseFrame(void* context, void* handle);
+    static void releaseSoftFrame(void* context, void* handle);
     mutable SemaphoreHandle_t mutex_ = nullptr;
     bool initialized_ = false;
     bool hasPsram_ = false;
+    bool softwareJpeg_ = false;
     uint32_t inFlight_ = 0;
 };
 

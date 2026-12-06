@@ -175,3 +175,29 @@ Trạng thái: READY / PROVISIONAL / BLOCKED / OPEN / VERIFIED; mức bằng ch�
 - Sửa `LIVE-DEF-001` duplicate JSON claim/body (test đỏ trước sửa, 17/17 Native Transport sau sửa) và `LIVE-DEF-002` shutdown handler lifecycle (source/build, HW concurrency NOT RUN). Thêm hook provisioning chỉ cho `esp32cam_live_test`, không có credential/provider trong repo và không tự mở listener.
 - Ba profile build SUCCESS; Native 152/152, Mock/Integration 54/54, QC 19/19, tổng host **225/225 PASS**. Profile isolation/traceability/ZIP V1 verifier PASS; historical verifier P12.1 exit 1 do assertion Bug Report cũ. Excel kết quả V1.1 riêng có 14 sheet, 49 V1 + 32 Live TC nghiệm thu NOT RUN.
 - Gate **DEVELOPER TESTING COMPLETE ở mức phần mềm host**; Live production DISABLED, GPIO12 khóa, Cloud/App/HW không chạy. LIVE-O01–O06 và L-05/L-07 giữ trạng thái; xem `docs/reports/PROMPT15_3_LIVE_CAMERA_DEVELOPER_TESTING.md` trước khi quyết định Prompt 15.4.
+
+## Prompt 15.2B — Integration merge sau hồ sơ 15.3 (05/12/2026)
+
+- Root firmware là source V1.1 chính; đối chiếu 13 file HW `f806b22` với V1.0 và V1.1, snapshot an toàn tại `artifacts/integration/prompt15_2b/prechange/`. Hợp nhất GC2145 RGB565→JPEG ownership, MH-FMD Active-LOW/High-Z **nhưng GPIO12 vẫn khóa**, Cloud HTTPS base_path/parser với `CLOUD_INTEGRATION_ENABLED=false`, NTP fallback. Không nhận Wi-Fi thay trusted UTC hoặc Supabase ACK thay Firebase ACK.
+- DoorGuard raw/anonymous stream URL fail closed vì chưa có capability, Authorization và App pin. Cloud/App schema/ACK/authority vẫn DRAFT; GC2145, buzzer, SD và Live trên board NOT RUN. V1 ZIP giữ SHA-256 bất biến; thư mục release local có secret ignore ngoài manifest nên verifier dùng bản ZIP giải nén sạch.
+- Kết quả build/Native/Mock/QC và gate cuối trong `docs/reports/PROMPT15_2B_INTEGRATION_MERGE.md`. Prompt 15.3 đã thực hiện trước khi nhận prompt này; workbook 15.3 là snapshot lịch sử 225 host test, kết quả merge mới lưu riêng.
+
+## Prompt 15.2C — Software integration & compatibility (06/12/2026)
+
+- Snapshot an toàn trước thay đổi ở `artifacts/integration/prompt15_2c/prechange/`; root firmware/Backend/App canonical, Supabase Edge copy source sạch vào `supabase_ingress/` dưới nhãn DRAFT; Firebase ingress source sạch chưa có. ZIP V1 và HW f806b22 giữ nguyên.
+- Backend `npm ci` exit 0, test localhost cô lập Cloud **7/7 PASS**. Sửa heartbeat/event demo giả, schema firmware ISO/door/buzzer, ACK ảnh đúng provider, FCM dispatched flag và credential mặc định/log mật khẩu. Flutter `pub get` exit 0, analyzer 0 issue, unit/widget **7/7 PASS**; sửa offline/local status và Live dispose. APK debug **FAIL môi trường** thiếu dung lượng C; không tuyên bố App build PASS.
+- Firmware ba profile build SUCCESS, Native/Mock/Adapter/Sync/Remote/QC **228/228 PASS**, profile isolation/traceability/ZIP V1 clean verifier/secret scan exit 0. Workbook 14 sheet: **242 host PASS**, 49 V1 + 32 Live acceptance **NOT RUN**. Chi tiết `docs/reports/PROMPT15_2C_FINAL_SOFTWARE_INTEGRATION.md` và `docs/integration/prompt15_2c/`.
+- SOFTWARE HOST INTEGRATION **PARTIAL** (APK debug và Cloud/App contract còn mở); INTEGRATION HANDOVER **PARTIAL** (Firebase ingress source thiếu); PRODUCTION **NOT READY**. Giữ ba gate firmware khóa, không nạp board/Cloud thật/commit/push.
+
+## Prompt 15.4A — Independent QC defect fix & retest (06/12/2026)
+
+- `QC-V11-001` và `QC-V11-002` đã sửa ở Backend, retest harness QC gốc 4/4 PASS (trước sửa 2 FAIL). Khi rà wire schema xác nhận thêm `QC15A-001` (heartbeat/config/command), ba contract test FAIL trước và PASS sau sửa. Cả ba **RESOLVED HOST**, chưa CLOSED Cloud/board. Bổ sung 13 regression test; source firmware/App không đổi.
+- Full regression baseline 242/242, Independent QC 23/23, test mới 13/13: **278/278 PASS** host. Ba firmware build SUCCESS, Flutter Analyze 0 issue, debug APK build SUCCESS; 81 acceptance NOT RUN. Historical Prompt 12.1 verifier exit 1 do assertion cũ về Bug Report, không sửa log/source lịch sử.
+- Workbook 17 sheet và Bug Report riêng tại `docs/integration/testing/`; ZIP V1 hash giữ nguyên. Cloud/Live/buzzer production gate vẫn false. **Software Quality Gate đạt ở mức host**, handover tích hợp PARTIAL, production NOT READY. Xem `docs/reports/PROMPT15_4A_BUG_FIX_AND_RETEST.md`.
+
+## Prompt 15.5 — V1.1 Integration Candidate packaging & handover (06/12/2026)
+
+- Đóng gói `release/SnapDoor_IoT_V1.1_Integration_Candidate/` và ZIP cùng tên: **335 file**, **74,688,397 B**, SHA-256 `99AF1FF9EAEDD5E54025CA122B1CEA8245AA4C790573E7A968933C04A5826106`. Manifest/verifier, ZIP CRC và xác minh sau giải nén PASS. 212/212 source mapping khớp; ZIP V1.0 hash giữ nguyên.
+- Từ staging source trong gói: ba firmware profile build SUCCESS, Native 155/155, Backend localhost 20/20, Flutter test 10/10, Analyze 0 issue. `npm ci --offline` không hoàn tất do npm cache thiếu một tarball; Backend test dùng dependency workspace có lockfile hash trùng. Đây là giới hạn clean-install portability, không phải functional PASS.
+- Word bàn giao 10 chương, mục lục tự động, 8 trang đã render/kiểm trực quan; Excel 17 sheet với 278 host ID duy nhất PASS, 81 acceptance NOT RUN và Bug Report 12 defect được verifier đối chiếu. Secret pattern scan PASS; không đóng gói credential/cache. Ba production flag vẫn false.
+- **INTEGRATION CANDIDATE PACKAGING COMPLETE; SOFTWARE QUALITY GATE PASS ở mức host; FULL INTEGRATION HANDOVER PARTIAL; PRODUCTION NOT READY.** Firebase ingress sạch, Cloud/Live authority/ACK/provisioning, GPIO12/camera/SD/runtime HW, phone APK/FCM và 81 nghiệm thu còn chờ các nhóm tiếp nhận. Xem `docs/reports/PROMPT15_5_FINAL_INTEGRATION_HANDOVER.md`.

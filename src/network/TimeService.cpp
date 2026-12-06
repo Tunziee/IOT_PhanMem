@@ -41,7 +41,8 @@ void TimeService::tick(uint32_t nowMs, bool wifiConnected) {
         }
     }
     if (!needs || uint32_t(nowMs - retry_started_ms_) < retry_delay_ms_) return;
-    configTime(0, 0, cfg::NTP_SERVER);
+    configTime(0, 0, cfg::NTP_SERVER, cfg::NTP_FALLBACK_SERVER_1,
+               cfg::NTP_FALLBACK_SERVER_2);
     sync_pending_ = true;
     sync_started_ms_ = nowMs;
 }

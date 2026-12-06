@@ -1,4 +1,5 @@
 #include "CloudAdapter.h"
+#include "CloudEndpointPath.h"
 #include <ArduinoJson.h>
 #include <new>
 #include <memory>
@@ -29,7 +30,8 @@ bool CloudAdapter::validEndpoint(const EventRecord& event, const CloudEndpoint& 
     if (endpoint.device_token && strncmp(endpoint.device_token, "MOCK-ONLY-", 10) == 0)
         return false;
 #endif
-    if (!providerName() || !validHost(endpoint.host) || !validToken(endpoint.device_token) ||
+    if (!providerName() || !validHost(endpoint.host) || !validCloudBasePath(endpoint.base_path) ||
+        !validToken(endpoint.device_token) ||
         !endpoint.root_ca || !strstr(endpoint.root_ca, "-----BEGIN CERTIFICATE-----") ||
         !strstr(endpoint.root_ca, "-----END CERTIFICATE-----") ||
         !PendingStore::validId(endpoint.device_id) || !PendingStore::validId(event.event_id)) return false;
@@ -162,8 +164,9 @@ CloudResult CloudAdapter::send(const EventRecord& event, const CameraFrame* imag
         return result;
     }
     char imagePath[96]{};
-    char requestPath[96]{};
-    const int n = snprintf(requestPath, sizeof(requestPath), "/api/events/%s", event.event_id);
+    char requestPath[160]{};
+    const char* base = endpoint.base_path ? endpoint.base_path : "";
+    const int n = snprintf(requestPath, sizeof(requestPath), "%s/api/events/%s", base, event.event_id);
     if (n <= 0 || static_cast<size_t>(n) >= sizeof(requestPath)) {
         result.outcome = CloudOutcome::InvalidEvent;
         result.error = CloudError::EventIdMismatch;
@@ -177,7 +180,7 @@ CloudResult CloudAdapter::send(const EventRecord& event, const CameraFrame* imag
     req.path = requestPath;
     req.expect_json = true;
     if (event.image_status == ImageStatus::Ok) {
-        char imageRequestPath[104];
+        char imageRequestPath[168];
         const int p = snprintf(imageRequestPath, sizeof(imageRequestPath), "%s/image", requestPath);
         if (p <= 0 || static_cast<size_t>(p) >= sizeof(imageRequestPath)) {
             result.outcome = CloudOutcome::InvalidEvent;

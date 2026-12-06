@@ -6,6 +6,7 @@
 #include "config.h"
 #include "cloud/FirebaseService.h"
 #include "cloud/SupabaseService.h"
+#include "cloud/CloudEndpointPath.h"
 
 using namespace snapdoor;
 
@@ -183,6 +184,35 @@ static void test_bad_jpeg_and_event_timestamp_validation() {
     TEST_ASSERT_EQUAL_STRING("2026-12-03T12:00:00Z",doc["timestamp"].as<const char*>());
 }
 
+static void test_https_base_url_parser_rejects_unsafe_authority_and_path() {
+    char host[96]{}, path[96]{};
+    TEST_ASSERT_TRUE(parseCloudHttpsBaseUrl(
+        "https://ingress.example.org/functions/v1/snapdoor-ingress",
+        host, sizeof(host), path, sizeof(path)));
+    TEST_ASSERT_EQUAL_STRING("ingress.example.org", host);
+    TEST_ASSERT_EQUAL_STRING("/functions/v1/snapdoor-ingress", path);
+    TEST_ASSERT_FALSE(parseCloudHttpsBaseUrl("http://ingress.example.org",host,sizeof(host),path,sizeof(path)));
+    TEST_ASSERT_FALSE(parseCloudHttpsBaseUrl("https://user@ingress.example.org",host,sizeof(host),path,sizeof(path)));
+    TEST_ASSERT_FALSE(parseCloudHttpsBaseUrl("https://ingress.example.org:443/api",host,sizeof(host),path,sizeof(path)));
+    TEST_ASSERT_FALSE(parseCloudHttpsBaseUrl("https://ingress.example.org/a/../b",host,sizeof(host),path,sizeof(path)));
+    TEST_ASSERT_FALSE(parseCloudHttpsBaseUrl("https://ingress.example.org/a%2fb",host,sizeof(host),path,sizeof(path)));
+    TEST_ASSERT_FALSE(parseCloudHttpsBaseUrl("https://ingress.example.org/a?token=x",host,sizeof(host),path,sizeof(path)));
+    TEST_ASSERT_EQUAL_STRING("",host);
+    TEST_ASSERT_EQUAL_STRING("",path);
+}
+
+static void test_cloud_prefix_preserves_ack_and_rejects_traversal() {
+    FakeHttp http; http.replies={imageAck(),metaAck()};
+    FirebaseService svc(http); auto e=event(); CameraFrame f=frame();
+    CloudEndpoint ep=endpoint(); ep.base_path="/functions/v1/snapdoor-ingress";
+    TEST_ASSERT_EQUAL(CloudOutcome::Committed,svc.send(e,&f,ep,true,true).outcome);
+    TEST_ASSERT_EQUAL_STRING("/functions/v1/snapdoor-ingress/api/events/SD001-00000000-0000-4000-8000-000000000001/image",http.paths[0].c_str());
+    TEST_ASSERT_EQUAL_STRING("/functions/v1/snapdoor-ingress/api/events/SD001-00000000-0000-4000-8000-000000000001",http.paths[1].c_str());
+    ep.base_path="/a/../b";
+    TEST_ASSERT_EQUAL(CloudOutcome::NotConfigured,svc.send(e,&f,ep,true,true).outcome);
+    TEST_ASSERT_EQUAL(2,http.step);
+}
+
 int main(int,char**) {
     UNITY_BEGIN();
     RUN_TEST(test_firebase_full_ack_and_serialization);
@@ -194,5 +224,7 @@ int main(int,char**) {
     RUN_TEST(test_auth_409_413_429_5xx_and_lost_ack);
     RUN_TEST(test_unconfigured_identity_time_and_image_rejected);
     RUN_TEST(test_bad_jpeg_and_event_timestamp_validation);
+    RUN_TEST(test_https_base_url_parser_rejects_unsafe_authority_and_path);
+    RUN_TEST(test_cloud_prefix_preserves_ack_and_rejects_traversal);
     return UNITY_END();
 }

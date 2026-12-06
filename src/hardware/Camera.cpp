@@ -83,7 +83,16 @@ CameraResult Camera::begin() {
     camera.fb_count = cfg::MAX_JPEG_IN_FLIGHT;
     camera.fb_location = hasPsram_ ? CAMERA_FB_IN_PSRAM : CAMERA_FB_IN_DRAM;
     camera.grab_mode = CAMERA_GRAB_WHEN_EMPTY;
-    const esp_err_t result = esp_camera_init(&camera);
+    softwareJpeg_ = false;
+    esp_err_t result = esp_camera_init(&camera);
+    if (result != ESP_OK) {
+        esp_camera_deinit();
+        // A sensor such as GC2145 may provide RGB565 without hardware JPEG.
+        camera.pixel_format = PIXFORMAT_RGB565;
+        camera.fb_count = 1;
+        result = esp_camera_init(&camera);
+        softwareJpeg_ = result == ESP_OK;
+    }
     initialized_ = result == ESP_OK;
     if (!initialized_) esp_camera_deinit();
     xSemaphoreGive(mutex_);
@@ -108,6 +117,26 @@ CameraResult Camera::capture(CameraFrame& out) {
         return CameraResult::CaptureFailed;
     }
     CameraResult result = CameraResult::Ok;
+    if (softwareJpeg_) {
+        uint8_t* jpeg = nullptr;
+        size_t length = 0;
+        const bool encoded = frame2jpg(fb, cfg::CAMERA_SOFTWARE_JPEG_QUALITY,
+                                       &jpeg, &length);
+        esp_camera_fb_return(fb); // The driver lease ends before any HTTPS sender sees data.
+        if (!encoded || !jpeg) result = CameraResult::CaptureFailed;
+        else if (length > cfg::CAMERA_MAX_JPEG_BYTES) result = CameraResult::TooLarge;
+        else if (!isValidJpeg(jpeg, length, cfg::CAMERA_MAX_JPEG_BYTES))
+            result = CameraResult::InvalidJpeg;
+        if (result != CameraResult::Ok) {
+            free(jpeg);
+            xSemaphoreTake(mutex_, portMAX_DELAY);
+            --inFlight_;
+            xSemaphoreGive(mutex_);
+            return result;
+        }
+        out = CameraFrame::adopt(jpeg, length, jpeg, this, releaseSoftFrame);
+        return CameraResult::Ok;
+    }
     if (fb->len > cfg::CAMERA_MAX_JPEG_BYTES) result = CameraResult::TooLarge;
     else if (fb->format != PIXFORMAT_JPEG ||
              !isValidJpeg(fb->buf, fb->len, cfg::CAMERA_MAX_JPEG_BYTES)) {
@@ -130,6 +159,14 @@ void Camera::releaseFrame(void* context, void* handle) {
     xSemaphoreGive(self->mutex_);
 }
 
+void Camera::releaseSoftFrame(void* context, void* handle) {
+    auto* self = static_cast<Camera*>(context);
+    free(handle); // frame2jpg owns a malloc buffer, not a camera framebuffer.
+    xSemaphoreTake(self->mutex_, portMAX_DELAY);
+    --self->inFlight_;
+    xSemaphoreGive(self->mutex_);
+}
+
 CameraResult Camera::end() {
     if (!mutex_) return CameraResult::NoMemory;
     xSemaphoreTake(mutex_, portMAX_DELAY);
@@ -138,6 +175,7 @@ CameraResult Camera::end() {
         const esp_err_t result = esp_camera_deinit();
         if (result != ESP_OK) { xSemaphoreGive(mutex_); return CameraResult::InitFailed; }
         initialized_ = false;
+        softwareJpeg_ = false;
     }
     xSemaphoreGive(mutex_);
     return CameraResult::Ok;

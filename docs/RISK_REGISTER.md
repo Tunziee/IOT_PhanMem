@@ -82,3 +82,27 @@ Mức: H (cao), M (trung bình), L (thấp). Mọi rủi ro đều OPEN — **l�
 - P09-DEF-01 RESOLVED **chỉ ở mức BUILD/NATIVE/MOCK**: `.ack.tmp` được readback trước/sau rename; marker hỏng/stale temp được giữ `.badN` sau Cloud ACK mới. R-44 vẫn OPEN vì chưa thử SD/FAT, reset/mất nguồn thật; giới hạn quarantine P-030 và retention/cleanup D-018 chưa được duyệt. Marker `.blocked` chưa có cùng cơ chế recovery.
 - P09-DEF-02 RESOLVED **chỉ ở mức BUILD/NATIVE/MOCK**: deadline UTC và monotonic đi qua queue, guard tại ranh giới side effect, expired/clock invalid/policy block không gọi còi/camera trong Native fixture. R-49/R-52/O-007 vẫn OPEN vì chưa đo scheduling/driver thật và chính sách thao tác đã bắt đầu chưa chốt.
 - R-20, R-37/R-38/R-42/R-45, R-47/R-48/R-51 vẫn OPEN. Cloud-first power-loss window, heap/PSRAM/stack/queue, provisioning, ledger 16 slot, auth/quyền Cloud/App cần bằng chứng thật. Không dùng Build/Mock để đóng các rủi ro này.
+
+## Prompt 15.2B — rủi ro tích hợp (05/12/2026)
+
+- **R-INT-01 OPEN:** GC2145 RGB565→JPEG software có thể tăng CPU/heap/PSRAM và event latency; build không đo được. HW phải kiểm cả OV2640/GC2145 và quyền sở hữu buffer với Door/Remote/Live cùng tải.
+- **R-INT-02 OPEN:** MH-FMD Active-LOW trên GPIO12 là strapping pin; chưa có điện áp/boot/mạch driver được ký duyệt. `BUZZER_LEVEL_VERIFIED=false`, không dùng thao tác rút/cắm dây làm giải pháp.
+- **R-INT-03 OPEN:** Supabase gateway C trả ACK trước Firebase background forward, schema boot_id/timestamp và bảng khác root backend. Không coi Supabase 200 là Firebase commit; cần contract và reconciliation.
+- **R-INT-04 OPEN:** Cloud endpoint dùng pointer đến CA/token/host/base path; `main.cpp` dùng static host/path và macro local có lifetime tĩnh nhưng identity có thể không khớp ConfigManager nên fail closed. Cần provisioning/rotation đã duyệt.
+- **R-INT-05 OPEN:** DoorGuard chưa có capability/Auth/App pin/5 API; raw stream_url đã fail closed, Live App E2E NOT RUN. LIVE-O01–O06 giữ nguyên.
+
+## Prompt 15.2C — rủi ro còn mở (06/12/2026)
+
+- **R-INT-06 OPEN:** `backend/` có local store và auth staging; 7/7 test chỉ localhost, chưa chứng minh Firebase/Supabase durable ACK, quyền sở hữu device hoặc FCM delivery. Credential mặc định/log đã loại bỏ, production auth vẫn cần Cloud/Security phê duyệt.
+- **R-INT-07 OPEN:** Firebase ingress source sạch chưa có; thư mục tham chiếu chỉ có credential local, không đưa vào canonical source. Supabase Edge copy nguyên văn là DRAFT và chưa cùng bảng/schema với Backend.
+- **R-INT-08 OPEN:** App host analyze/test PASS nhưng APK debug bị disk full; không có APK/thiết bị/App E2E. Live capability/pin/revoke vẫn BLOCKED, 81 TC nghiệm thu NOT RUN.
+
+## Prompt 15.4A — cập nhật rủi ro (06/12/2026)
+
+- **R-INT-06 OPEN, phạm vi thu hẹp:** Backend device token đã ràng principal, strict timestamp và wire schema heartbeat/config/command; 23 QC độc lập và 20 Backend test PASS localhost. Token rotation/revocation, Cloud DB ownership, Firebase/Supabase ACK bền và FCM vẫn chưa kiểm thật.
+- **R-INT-08 OPEN, tình trạng build thay đổi:** debug APK nay build SUCCESS với hash trong báo cáo 15.4A; signed release, phone E2E, capability/pin/revoke và 81 TC vẫn chưa có bằng chứng. Không dùng debug APK để đóng rủi ro tích hợp.
+
+## Prompt 15.5 — giới hạn bàn giao IC1 (06/12/2026)
+
+- **R-REL-01 OPEN:** `npm ci --offline` trên staging Backend không hoàn tất vì npm cache của host thiếu `yallist-4.0.0.tgz`. Source/lockfile trong IC1 khớp và 20/20 test localhost chạy với dependency workspace đã cài, nhưng chưa chứng minh cài sạch ở máy thứ hai. Nhóm Cloud/QC chạy `npm ci` trong môi trường có registry/cache đầy đủ trước tiếp nhận triển khai; giữ log FAIL trong gói.
+- **R-INT-07/R-INT-08 vẫn OPEN:** IC1 đã có ZIP/manifest/Word và debug APK kiểm hash, nhưng Firebase ingress sạch, Cloud/Live contract, phone/board E2E và 81 nghiệm thu còn thiếu. Packaging PASS không làm thay đổi trạng thái tích hợp/production.

@@ -15,6 +15,7 @@ struct CloudEndpoint {
     const char* root_ca = nullptr;
     const char* device_token = nullptr;
     const char* device_id = nullptr;
+    const char* base_path = nullptr; // Stable storage owned by provisioning caller.
 };
 
 enum class CloudOutcome : uint8_t {

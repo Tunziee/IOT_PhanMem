@@ -7,8 +7,12 @@ void Buzzer::begin() {
     timer_.stop();
     hardwareEnabled_ = cfg::BUZZER_LEVEL_VERIFIED;
     if (!hardwareEnabled_) return;  // GPIO12 remains high impedance until HW sign-off.
-    digitalWrite(cfg::BUZZER_GPIO, cfg::BUZZER_ACTIVE_LEVEL_HIGH ? LOW : HIGH);
-    pinMode(cfg::BUZZER_GPIO, OUTPUT);
+    if (cfg::BUZZER_ACTIVE_LEVEL_HIGH) {
+        digitalWrite(cfg::BUZZER_GPIO, LOW);
+        pinMode(cfg::BUZZER_GPIO, OUTPUT);
+    } else {
+        pinMode(cfg::BUZZER_GPIO, INPUT); // High-Z while inactive; no 5 V drive.
+    }
 }
 
 bool Buzzer::start(uint32_t nowMs, uint32_t durationSec) {
@@ -34,8 +38,15 @@ void Buzzer::stop() {
 
 void Buzzer::writeLevel() {
     if (!hardwareEnabled_) return;
-    const bool high = timer_.active() == cfg::BUZZER_ACTIVE_LEVEL_HIGH;
-    digitalWrite(cfg::BUZZER_GPIO, high ? HIGH : LOW);
+    if (cfg::BUZZER_ACTIVE_LEVEL_HIGH) {
+        digitalWrite(cfg::BUZZER_GPIO, timer_.active() ? HIGH : LOW);
+        pinMode(cfg::BUZZER_GPIO, OUTPUT);
+    } else if (timer_.active()) {
+        digitalWrite(cfg::BUZZER_GPIO, LOW);
+        pinMode(cfg::BUZZER_GPIO, OUTPUT);
+    } else {
+        pinMode(cfg::BUZZER_GPIO, INPUT);
+    }
 }
 
 }  // namespace snapdoor

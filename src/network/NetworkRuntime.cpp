@@ -1,4 +1,5 @@
 #include "NetworkRuntime.h"
+#include "cloud/CloudEndpointPath.h"
 #include "config.h"
 #include <ArduinoJson.h>
 #include <string.h>
@@ -17,7 +18,7 @@ bool NetworkRuntime::configureCloud(const CloudEndpoint& firebase, const CloudEn
     const CloudEndpoint* endpoints[] = {&firebase, &supabase};
     bool any = false;
     for (const CloudEndpoint* e : endpoints) {
-        if (!validHost(e->host) || !validToken(e->device_token) ||
+        if (!validHost(e->host) || !validCloudBasePath(e->base_path) || !validToken(e->device_token) ||
             !e->root_ca || !strstr(e->root_ca, "-----BEGIN CERTIFICATE-----") ||
             !strstr(e->root_ca, "-----END CERTIFICATE-----") ||
             !PendingStore::validId(e->device_id))
@@ -42,7 +43,7 @@ bool NetworkRuntime::readyFor(const EventRecord& event) const {
     if (!ready()) return false;
     const CloudEndpoint* endpoints[] = {&settings_.firebase, &settings_.supabase};
     for (const CloudEndpoint* e : endpoints) {
-        if (!validHost(e->host) || !validToken(e->device_token) ||
+        if (!validHost(e->host) || !validCloudBasePath(e->base_path) || !validToken(e->device_token) ||
             !e->root_ca || !strstr(e->root_ca, "-----BEGIN CERTIFICATE-----") ||
             !strstr(e->root_ca, "-----END CERTIFICATE-----") ||
             !PendingStore::validId(e->device_id)) continue;
@@ -126,7 +127,7 @@ void NetworkRuntime::publishControlSnapshot(const ControlSnapshot& snapshot) {
 
 bool NetworkRuntime::controlEndpointReady() const {
     const CloudEndpoint& e = settings_.firebase; // Config authority: Firebase only (P-014).
-    if (!provisioned_.load() || !validHost(e.host) || !validToken(e.device_token) ||
+    if (!provisioned_.load() || !validHost(e.host) || !validCloudBasePath(e.base_path) || !validToken(e.device_token) ||
         !e.root_ca || !strstr(e.root_ca, "-----BEGIN CERTIFICATE-----") ||
         !strstr(e.root_ca, "-----END CERTIFICATE-----") ||
         !PendingStore::validId(e.device_id)) return false;

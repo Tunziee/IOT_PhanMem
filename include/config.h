@@ -28,7 +28,7 @@ constexpr int BUZZER_GPIO = 12;   // điều khiển module còi 5V (GPIO12 = st
 // Firmware phải coi đây là tham số chưa kiểm chứng, không phải sự thật.
 constexpr bool DOOR_OPEN_LEVEL_HIGH      = true;   // giả định: mở = HIGH (pull-up), đóng = LOW
 constexpr bool DOOR_LEVEL_VERIFIED       = false;
-constexpr bool BUZZER_ACTIVE_LEVEL_HIGH  = true;   // CHƯA BIẾT active level module 3 chân
+constexpr bool BUZZER_ACTIVE_LEVEL_HIGH  = false;  // MH-FMD test unit: Active-LOW; GPIO12 still locked
 constexpr bool BUZZER_LEVEL_VERIFIED     = false;
 
 // microSD: SD_MMC 1-bit (CLK14, CMD15, D0=2). 4-bit bị cấm (xung đột GPIO12/13).
@@ -93,6 +93,7 @@ constexpr uint32_t LIVE_STREAM_POLL_MS = 20;
 constexpr uint32_t LIVE_TEST_START_RETRY_MS = 1000;
 constexpr uint32_t LIVE_TEST_START_TASK_STACK_BYTES = 4096;
 constexpr int CAMERA_JPEG_QUALITY = 12;
+constexpr int CAMERA_SOFTWARE_JPEG_QUALITY = 80; // RGB565 -> frame2jpg; provisional
 constexpr int CAMERA_XCLK_HZ = 20000000;
 
 // AI-Thinker ESP32-CAM OV2640 pin map, from docs/PINOUT.md.
@@ -131,9 +132,12 @@ constexpr uint32_t HTTP_RESPONSE_TIMEOUT_MS = 10000;
 constexpr uint32_t HTTP_TOTAL_TIMEOUT_MS = 20000;
 constexpr uint32_t HTTP_MAX_RESPONSE_BYTES = 4096;
 constexpr uint32_t HTTP_MAX_HEADER_BYTES = 1024;
+constexpr bool CLOUD_INTEGRATION_ENABLED = false; // I-03: contract/ACK authority still OPEN.
 
 // P-023: UTC trust/holdover policy; verify against real NTP and board RTC.
 constexpr const char* NTP_SERVER = "pool.ntp.org";
+constexpr const char* NTP_FALLBACK_SERVER_1 = "time.google.com";
+constexpr const char* NTP_FALLBACK_SERVER_2 = "time.cloudflare.com";
 constexpr int64_t NTP_MIN_EPOCH_UTC = 1704067200LL; // 2024-01-01T00:00:00Z
 constexpr int64_t NTP_ROLLBACK_TOLERANCE_SEC = 2;
 constexpr int64_t NTP_CLOCK_DRIFT_TOLERANCE_SEC = 120;

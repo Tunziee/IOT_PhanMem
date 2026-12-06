@@ -1,11 +1,12 @@
 #include "SyncManager.h"
+#include "cloud/CloudEndpointPath.h"
 #include <string.h>
 #include "config.h"
 
 namespace snapdoor {
 
 bool SyncManager::configured(const CloudEndpoint& e, const char* eventId) {
-    if (!validHost(e.host) || !validToken(e.device_token) ||
+    if (!validHost(e.host) || !validCloudBasePath(e.base_path) || !validToken(e.device_token) ||
         !e.root_ca || !strstr(e.root_ca, "-----BEGIN CERTIFICATE-----") ||
         !strstr(e.root_ca, "-----END CERTIFICATE-----") ||
         !PendingStore::validId(e.device_id)) return false;

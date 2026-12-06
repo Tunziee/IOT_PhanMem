@@ -117,3 +117,14 @@ Các dòng dưới đây chỉ đăng ký tham số/vấn đề theo D-011. **Kh
 | LIVE-O06 | Live status trong heartbeat/schema và privacy log retention | OPEN | Cloud/App/Product; không sửa 6 endpoint V1.0 trước duyệt |
 
 Prompt 15.2 đặt L-01–L-04 và L-06 trong `include/config.h` cho code thử nghiệm, nhưng `LIVE_CAMERA_ENABLED=false` và chưa có caller production cho HTTPS/phiên. Chuỗi canonical capability, `aud=snapdoor-live`, `scope=live:view` vẫn là hợp đồng **DRAFT** thuộc LIVE-O02; bộ kiểm chữ ký dùng được ở mức Native/compile, chưa có backend/provisioning. Không chuyển các dòng trên thành APPROVED.
+
+## Prompt 15.2B — quyết định tích hợp chưa duyệt (05/12/2026)
+
+| ID | Nội dung | Trạng thái | Điều kiện chốt |
+|---|---|---|---|
+| I-01 | GC2145 fallback RGB565→`frame2jpg`, quality 80, một buffer JPEG malloc; OV2640 giữ JPEG driver | PROVISIONAL | HW đo sensor PID, heap/PSRAM/CPU/latency, quyền sở hữu buffer và lỗi init |
+| I-02 | MH-FMD Active-LOW/High-Z off; `BUZZER_LEVEL_VERIFIED=false` cho đến khi đo GPIO12/boot/5V/driver | PROVISIONAL | HW ký xác nhận điện áp/boot và mạch driver; không đổi pin |
+| I-03 | Cloud `https://host[/base_path]` chỉ port 443, identity macro phải khớp ConfigManager, cả hai ingress hợp lệ mới configure; `CLOUD_INTEGRATION_ENABLED=false` | PROVISIONAL | Cloud/App xác nhận URL/CA/token/device ID, primary/secondary và schema ACK, staging test trước khi bật |
+| I-04 | Thêm hai NTP server dự phòng, giữ trusted-time gate; không tăng handshake/header/stack theo C | PROVISIONAL | HW đo NTP/TLS timeout và resource trên board |
+| I-05 | Supabase Edge ghi riêng rồi forward Firebase bằng `waitUntil`; HTTP 200 chỉ là Supabase ACK | OPEN — DRAFT kiến trúc | Cloud/App/Product chốt primary/secondary, Firebase ACK, replay/dedup/schema migration |
+| I-06 | DoorGuard raw `stream_url` fail closed, chờ capability/Auth/App pin Live V1.1 | BLOCKED | Cloud/App/Security duyệt LIVE-O02/O03/O04 và tích hợp 5 API qua HTTPS |
